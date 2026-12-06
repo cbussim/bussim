@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開発 — BusSim</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim メインページへ">
+            <img src="../assets/bussim-logo.png" alt="BusSim ロゴ" width="512" height="341">
+          </a>
+          <p class="side-lang"><a href="../development.html">English</a> · <span>日本語</span></p>
+          <nav aria-label="サイトメニュー">
+          <h3 class="side-group">ナビゲーション</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="download.html">ダウンロード</a></li>
+            <li><a href="hardware.html">対応ハードウェア</a></li>
+            <li><a href="formats.html">フォーマット</a></li>
+            <li><a href="decoder.html">デコーダ</a></li>
+          </ul>
+          <h3 class="side-group">プロジェクト</h3>
+          <ul class="side-nav">
+            <li><a href="development.html" aria-current="page">開発</a></li>
+            <li><a href="licenses.html">ライセンス</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">状態</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>開発</h1>
+        <p>BusSim の開発に関する情報です。ソースコードは Git リポジトリで管理しています。公開時にリポジトリの URL をこのページへ掲載します。</p>
+        <h2>ソース構成</h2>
+        <table>
+          <thead><tr><th>要素</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td>pc-app-csharp</td><td>PC アプリ（BusSim.App / BusSim.Cli / BusSim.Core）。</td></tr>
+            <tr><td>fw-engine</td><td>シーケンスの実行エンジン。</td></tr>
+            <tr><td>fw-ra8d-backend</td><td>シミュレータ側のバス提示バックエンド。</td></tr>
+            <tr><td>fw-transfer</td><td>PC とデバイスの転送まわり（ホスト側の相互運用確認を含む）。</td></tr>
+            <tr><td>fw-ra8p-receiver</td><td>対向レシーバのファームウェア。</td></tr>
+            <tr><td>tools</td><td>pyModeS デコーダ、Wireshark ディセクタ、sigrok の利用メモなど。</td></tr>
+          </tbody>
+        </table>
+        <h2>ビルド</h2>
+        <ul>
+          <li>PC アプリ — .NET 8 を対象に、Visual Studio でビルドします。</li>
+          <li>ファームウェア — Renesas e² studio と FSP を使ってビルドします。</li>
+        </ul>
+        <h2>テスト</h2>
+        <p>ホスト側の単体テストと、実機での確認を併用します。ホスト側の結果は机上の確認までで、最終的な判断は実機の測定で行います。</p>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim は現在開発中です。公開は、精選したスナップショットとして別途行う予定です。ライセンスは Apache License 2.0 です。</p>
+        <p>連絡先: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

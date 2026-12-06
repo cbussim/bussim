@@ -1,0 +1,206 @@
+== build/udp250-execlog.bin ==
+records=3513 presents=1687 irq_set=128 wait_served=1687 mark=8 end=3 late=18
+note: scheduled/executed are simulator-side feeder times; DUT bus reception is observed separately
+peak arrival backlog (scheduled-not-started) = 6 msgs, max delay = 270 us
+max arrivals in any 3.5deg window = 95 msgs (window 38888 us)
+max arrivals (executed by simulator) in any 3.5deg window = 95 msgs (feeder presentation times, not DUT reception)
+peak window: start=203581 us (az 18.32 deg), arrivals=95
+  backlog max in window = 3 msgs, drain completes 0 us after window end (at 238560 us)
+
+LATE #1: ev_id=10319 msg_index=319 sched=465187 exec=465410 delay=223 us
+  azimuth=41.87 deg, 5.625deg-batch=7, arrivals before: 3.5deg-window=34, 5.625deg-window=56
+  queue at sched time=5 msgs, drain-predicted wait=223 us, actual delay=223 us
+  context (prev 5 presents):
+    msg 314 sched=465110 exec=465160 delay=50
+    msg 315 sched=465127 exec=465210 delay=83
+    msg 316 sched=465140 exec=465260 delay=120
+    msg 317 sched=465157 exec=465310 delay=153
+    msg 318 sched=465170 exec=465360 delay=190
+    msg 319 sched=465187 exec=465410 delay=223  <- LATE
+
+LATE #2: ev_id=10320 msg_index=320 sched=465230 exec=465460 delay=230 us
+  azimuth=41.87 deg, 5.625deg-batch=7, arrivals before: 3.5deg-window=35, 5.625deg-window=56
+  queue at sched time=5 msgs, drain-predicted wait=230 us, actual delay=230 us
+  context (prev 5 presents):
+    msg 315 sched=465127 exec=465210 delay=83
+    msg 316 sched=465140 exec=465260 delay=120
+    msg 317 sched=465157 exec=465310 delay=153
+    msg 318 sched=465170 exec=465360 delay=190
+    msg 319 sched=465187 exec=465410 delay=223
+    msg 320 sched=465230 exec=465460 delay=230  <- LATE
+
+LATE #3: ev_id=10321 msg_index=321 sched=465247 exec=465510 delay=263 us
+  azimuth=41.87 deg, 5.625deg-batch=7, arrivals before: 3.5deg-window=36, 5.625deg-window=57
+  queue at sched time=6 msgs, drain-predicted wait=263 us, actual delay=263 us
+  context (prev 5 presents):
+    msg 316 sched=465140 exec=465260 delay=120
+    msg 317 sched=465157 exec=465310 delay=153
+    msg 318 sched=465170 exec=465360 delay=190
+    msg 319 sched=465187 exec=465410 delay=223
+    msg 320 sched=465230 exec=465460 delay=230
+    msg 321 sched=465247 exec=465510 delay=263  <- LATE
+
+LATE #4: ev_id=10322 msg_index=322 sched=465290 exec=465560 delay=270 us
+  azimuth=41.88 deg, 5.625deg-batch=7, arrivals before: 3.5deg-window=37, 5.625deg-window=58
+  queue at sched time=6 msgs, drain-predicted wait=270 us, actual delay=270 us
+  context (prev 5 presents):
+    msg 317 sched=465157 exec=465310 delay=153
+    msg 318 sched=465170 exec=465360 delay=190
+    msg 319 sched=465187 exec=465410 delay=223
+    msg 320 sched=465230 exec=465460 delay=230
+    msg 321 sched=465247 exec=465510 delay=263
+    msg 322 sched=465290 exec=465560 delay=270  <- LATE
+
+LATE #5: ev_id=10323 msg_index=323 sched=465350 exec=465610 delay=260 us
+  azimuth=41.88 deg, 5.625deg-batch=7, arrivals before: 3.5deg-window=38, 5.625deg-window=59
+  queue at sched time=6 msgs, drain-predicted wait=260 us, actual delay=260 us
+  context (prev 5 presents):
+    msg 318 sched=465170 exec=465360 delay=190
+    msg 319 sched=465187 exec=465410 delay=223
+    msg 320 sched=465230 exec=465460 delay=230
+    msg 321 sched=465247 exec=465510 delay=263
+    msg 322 sched=465290 exec=465560 delay=270
+    msg 323 sched=465350 exec=465610 delay=260  <- LATE
+
+LATE #6: ev_id=10524 msg_index=524 sched=1196148 exec=1196350 delay=202 us
+  azimuth=107.65 deg, 5.625deg-batch=19, arrivals before: 3.5deg-window=44, 5.625deg-window=51
+  queue at sched time=5 msgs, drain-predicted wait=202 us, actual delay=202 us
+  context (prev 5 presents):
+    msg 519 sched=1196058 exec=1196100 delay=42
+    msg 520 sched=1196074 exec=1196150 delay=76
+    msg 521 sched=1196104 exec=1196200 delay=96
+    msg 522 sched=1196118 exec=1196250 delay=132
+    msg 523 sched=1196134 exec=1196300 delay=166
+    msg 524 sched=1196148 exec=1196350 delay=202  <- LATE
+
+LATE #7: ev_id=10525 msg_index=525 sched=1196194 exec=1196400 delay=206 us
+  azimuth=107.66 deg, 5.625deg-batch=19, arrivals before: 3.5deg-window=45, 5.625deg-window=52
+  queue at sched time=5 msgs, drain-predicted wait=206 us, actual delay=206 us
+  context (prev 5 presents):
+    msg 520 sched=1196074 exec=1196150 delay=76
+    msg 521 sched=1196104 exec=1196200 delay=96
+    msg 522 sched=1196118 exec=1196250 delay=132
+    msg 523 sched=1196134 exec=1196300 delay=166
+    msg 524 sched=1196148 exec=1196350 delay=202
+    msg 525 sched=1196194 exec=1196400 delay=206  <- LATE
+
+LATE #8: ev_id=10625 msg_index=625 sched=1284072 exec=1284300 delay=228 us
+  azimuth=115.57 deg, 5.625deg-batch=20, arrivals before: 3.5deg-window=43, 5.625deg-window=69
+  queue at sched time=5 msgs, drain-predicted wait=228 us, actual delay=228 us
+  context (prev 5 presents):
+    msg 620 sched=1283974 exec=1284050 delay=76
+    msg 621 sched=1284004 exec=1284100 delay=96
+    msg 622 sched=1284012 exec=1284150 delay=138
+    msg 623 sched=1284042 exec=1284200 delay=158
+    msg 624 sched=1284064 exec=1284250 delay=186
+    msg 625 sched=1284072 exec=1284300 delay=228  <- LATE
+
+LATE #9: ev_id=10626 msg_index=626 sched=1284132 exec=1284350 delay=218 us
+  azimuth=115.57 deg, 5.625deg-batch=20, arrivals before: 3.5deg-window=44, 5.625deg-window=69
+  queue at sched time=5 msgs, drain-predicted wait=218 us, actual delay=218 us
+  context (prev 5 presents):
+    msg 621 sched=1284004 exec=1284100 delay=96
+    msg 622 sched=1284012 exec=1284150 delay=138
+    msg 623 sched=1284042 exec=1284200 delay=158
+    msg 624 sched=1284064 exec=1284250 delay=186
+    msg 625 sched=1284072 exec=1284300 delay=228
+    msg 626 sched=1284132 exec=1284350 delay=218  <- LATE
+
+LATE #10: ev_id=10627 msg_index=627 sched=1284192 exec=1284400 delay=208 us
+  azimuth=115.58 deg, 5.625deg-batch=20, arrivals before: 3.5deg-window=45, 5.625deg-window=68
+  queue at sched time=5 msgs, drain-predicted wait=208 us, actual delay=208 us
+  context (prev 5 presents):
+    msg 622 sched=1284012 exec=1284150 delay=138
+    msg 623 sched=1284042 exec=1284200 delay=158
+    msg 624 sched=1284064 exec=1284250 delay=186
+    msg 625 sched=1284072 exec=1284300 delay=228
+    msg 626 sched=1284132 exec=1284350 delay=218
+    msg 627 sched=1284192 exec=1284400 delay=208  <- LATE
+
+LATE #11: ev_id=10846 msg_index=846 sched=1586344 exec=1586550 delay=206 us
+  azimuth=142.77 deg, 5.625deg-batch=25, arrivals before: 3.5deg-window=10, 5.625deg-window=10
+  queue at sched time=5 msgs, drain-predicted wait=206 us, actual delay=206 us
+  context (prev 5 presents):
+    msg 841 sched=1586215 exec=1586300 delay=85
+    msg 842 sched=1586224 exec=1586350 delay=126
+    msg 843 sched=1586275 exec=1586400 delay=125
+    msg 844 sched=1586284 exec=1586450 delay=166
+    msg 845 sched=1586335 exec=1586500 delay=165
+    msg 846 sched=1586344 exec=1586550 delay=206  <- LATE
+
+LATE #12: ev_id=10847 msg_index=847 sched=1586374 exec=1586600 delay=226 us
+  azimuth=142.77 deg, 5.625deg-batch=25, arrivals before: 3.5deg-window=11, 5.625deg-window=11
+  queue at sched time=5 msgs, drain-predicted wait=226 us, actual delay=226 us
+  context (prev 5 presents):
+    msg 842 sched=1586224 exec=1586350 delay=126
+    msg 843 sched=1586275 exec=1586400 delay=125
+    msg 844 sched=1586284 exec=1586450 delay=166
+    msg 845 sched=1586335 exec=1586500 delay=165
+    msg 846 sched=1586344 exec=1586550 delay=206
+    msg 847 sched=1586374 exec=1586600 delay=226  <- LATE
+
+LATE #13: ev_id=10848 msg_index=848 sched=1586404 exec=1586650 delay=246 us
+  azimuth=142.78 deg, 5.625deg-batch=25, arrivals before: 3.5deg-window=12, 5.625deg-window=12
+  queue at sched time=5 msgs, drain-predicted wait=246 us, actual delay=246 us
+  context (prev 5 presents):
+    msg 843 sched=1586275 exec=1586400 delay=125
+    msg 844 sched=1586284 exec=1586450 delay=166
+    msg 845 sched=1586335 exec=1586500 delay=165
+    msg 846 sched=1586344 exec=1586550 delay=206
+    msg 847 sched=1586374 exec=1586600 delay=226
+    msg 848 sched=1586404 exec=1586650 delay=246  <- LATE
+
+LATE #14: ev_id=10849 msg_index=849 sched=1586464 exec=1586700 delay=236 us
+  azimuth=142.78 deg, 5.625deg-batch=25, arrivals before: 3.5deg-window=13, 5.625deg-window=13
+  queue at sched time=5 msgs, drain-predicted wait=236 us, actual delay=236 us
+  context (prev 5 presents):
+    msg 844 sched=1586284 exec=1586450 delay=166
+    msg 845 sched=1586335 exec=1586500 delay=165
+    msg 846 sched=1586344 exec=1586550 delay=206
+    msg 847 sched=1586374 exec=1586600 delay=226
+    msg 848 sched=1586404 exec=1586650 delay=246
+    msg 849 sched=1586464 exec=1586700 delay=236  <- LATE
+
+LATE #15: ev_id=11405 msg_index=1405 sched=3256568 exec=3256780 delay=212 us
+  azimuth=293.09 deg, 5.625deg-batch=52, arrivals before: 3.5deg-window=22, 5.625deg-window=62
+  queue at sched time=5 msgs, drain-predicted wait=212 us, actual delay=212 us
+  context (prev 5 presents):
+    msg 1400 sched=3256431 exec=3256530 delay=99
+    msg 1401 sched=3256448 exec=3256580 delay=132
+    msg 1402 sched=3256491 exec=3256630 delay=139
+    msg 1403 sched=3256508 exec=3256680 delay=172
+    msg 1404 sched=3256551 exec=3256730 delay=179
+    msg 1405 sched=3256568 exec=3256780 delay=212  <- LATE
+
+LATE #16: ev_id=11406 msg_index=1406 sched=3256611 exec=3256830 delay=219 us
+  azimuth=293.09 deg, 5.625deg-batch=52, arrivals before: 3.5deg-window=23, 5.625deg-window=63
+  queue at sched time=5 msgs, drain-predicted wait=219 us, actual delay=219 us
+  context (prev 5 presents):
+    msg 1401 sched=3256448 exec=3256580 delay=132
+    msg 1402 sched=3256491 exec=3256630 delay=139
+    msg 1403 sched=3256508 exec=3256680 delay=172
+    msg 1404 sched=3256551 exec=3256730 delay=179
+    msg 1405 sched=3256568 exec=3256780 delay=212
+    msg 1406 sched=3256611 exec=3256830 delay=219  <- LATE
+
+LATE #17: ev_id=11407 msg_index=1407 sched=3256671 exec=3256880 delay=209 us
+  azimuth=293.10 deg, 5.625deg-batch=52, arrivals before: 3.5deg-window=24, 5.625deg-window=64
+  queue at sched time=5 msgs, drain-predicted wait=209 us, actual delay=209 us
+  context (prev 5 presents):
+    msg 1402 sched=3256491 exec=3256630 delay=139
+    msg 1403 sched=3256508 exec=3256680 delay=172
+    msg 1404 sched=3256551 exec=3256730 delay=179
+    msg 1405 sched=3256568 exec=3256780 delay=212
+    msg 1406 sched=3256611 exec=3256830 delay=219
+    msg 1407 sched=3256671 exec=3256880 delay=209  <- LATE
+
+LATE #18: ev_id=11408 msg_index=1408 sched=3256701 exec=3256930 delay=229 us
+  azimuth=293.10 deg, 5.625deg-batch=52, arrivals before: 3.5deg-window=25, 5.625deg-window=65
+  queue at sched time=5 msgs, drain-predicted wait=229 us, actual delay=229 us
+  context (prev 5 presents):
+    msg 1403 sched=3256508 exec=3256680 delay=172
+    msg 1404 sched=3256551 exec=3256730 delay=179
+    msg 1405 sched=3256568 exec=3256780 delay=212
+    msg 1406 sched=3256611 exec=3256830 delay=219
+    msg 1407 sched=3256671 exec=3256880 delay=209
+    msg 1408 sched=3256701 exec=3256930 delay=229  <- LATE

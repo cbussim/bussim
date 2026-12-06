@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>BusSim.Core.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
+    <PackageReference Include="xunit" Version="2.7.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BusSim.Core\BusSim.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- bussim.dll が native フォルダにあれば出力へコピーする -->
+    <None Include="..\..\native\bussim.dll" Link="bussim.dll"
+          Condition="Exists('..\..\native\bussim.dll')"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\golden\frames-250-c.bin" Link="golden\frames-250-c.bin"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\golden\event-record.hex" Link="golden\event-record.hex"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\golden\execlog-record.hex" Link="golden\execlog-record.hex"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

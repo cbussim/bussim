@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BusSim — BusSim</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim メインページへ">
+            <img src="../assets/bussim-logo.png" alt="BusSim ロゴ" width="512" height="341">
+          </a>
+          <p class="side-lang"><a href="../index.html">English</a> · <span>日本語</span></p>
+          <nav aria-label="サイトメニュー">
+          <h3 class="side-group">ナビゲーション</h3>
+          <ul class="side-nav">
+            <li><a href="index.html" aria-current="page">ホーム</a></li>
+            <li><a href="download.html">ダウンロード</a></li>
+            <li><a href="hardware.html">対応ハードウェア</a></li>
+            <li><a href="formats.html">フォーマット</a></li>
+            <li><a href="decoder.html">デコーダ</a></li>
+          </ul>
+          <h3 class="side-group">プロジェクト</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">開発</a></li>
+            <li><a href="licenses.html">ライセンス</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">状態</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+<div class="crumb">
+          <span class="mono">BusSim Wiki</span>
+          <span aria-hidden="true">/</span>
+          <span>Main Page</span>
+          <nav aria-label="ページ内目次">
+            <a href="#features">設計目標と特徴</a>
+            <a href="#cando">できること</a>
+            <a href="#components">構成要素</a>
+            <a href="#tools">道具立て</a>
+            <a href="#status">状態</a>
+          </nav>
+        </div>
+
+        <div class="wiki-body">
+          <p class="from-line">BusSim プロジェクトのメインページ</p>
+          <h1><span class="en">BusSim</span></h1>
+          <p class="subtitle">16ビットバスインタフェースの通信シーケンスを、構築・実行・検証するための環境</p>
+
+          <div class="cols">
+            <div class="main-col">
+              <p class="lead">
+                <strong>BusSim</strong> プロジェクトは、16ビットバスインタフェースの通信シーケンスを<strong>構築・実行・検証</strong>するための、<strong>ポータブルでクロスプラットフォームなオープンソース環境</strong>の構築を目指します。マイコンが提示するバス信号と、PC側のシーケンス編集・実行・判定をひとつの環境にまとめ、机上とベンチで再実行できる手順として検証を残せるようにします。BusSim は公開仕様に基づいて設計された汎用のバスシミュレータであり、特定の装置に依存しない形で、バスに接続する機器の受信側の検証に使えることを目標としています。
+              </p>
+
+              <figure class="wave" aria-label="バス信号のタイミング図">
+                <svg viewBox="0 0 720 168" role="img" aria-labelledby="wave-title wave-desc">
+                  <title id="wave-title">16ビットバスの信号タイミング</title>
+                  <desc id="wave-desc">セクタ通知、フラグ、RDの順に信号が変化し、データ線にワードが提示される様子を示すタイミング図。</desc>
+                  <g font-family="IBM Plex Mono, monospace" font-size="11">
+                    <!-- labels -->
+                    <g fill="var(--ink-2)">
+                      <text x="0" y="26">SECTOR</text>
+                      <text x="0" y="66">FLAG</text>
+                      <text x="0" y="106">RD</text>
+                      <text x="0" y="146">DATA[15:0]</text>
+                    </g>
+                    <!-- grid -->
+                    <g stroke="var(--line)" stroke-width="1">
+                      <line x1="104" y1="8" x2="104" y2="158" stroke-dasharray="3 4" />
+                      <line x1="264" y1="8" x2="264" y2="158" stroke-dasharray="3 4" />
+                      <line x1="424" y1="8" x2="424" y2="158" stroke-dasharray="3 4" />
+                      <line x1="584" y1="8" x2="584" y2="158" stroke-dasharray="3 4" />
+                    </g>
+                    <!-- SECTOR -->
+                    <polyline points="104,30 184,30 184,14 216,14 216,30 344,30 344,14 376,14 376,30 504,30 504,14 536,14 536,30 712,30"
+                      fill="none" stroke="var(--ink-3)" stroke-width="1.6" />
+                    <!-- FLAG -->
+                    <polyline points="104,70 264,70 264,54 584,54 584,70 712,70"
+                      fill="none" stroke="var(--accent)" stroke-width="2" />
+                    <!-- RD -->
+                    <polyline points="104,110 296,110 296,94 328,94 328,110 360,110 360,94 392,94 392,110 456,110 456,94 488,94 488,110 520,110 520,94 552,94 552,110 712,110"
+                      fill="none" stroke="var(--link)" stroke-width="1.8" />
+                    <!-- DATA bus -->
+                    <g stroke="var(--ink-2)" stroke-width="1.6" fill="none">
+                      <polyline points="104,138 280,138 296,150 712,150" />
+                      <polyline points="104,150 280,150 296,138 712,138" />
+                    </g>
+                    <g fill="var(--ink)" font-size="11.5">
+                      <text x="330" y="147">W0</text>
+                      <text x="394" y="147">W1</text>
+                      <text x="490" y="147">W2</text>
+                      <text x="554" y="147">W3</text>
+                      <text x="620" y="147">…</text>
+                    </g>
+                    <text x="264" y="46" fill="var(--accent-ink)">提示開始</text>
+                    <text x="588" y="46" fill="var(--ink-3)">提示終了</text>
+                  </g>
+                </svg>
+                <figcaption>バス提示の基本形。フラグで提示を知らせ、相手側が RD で読み進めるたびに、データ線へ次のワードが出る。タイミングの実測と記録は PC 側の道具が担う。</figcaption>
+              </figure>
+
+              <div class="toc" role="navigation" aria-label="目次">
+                <h2>目次</h2>
+                <ol>
+                  <li><a href="#features">設計目標と特徴</a></li>
+                  <li><a href="#cando">BusSim でできること</a></li>
+                  <li><a href="#architecture">全体構成</a></li>
+                  <li><a href="#components">構成要素（サブプロジェクト）</a></li>
+                  <li><a href="#tools">周囲の道具立て</a></li>
+                  <li><a href="#download">ダウンロードとドキュメント</a></li>
+                  <li><a href="#development">開発</a></li>
+                  <li><a href="#status">状態</a></li>
+                </ol>
+              </div>
+
+              <h2 id="features"><span class="no">1</span>設計目標と特徴</h2>
+              <ul class="features">
+                <li>
+                  <span class="f-name">汎用バスインタフェース<span class="mono">16-BIT PARALLEL BUS</span></span>
+                  <p>アドレス／データ、<strong>RD</strong>、<strong>WR</strong>、割込み線を持つ <strong>16ビットバス</strong>をマイコンで提示するシミュレータ本体。信号の提示と受信をハードウェアに近い形で行い、相手側の受信動作をそのまま検証できる。</p>
+                </li>
+                <li>
+                  <span class="f-name">クロスプラットフォームな PC アプリ<span class="mono">GUI + CLI / .NET 8</span></span>
+                  <p>GUI（WPF）と CLI（.NET 8）が<strong>同じ Core</strong> を使う構成。画面での編集と、スクリプトからの自動実行が、同じシーケンス定義と同じ判定を通る。</p>
+                </li>
+                <li>
+                  <span class="f-name">マイクロ秒単位の実行と自動判定<span class="mono">EXECLOG</span></span>
+                  <p>シーケンスを<strong>マイクロ秒単位のタイミング</strong>で実行し、実行記録（<strong>EXECLOG</strong>）を自動で回収する。提示した数、欠落、遅延を記録から集計し、完結したかどうかを機械的に判定する。</p>
+                </li>
+                <li>
+                  <span class="f-name">テンプレート方式の大規模シナリオ<span class="mono">TEMPLATES</span></span>
+                  <p>応答メッセージのパターンを<strong>テンプレート</strong>として定義し、パラメータを変えて展開することで、多数の応答からなる大規模シナリオを構成できる。手作業で並べるのではなく、生成の手続きとして残す。</p>
+                </li>
+                <li>
+                  <span class="f-name">再利用可能な道具立て<span class="mono">OSS TOOLING</span></span>
+                  <p>pcap の再投入と再生、Mode S メッセージのデコード確認、バス波形の記録など、周辺の仕事には<strong>品質の確かめられた OSS</strong> を組み合わせる。自前で作るのは BusSim 固有の部分に絞る。</p>
+                </li>
+                <li>
+                  <span class="f-name">装置側は軽く保つ<span class="mono">THIN DEVICE SIDE</span></span>
+                  <p>シミュレータ本体は<strong>提示と受信に専念</strong>する。解釈、再生、デコード、集計といった処理は PC 側の道具が担い、本体に載せるものは最小限に保つ。</p>
+                </li>
+              </ul>
+
+              <h2 id="cando"><span class="no">2</span>BusSim でできること</h2>
+              <ol class="cando">
+                <li>
+                  <p>バスに接続する機器の受信側を、実機の前に机上とベンチで検証する
+                    <span class="sub">相手側の受信ファームウェアを対向に置き、実機なしで通信の確認を繰り返せる。</span>
+                  </p>
+                </li>
+                <li>
+                  <p>通信シーケンスをプロジェクトとして編集し、再実行可能な手順として残す
+                    <span class="sub">シーケンス、期待値、判定条件をセットで保存し、後から同じ条件でそのまま再実行できる。</span>
+                  </p>
+                </li>
+                <li>
+                  <p>実行記録から、提示数・欠落・遅延を自動で集計する
+                    <span class="sub">EXECLOG を読み、予定した投入と実際に供給された数を突き合わせて集計する。</span>
+                  </p>
+                </li>
+                <li>
+                  <p>キャプチャした通信（pcap）を再投入して、障害や変更の影響を再現する
+                    <span class="sub">過去に実際に流れた通信を記録から取り出し、同じ投入をもう一度流して振る舞いを比べる。</span>
+                  </p>
+                </li>
+                <li>
+                  <p>実データに基づいてテストデータを作り、公開仕様と照合する
+                    <span class="sub">テストデータは実測や記録を根拠に作り、公開仕様の規定と照合したうえで使う。</span>
+                  </p>
+                </li>
+              </ol>
+
+              <h2 id="architecture"><span class="no">3</span>全体構成</h2>
+              <p>PC アプリがシーケンスを組み立ててシミュレータ本体へ送り、本体が 16ビットバスへ信号を提示します。相手側はバスから読み取り、結果は実行記録として PC へ戻ります。キャプチャの再投入、デコード確認、波形の記録は、すべてバスと LAN の周囲に置いた道具が担います。</p>
+              <figure class="arch" aria-label="BusSim の全体構成図">
+                <svg viewBox="0 0 720 330" role="img" aria-labelledby="arch-title arch-desc">
+                  <title id="arch-title">BusSim の全体構成</title>
+                  <desc id="arch-desc">PCアプリ、シミュレータ本体、対向レシーバと、周囲のOSSツールの接続関係を示す構成図。</desc>
+                  <defs>
+                    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)" />
+                    </marker>
+                  </defs>
+                  <g font-family="'Noto Sans JP', sans-serif">
+                    <!-- PC box -->
+                    <rect x="16" y="30" width="212" height="150" fill="var(--surface)" stroke="var(--line-strong)" />
+                    <text x="32" y="56" font-size="13" font-weight="700" fill="var(--ink)">PC アプリケーション</text>
+                    <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--ink-2)">
+                      <text x="32" y="82">BusSim.App — GUI (WPF)</text>
+                      <text x="32" y="104">BusSim.Cli — CLI</text>
+                      <text x="32" y="126">BusSim.Core — 共通処理</text>
+                    </g>
+                    <text x="32" y="156" font-size="11.5" fill="var(--ink-3)">編集 ・ 実行 ・ EXECLOG の判定</text>
+
+                    <!-- Firmware box -->
+                    <rect x="292" y="30" width="196" height="150" fill="var(--accent-soft)" stroke="var(--accent)" />
+                    <text x="308" y="56" font-size="13" font-weight="700" fill="var(--ink)">シミュレータ本体</text>
+                    <g font-size="11.5" fill="var(--ink-2)">
+                      <text x="308" y="82">Renesas RA シリーズマイコン</text>
+                      <text x="308" y="104">FreeRTOS 上のファームウェア</text>
+                      <text x="308" y="126">提示と受信に専念（軽量）</text>
+                    </g>
+                    <text x="308" y="156" font-size="11.5" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">UDP :5000</text>
+
+                    <!-- Counterpart box -->
+                    <rect x="552" y="30" width="152" height="150" fill="var(--surface)" stroke="var(--line-strong)" />
+                    <text x="566" y="56" font-size="13" font-weight="700" fill="var(--ink)">対向レシーバ</text>
+                    <g font-size="11.5" fill="var(--ink-2)">
+                      <text x="566" y="82">評価相手側の</text>
+                      <text x="566" y="102">受信ファームウェア</text>
+                      <text x="566" y="126">検証対象の受信側</text>
+                    </g>
+
+                    <!-- LAN arrow -->
+                    <line x1="228" y1="88" x2="292" y2="88" stroke="var(--ink-3)" stroke-width="1.6" marker-end="url(#arr)" marker-start="url(#arr)" />
+                    <text x="232" y="76" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">LAN / UDP</text>
+                    <text x="230" y="112" font-size="11" fill="var(--ink-3)">シーケンス / 実行記録</text>
+
+                    <!-- Bus arrows -->
+                    <line x1="488" y1="88" x2="552" y2="88" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr)" marker-start="url(#arr)" />
+                    <text x="486" y="70" font-size="11" font-weight="700" fill="var(--accent-ink)" font-family="IBM Plex Mono, monospace">16-BIT BUS</text>
+                    <text x="490" y="112" font-size="11" fill="var(--ink-3)">ADDR / DATA ・ RD ・ WR ・ IRQ</text>
+
+                    <!-- Tools band -->
+                    <rect x="16" y="222" width="688" height="86" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-dasharray="5 4" />
+                    <text x="32" y="246" font-size="12.5" font-weight="700" fill="var(--ink)">周囲の道具立て（PC ・ ベンチ ・ VM 側）</text>
+                    <g font-size="11.5" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">
+                      <text x="32" y="272">Scapy — pcap の解釈と取り出し</text>
+                      <text x="330" y="272">tcpreplay — pcap の再生</text>
+                      <text x="32" y="294">pyModeS — Mode S デコード確認</text>
+                      <text x="330" y="294">Wireshark — ディセクタで記録を展開</text>
+                    </g>
+                    <text x="566" y="283" font-size="11.5" fill="var(--ink-2)">sigrok / PulseView</text>
+                    <text x="566" y="301" font-size="10.5" fill="var(--ink-3)">バス波形の記録</text>
+
+                    <!-- connectors to tools -->
+                    <line x1="122" y1="180" x2="122" y2="222" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="3 3" />
+                    <line x1="390" y1="180" x2="390" y2="222" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="3 3" />
+                    <line x1="628" y1="180" x2="628" y2="222" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="3 3" />
+                  </g>
+                </svg>
+                <figcaption>本体は提示と受信に絞り、pcap の解釈・再生、メッセージのデコード、波形の記録は周囲の道具が受け持つ。道具はいずれも装置の外側にあり、本体のファームウェアには何も足さない。</figcaption>
+              </figure>
+
+              <h2 id="components"><span class="no">4</span>構成要素（サブプロジェクト）</h2>
+              <p>BusSim は次のサブプロジェクトから構成されます。PC 側、本体側、試験環境、道具がそれぞれ独立に保たれ、境界は転送プロトコルとファイル形式で区切られています。</p>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr><th scope="col">サブプロジェクト</th><th scope="col">役割</th><th scope="col">技術</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="name"><span class="mono">BusSim.App</span> / <span class="mono">BusSim.Cli</span> / <span class="mono">BusSim.Core</span></td>
+                      <td>PC アプリケーション。シーケンスの編集と実行、EXECLOG の回収と判定を行う。GUI と CLI は同じ Core を使う。</td>
+                      <td class="tech">C# / .NET 8、GUI は WPF</td>
+                    </tr>
+                    <tr>
+                      <td class="name">シミュレータファームウェア</td>
+                      <td>シミュレータ本体。PC から受けたシーケンスを 16ビットバスへ提示し、相手側からの読み取りと書き込みを受ける。</td>
+                      <td class="tech">Renesas RA シリーズマイコン、FreeRTOS、C</td>
+                    </tr>
+                    <tr>
+                      <td class="name">対向レシーバ</td>
+                      <td>評価相手側の受信ファームウェア。本体の提示をバス経由で受け取り、受信結果を報告する。実機の受信側を置く前の対向として使う。</td>
+                      <td class="tech">Renesas RA シリーズマイコン、C</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">host-interop</span></td>
+                      <td>PC スタブと装置側をホスト上で対向させる試験環境。実機を使わずに転送と判定の動作を確認する。</td>
+                      <td class="tech">C（PC スタブ、装置側スタブ）</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">tools</span></td>
+                      <td>周辺ツールの置き場。pyModeS によるデコード確認、Wireshark ディセクタ、sigrok の取得手順など、本体の外側で使う道具をまとめる。</td>
+                      <td class="tech">Python、Lua、取得手順の記録</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2 id="tools"><span class="no">5</span>周囲の道具立て</h2>
+              <p>BusSim は、汎用の部分を実績のある OSS に任せ、固有の部分（転送プロトコル、シーケンスエンジン、提示の仕組み、判定）に開発を集中させる方針を取ります。現在組み合わせている道具は次のとおりです。</p>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr><th scope="col">道具</th><th scope="col">BusSim での役割</th><th scope="col">置き場所</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="name"><span class="mono">Scapy</span></td>
+                      <td>pcap を読み、本体宛のデータを取り出して、再投入できるフレーム列へ変換する。pcap の解釈は自前では書かない。</td>
+                      <td class="tech">PC / VM（Python）</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">tcpreplay</span></td>
+                      <td>記録した pcap をネットワークへ再生し、過去の通信をそのまま流し直す。</td>
+                      <td class="tech">Linux 環境（Windows では Cygwin 経由など）</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">pyModeS</span></td>
+                      <td>Mode S メッセージ（質問信号・応答）のデコード確認に使う。投入の中身の検証を担う。</td>
+                      <td class="tech">PC / VM（Python、オール Python）</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">Wireshark</span></td>
+                      <td>LAN 側の通信を記録する。BusSim の転送フレームと EXECLOG を展開する Lua ディセクタを併せて使う。</td>
+                      <td class="tech">PC / ベンチ</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">sigrok / PulseView</span></td>
+                      <td>バスそのものの証跡を取る。ロジックアナライザのプローブをデータ線、FLAG、RD などに当て、電圧の変化を時刻つきで記録する。通信には参加しないため、測定が通信自体を変えることはない。</td>
+                      <td class="tech">ベンチ（ロジックアナライザ + PC）</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>このほか、ファームウェアの土台として <strong>FreeRTOS</strong> とベンダ提供のソフトウェアパッケージを使います。装置側に載るのはこの土台と BusSim 固有の処理だけで、ログの解釈や再生、デコードは外側の道具が担います。</p>
+            </div>
+
+            <aside class="infobox" aria-label="プロジェクト概要">
+              <div class="ib-head">
+                <div class="name">BusSim</div>
+                <div class="tag">汎用バスシミュレータ環境</div>
+              </div>
+              <table>
+                <tr><th scope="row">対象</th><td>16ビットバスインタフェース（アドレス／データ、RD、WR、割込み線）</td></tr>
+                <tr><th scope="row">本体</th><td>Renesas RA シリーズマイコン + FreeRTOS</td></tr>
+                <tr><th scope="row">PC アプリ</th><td>C# / .NET 8（GUI: WPF、CLI、共通 Core）</td></tr>
+                <tr><th scope="row">接続</th><td>LAN（UDP）で PC と本体を接続</td></tr>
+                <tr><th scope="row">実行記録</th><td>EXECLOG を自動回収し、提示数・欠落・遅延を集計</td></tr>
+                <tr><th scope="row">併用する OSS</th><td>Scapy、tcpreplay、pyModeS、Wireshark、sigrok / PulseView</td></tr>
+                <tr><th scope="row">設計の基盤</th><td>公開仕様に基づく汎用設計</td></tr>
+                <tr><th scope="row">状態</th><td><span class="status-pill">開発中</span></td></tr>
+                <tr><th scope="row">ライセンス</th><td>Apache License 2.0</td></tr>
+              </table>
+            </aside>
+          </div>
+
+          <h2><span class="no">6</span>案内</h2>
+
+          <div class="guide">
+            <section class="box" id="download" style="scroll-margin-top:16px" aria-labelledby="g-download">
+              <h3 id="g-download">
+                <span class="glyph" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M2.5 13.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                ダウンロードとドキュメント
+              </h3>
+              <p><strong>現在開発中であり、公開は精選したスナップショットとして別途行う予定です。</strong>そのため、このページからはダウンロードは行えません。</p>
+              <ul>
+                <li>公開時に、ソース一式と設計ドキュメント、試験資産をまとめて提供する予定です</li>
+                <li>ドキュメントは、設計、バスインタフェースの仕様、手順（再実行の条件を含む）を対象とします</li>
+              </ul>
+            </section>
+
+            <section class="box" id="development" style="scroll-margin-top:16px" aria-labelledby="g-dev">
+              <h3 id="g-dev">
+                <span class="glyph" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                開発
+              </h3>
+              <p>開発は、シミュレータ本体、PC アプリ、対向レシーバ、試験環境を並行して進めています。</p>
+              <ul>
+                <li>本体と PC の対向確認は、ホスト上の試験環境（<span class="mono">host-interop</span>）と実機ベンチの両方で行います</li>
+                <li>検証の手順は、条件と判定基準を含めて再実行できる形で残します</li>
+                <li>周辺ツールの組み込み（pcap、デコード、波形記録）も開発の一部です</li>
+              </ul>
+            </section>
+
+            <section class="box" id="status" style="scroll-margin-top:16px" aria-labelledby="g-status">
+              <h3 id="g-status">
+                <span class="glyph" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 5.2V8l2 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                状態
+              </h3>
+              <ul>
+                <li><strong>開発中</strong> — 機能とインタフェースは変更されることがあります</li>
+                <li><strong>公開</strong> — 精選したスナップショットとして別途行う予定です</li>
+                <li><strong>ライセンス</strong> — Apache License 2.0（公開リポジトリに LICENSE を置きます）</li>
+              </ul>
+              <p>このページの記述は、公開時点の内容を約束するものではありません。</p>
+            </section>
+          </div>
+
+          <div class="note">
+            <strong>公開について:</strong>
+            BusSim は現在開発中であり、公開は精選したスナップショットとして別途行う予定です。ライセンスは Apache License 2.0 です。
+          </div>
+
+          
+        </div>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim は現在開発中です。公開は、精選したスナップショットとして別途行う予定です。ライセンスは Apache License 2.0 です。</p>
+        <p>連絡先: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

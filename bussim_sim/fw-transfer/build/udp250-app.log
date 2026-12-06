@@ -1,0 +1,6 @@
+app_run: listening on UDP 6120 (rate=0.140)
+app_run: table committed (events=3513 words=11809)
+app_run: START accepted (CRC verified)
+app_run: start delay (accept->run) = 5 us (host reference)
+app_run: validate_err=0 done=1 end_t=4000000 presents=1687 ok=1669 late=18 contention=0 other=0 underrun=0 max_delay=270 served=11809 log=3513
+app_run: execlog sent (3513 entries) via UDP

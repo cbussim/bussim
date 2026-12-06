@@ -1,0 +1,8 @@
+relay: DUP pc->dev #3
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bus-mock-bench/fw-transfer/udp_relay.py", line 105, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/bus-mock-bench/fw-transfer/udp_relay.py", line 88, in main
+    dev_side.sendto(data, dev_addr)
+ConnectionRefusedError: [Errno 111] Connection refused

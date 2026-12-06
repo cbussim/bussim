@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ライセンス — BusSim</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim メインページへ">
+            <img src="../assets/bussim-logo.png" alt="BusSim ロゴ" width="512" height="341">
+          </a>
+          <p class="side-lang"><a href="../licenses.html">English</a> · <span>日本語</span></p>
+          <nav aria-label="サイトメニュー">
+          <h3 class="side-group">ナビゲーション</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="download.html">ダウンロード</a></li>
+            <li><a href="hardware.html">対応ハードウェア</a></li>
+            <li><a href="formats.html">フォーマット</a></li>
+            <li><a href="decoder.html">デコーダ</a></li>
+          </ul>
+          <h3 class="side-group">プロジェクト</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">開発</a></li>
+            <li><a href="licenses.html" aria-current="page">ライセンス</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">状態</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>ライセンス</h1>
+        <p>BusSim 本体と、BusSim が利用している OSS のライセンスです。各ライセンスの条文（全文）へのリンクを付けています。</p>
+        <table>
+          <thead><tr><th>対象</th><th>ライセンス</th><th>条文</th></tr></thead>
+          <tbody>
+            <tr><td>BusSim 本体</td><td>Apache License 2.0</td><td><a href="../licenses/Apache-2.0.txt">Apache-2.0.txt</a></td></tr>
+            <tr><td>FreeRTOS Kernel V10.6.1（本体ファームウェアに組み込み、カーネル未改変）</td><td>MIT License</td><td><a href="../licenses/MIT-FreeRTOS.txt">MIT-FreeRTOS.txt</a></td></tr>
+            <tr><td>Scapy / Wireshark（TShark）4.2.2（PC 側ツール）</td><td>GPL-2.0</td><td><a href="../licenses/GPL-2.0.txt">GPL-2.0.txt</a></td></tr>
+            <tr><td>pyModeS 3.7.0 / tcpreplay / sigrok（PC 側ツール）</td><td>GPL-3.0</td><td><a href="../licenses/GPL-3.0.txt">GPL-3.0.txt</a></td></tr>
+            <tr><td>Python 3.12（実行基盤）</td><td>Python Software Foundation License Version 2</td><td><a href="../licenses/PSF-2.0.txt">PSF-2.0.txt</a></td></tr>
+            <tr><td>.NET 8（PC アプリの基盤）</td><td>MIT License</td><td><a href="../licenses/MIT-dotnet.txt">MIT-dotnet.txt</a></td></tr>
+          </tbody>
+        </table>
+        <p>GPL のツールは PC 側でのみ使い、装置の本体ファームウェアには組み込んでいません。Renesas FSP は OSS ではなく、公開リポジトリにも含めません。</p>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim は現在開発中です。公開は、精選したスナップショットとして別途行う予定です。ライセンスは Apache License 2.0 です。</p>
+        <p>連絡先: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

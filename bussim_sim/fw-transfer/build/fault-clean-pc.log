@@ -1,0 +1,3 @@
+pc_send: targets=250 msgs=1687 events=3513 words=11809 table_crc32=758eb0e9 data_crc32=8df23f52 -> udp 127.0.0.1:6310
+pc_send: logsummary total=3513 abnormal=18 max_delay=270 det_peak=0 det_abn=18 dropped=0 tier3=0
+pc_send: execlog collected: 3513 records in 37 frames (complete) -> build/fault-clean-execlog.bin

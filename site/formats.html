@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formats — BusSim</title>
+<link rel="stylesheet" href="assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim main page">
+            <img src="assets/bussim-logo.png" alt="BusSim logo" width="512" height="341">
+          </a>
+          <p class="side-lang"><span>English</span> · <a href="ja/formats.html">日本語</a></p>
+          <nav aria-label="Site menu">
+          <h3 class="side-group">Navigation</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="hardware.html">Hardware</a></li>
+            <li><a href="formats.html" aria-current="page">Formats</a></li>
+            <li><a href="decoder.html">Decoder</a></li>
+          </ul>
+          <h3 class="side-group">Project</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">Development</a></li>
+            <li><a href="licenses.html">Licenses</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">Status</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>Formats</h1>
+        <p>The data formats that BusSim reads and writes. The details of each format are described in the design documents in the repository.</p>
+        <table>
+          <thead><tr><th>Format</th><th>Input</th><th>Output</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Sequence definition (JSON)</td><td>✓</td><td>✓</td><td>The definition of a sequence and its presentation data, created with the PC application.</td></tr>
+            <tr><td>Frame stream (binary)</td><td>✓</td><td>✓</td><td>The series of frames sent to the device; the unit of transfer.</td></tr>
+            <tr><td>pcap</td><td>✓</td><td>—</td><td>A recording of the traffic that flowed over the LAN. The data addressed to the device can be extracted and re-injected as input.</td></tr>
+            <tr><td>EXECLOG</td><td>—</td><td>✓</td><td>The execution log of the device. The execution result of each event is recorded, and is used to judge completion.</td></tr>
+            <tr><td>LOGSUM</td><td>—</td><td>✓</td><td>A summary of the execution log.</td></tr>
+            <tr><td>Mode S message (hex text)</td><td>✓</td><td>—</td><td>The input of the decoder (pyModeS). One message is written per line.</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim is under development. Its release is planned separately as a curated snapshot. License: Apache License 2.0.</p>
+        <p>Contact: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

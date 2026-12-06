@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.5.0</Version>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>BusSim.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusSim.Core\BusSim.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- bussim.dll が native フォルダにあれば出力へコピーする -->
+    <None Include="..\..\native\bussim.dll" Link="bussim.dll"
+          Condition="Exists('..\..\native\bussim.dll')"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

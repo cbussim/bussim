@@ -1,0 +1,13 @@
+bin/
+obj/
+Debug/
+Release/
+*.elf
+*.srec
+*.map
+*.o
+*.so
+*.a
+__pycache__/
+*.pyc
+.vs/

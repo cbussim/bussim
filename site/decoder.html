@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoder — BusSim</title>
+<link rel="stylesheet" href="assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim main page">
+            <img src="assets/bussim-logo.png" alt="BusSim logo" width="512" height="341">
+          </a>
+          <p class="side-lang"><span>English</span> · <a href="ja/decoder.html">日本語</a></p>
+          <nav aria-label="Site menu">
+          <h3 class="side-group">Navigation</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="hardware.html">Hardware</a></li>
+            <li><a href="formats.html">Formats</a></li>
+            <li><a href="decoder.html" aria-current="page">Decoder</a></li>
+          </ul>
+          <h3 class="side-group">Project</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">Development</a></li>
+            <li><a href="licenses.html">Licenses</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">Status</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>Decoder</h1>
+        <p>BusSim uses the open-source <strong>pyModeS</strong> to decode Mode S messages. The decoder's role is the creation and verification of test data: test data created from real data or public specifications is decoded to check that it forms correct messages.</p>
+        <h2>Coverage</h2>
+        <ul>
+          <li>Decoding of the downlink surveillance formats and ADS-B (extended squitter).</li>
+          <li>Decoding of the Comm-B registers (BDS).</li>
+          <li>Uplink decoding (such as the UF11 all-call) — a feature added in pyModeS 3.7.0.</li>
+        </ul>
+        <h2>Its place in BusSim</h2>
+        <p>The words BusSim presents on the bus are in BusSim's internal format and are not the decoder's target. The decoder handles Mode S messages themselves, and is in charge of the layer that checks the content of the data.</p>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim is under development. Its release is planned separately as a curated snapshot. License: Apache License 2.0.</p>
+        <p>Contact: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

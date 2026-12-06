@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development — BusSim</title>
+<link rel="stylesheet" href="assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim main page">
+            <img src="assets/bussim-logo.png" alt="BusSim logo" width="512" height="341">
+          </a>
+          <p class="side-lang"><span>English</span> · <a href="ja/development.html">日本語</a></p>
+          <nav aria-label="Site menu">
+          <h3 class="side-group">Navigation</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="hardware.html">Hardware</a></li>
+            <li><a href="formats.html">Formats</a></li>
+            <li><a href="decoder.html">Decoder</a></li>
+          </ul>
+          <h3 class="side-group">Project</h3>
+          <ul class="side-nav">
+            <li><a href="development.html" aria-current="page">Development</a></li>
+            <li><a href="licenses.html">Licenses</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">Status</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>Development</h1>
+        <p>Information about the development of BusSim. The source code is managed in a Git repository; the repository URL will be published on this page at release.</p>
+        <h2>Source layout</h2>
+        <table>
+          <thead><tr><th>Component</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td>pc-app-csharp</td><td>The PC application (BusSim.App / BusSim.Cli / BusSim.Core).</td></tr>
+            <tr><td>fw-engine</td><td>The sequence execution engine.</td></tr>
+            <tr><td>fw-ra8d-backend</td><td>The bus presentation backend of the simulator side.</td></tr>
+            <tr><td>fw-transfer</td><td>The transfer between the PC and the device (including the host-side interop checks).</td></tr>
+            <tr><td>fw-ra8p-receiver</td><td>The firmware of the counterpart receiver.</td></tr>
+            <tr><td>tools</td><td>The pyModeS decoder, the Wireshark dissector, notes on using sigrok, and more.</td></tr>
+          </tbody>
+        </table>
+        <h2>Building</h2>
+        <ul>
+          <li>PC application — built with Visual Studio, targeting .NET 8.</li>
+          <li>Firmware — built with Renesas e² studio and FSP.</li>
+        </ul>
+        <h2>Testing</h2>
+        <p>Host-side unit tests and checks on real hardware are used together. Host-side results are desk-level checks; the final judgment is made from measurements on real hardware.</p>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim is under development. Its release is planned separately as a curated snapshot. License: Apache License 2.0.</p>
+        <p>Contact: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+== build ==
+build OK
+== case 1: stage6-min ==
+-- stage6min: send rc=0, device rc=0
+stub_check_send: 5 frames sent from build/stage6-min-pc-to-device.bin
+stub_check_send: execlog: 3 records, completed=True
+host_stub_run: listening on port 5110 (RA8D backend + rx stub)
+host_stub_run: table committed (events=3 words=7)
+host_stub_run: START accepted (CRC verified)
+host_stub_run: engine started (validate_err=0)
+host_stub_run: done=1 presents=1 ok=1 late=0 contention=0 other=0 underrun=0 max_delay=0 log=3
+host_stub_run: execlog sent (3 entries)
+host_stub_run: backend presents_started=1 presents_completed=1 words_served=7 stall_events=0 claim_defers=0
+host_stub_run: backend diag arm_rejected=0 arm_miss=1 imm_starts=0 timer_starts=0 arm_timer_reject=0 flag_state=0 serving=0 idx=7 driving=0
+host_stub_run: stub taken=7 words_read=7 total_msgs=1 resync_drops=0 pattern_errors=0 has_first_error=0
+host_stub_run: stub kind 0xC received=1 lost=0 dup_ooo=0 synced=1 last_seq=1
+host_stub_run: stub kind 0x8 received=0 lost=0 dup_ooo=0 synced=0 last_seq=0
+host_stub_run: stub words (n=7): C001 1111 1111 1111 1111 1111 2222
+PASS: stage6min execlog complete
+PASS: stage6min stub took 7 words
+PASS: stage6min stub verified 1 msg
+== case 2: pc-stub-check ==
+-- pcstub: send rc=0, device rc=0
+stub_check_send: 5 frames sent from build/pc-stub-check-pc-to-device.bin
+stub_check_send: execlog: 9 records, completed=True
+host_stub_run: listening on port 5112 (RA8D backend + rx stub)
+host_stub_run: table committed (events=9 words=28)
+host_stub_run: START accepted (CRC verified)
+host_stub_run: engine started (validate_err=0)
+host_stub_run: done=1 presents=4 ok=2 late=0 contention=2 other=0 underrun=0 max_delay=250 log=9
+host_stub_run: execlog sent (9 entries)
+host_stub_run: backend presents_started=4 presents_completed=4 words_served=28 stall_events=0 claim_defers=0
+host_stub_run: backend diag arm_rejected=0 arm_miss=4 imm_starts=0 timer_starts=0 arm_timer_reject=0 flag_state=0 serving=0 idx=7 driving=0
+host_stub_run: stub taken=28 words_read=28 total_msgs=4 resync_drops=0 pattern_errors=0 has_first_error=0
+host_stub_run: stub kind 0xC received=2 lost=0 dup_ooo=0 synced=1 last_seq=2
+host_stub_run: stub kind 0x8 received=2 lost=0 dup_ooo=0 synced=1 last_seq=2
+host_stub_run: stub words (n=28): C001 1111 1111 1111 1111 1111 5555 8001 8001 8001 8001 8001 8001 8001 C002 1111 1111 1111 1111 1111 1111 8002 1111 1111 3333 3333 3333 3333
+PASS: pcstub execlog complete
+PASS: pcstub backend completed 4
+PASS: pcstub backend served 28
+PASS: pcstub stub took 28 words
+PASS: pcstub stub verified 4 msgs
+PASS: pcstub reply kind x2
+PASS: pcstub sweep kind x2
+run_host_interop: ALL PASS

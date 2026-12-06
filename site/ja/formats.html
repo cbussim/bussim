@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォーマット — BusSim</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim メインページへ">
+            <img src="../assets/bussim-logo.png" alt="BusSim ロゴ" width="512" height="341">
+          </a>
+          <p class="side-lang"><a href="../formats.html">English</a> · <span>日本語</span></p>
+          <nav aria-label="サイトメニュー">
+          <h3 class="side-group">ナビゲーション</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="download.html">ダウンロード</a></li>
+            <li><a href="hardware.html">対応ハードウェア</a></li>
+            <li><a href="formats.html" aria-current="page">フォーマット</a></li>
+            <li><a href="decoder.html">デコーダ</a></li>
+          </ul>
+          <h3 class="side-group">プロジェクト</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">開発</a></li>
+            <li><a href="licenses.html">ライセンス</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">状態</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>フォーマット</h1>
+        <p>BusSim が読み書きするデータ形式の一覧です。形式の詳細は、リポジトリ内の設計文書に記載します。</p>
+        <table>
+          <thead><tr><th>形式</th><th>入力</th><th>出力</th><th>説明</th></tr></thead>
+          <tbody>
+            <tr><td>シーケンス定義（JSON）</td><td>✓</td><td>✓</td><td>PC アプリで作成する、シーケンスと提示データの定義です。</td></tr>
+            <tr><td>フレームストリーム（バイナリ）</td><td>✓</td><td>✓</td><td>デバイスへ送るフレームの列です。転送の単位になります。</td></tr>
+            <tr><td>pcap</td><td>✓</td><td>—</td><td>LAN を流れた通信の記録です。デバイス宛てのデータを抽出して、入力として再投入できます。</td></tr>
+            <tr><td>EXECLOG</td><td>—</td><td>✓</td><td>デバイスの実行ログです。イベントごとの実行結果が記録され、完了の判定に使います。</td></tr>
+            <tr><td>LOGSUM</td><td>—</td><td>✓</td><td>実行ログの要約です。</td></tr>
+            <tr><td>Mode S メッセージ（16進テキスト）</td><td>✓</td><td>—</td><td>デコーダ（pyModeS）の入力です。1行に1メッセージを書きます。</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim は現在開発中です。公開は、精選したスナップショットとして別途行う予定です。ライセンスは Apache License 2.0 です。</p>
+        <p>連絡先: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

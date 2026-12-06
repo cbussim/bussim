@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BusSim — BusSim</title>
+<link rel="stylesheet" href="assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim main page">
+            <img src="assets/bussim-logo.png" alt="BusSim logo" width="512" height="341">
+          </a>
+          <p class="side-lang"><span>English</span> · <a href="ja/index.html">日本語</a></p>
+          <nav aria-label="Site menu">
+          <h3 class="side-group">Navigation</h3>
+          <ul class="side-nav">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="hardware.html">Hardware</a></li>
+            <li><a href="formats.html">Formats</a></li>
+            <li><a href="decoder.html">Decoder</a></li>
+          </ul>
+          <h3 class="side-group">Project</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">Development</a></li>
+            <li><a href="licenses.html">Licenses</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">Status</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+<div class="crumb">
+          <span class="mono">BusSim Wiki</span>
+          <span aria-hidden="true">/</span>
+          <span>Main Page</span>
+          <nav aria-label="On this page">
+            <a href="#features">Design goals and features</a>
+            <a href="#cando">What BusSim can do</a>
+            <a href="#components">Components</a>
+            <a href="#tools">Tooling</a>
+            <a href="#status">Status</a>
+          </nav>
+        </div>
+
+        <div class="wiki-body">
+          <p class="from-line">The main page of the BusSim project</p>
+          <h1><span class="en">BusSim</span></h1>
+          <p class="subtitle">An environment for building, executing and verifying communication sequences over a 16-bit bus interface</p>
+
+          <div class="cols">
+            <div class="main-col">
+              <p class="lead">
+                The <strong>BusSim</strong> project aims to build a <strong>portable, cross-platform open-source environment</strong> for <strong>building, executing and verifying</strong> communication sequences over a 16-bit bus interface. It brings together bus signals presented by a microcontroller and sequence editing, execution and judgment on the PC side in a single environment, so that verification can be left as a procedure that can be re-run on the desk and on the bench. BusSim is a general-purpose bus simulator designed from public specifications; its goal is to verify the receiving side of equipment connected to the bus, without depending on any specific device.
+              </p>
+
+              <figure class="wave" aria-label="Timing diagram of the bus signals">
+                <svg viewBox="0 0 720 168" role="img" aria-labelledby="wave-title wave-desc">
+                  <title id="wave-title">Signal timing of the 16-bit bus</title>
+                  <desc id="wave-desc">A timing diagram showing the sector notification, the flag and RD changing in order, and words being presented on the data lines.</desc>
+                  <g font-family="IBM Plex Mono, monospace" font-size="11">
+                    <!-- labels -->
+                    <g fill="var(--ink-2)">
+                      <text x="0" y="26">SECTOR</text>
+                      <text x="0" y="66">FLAG</text>
+                      <text x="0" y="106">RD</text>
+                      <text x="0" y="146">DATA[15:0]</text>
+                    </g>
+                    <!-- grid -->
+                    <g stroke="var(--line)" stroke-width="1">
+                      <line x1="104" y1="8" x2="104" y2="158" stroke-dasharray="3 4" />
+                      <line x1="264" y1="8" x2="264" y2="158" stroke-dasharray="3 4" />
+                      <line x1="424" y1="8" x2="424" y2="158" stroke-dasharray="3 4" />
+                      <line x1="584" y1="8" x2="584" y2="158" stroke-dasharray="3 4" />
+                    </g>
+                    <!-- SECTOR -->
+                    <polyline points="104,30 184,30 184,14 216,14 216,30 344,30 344,14 376,14 376,30 504,30 504,14 536,14 536,30 712,30"
+                      fill="none" stroke="var(--ink-3)" stroke-width="1.6" />
+                    <!-- FLAG -->
+                    <polyline points="104,70 264,70 264,54 584,54 584,70 712,70"
+                      fill="none" stroke="var(--accent)" stroke-width="2" />
+                    <!-- RD -->
+                    <polyline points="104,110 296,110 296,94 328,94 328,110 360,110 360,94 392,94 392,110 456,110 456,94 488,94 488,110 520,110 520,94 552,94 552,110 712,110"
+                      fill="none" stroke="var(--link)" stroke-width="1.8" />
+                    <!-- DATA bus -->
+                    <g stroke="var(--ink-2)" stroke-width="1.6" fill="none">
+                      <polyline points="104,138 280,138 296,150 712,150" />
+                      <polyline points="104,150 280,150 296,138 712,138" />
+                    </g>
+                    <g fill="var(--ink)" font-size="11.5">
+                      <text x="330" y="147">W0</text>
+                      <text x="394" y="147">W1</text>
+                      <text x="490" y="147">W2</text>
+                      <text x="554" y="147">W3</text>
+                      <text x="620" y="147">…</text>
+                    </g>
+                    <text x="264" y="46" fill="var(--accent-ink)">Presentation starts</text>
+                    <text x="588" y="46" fill="var(--ink-3)">Presentation ends</text>
+                  </g>
+                </svg>
+                <figcaption>The basic form of a bus presentation. The flag announces a presentation, and each time the other side reads with RD, the next word is driven onto the data lines. Measuring and recording the timing is handled by tools on the PC side.</figcaption>
+              </figure>
+
+              <div class="toc" role="navigation" aria-label="Contents">
+                <h2>Contents</h2>
+                <ol>
+                  <li><a href="#features">Design goals and features</a></li>
+                  <li><a href="#cando">What BusSim can do</a></li>
+                  <li><a href="#architecture">Overall architecture</a></li>
+                  <li><a href="#components">Components (sub-projects)</a></li>
+                  <li><a href="#tools">Surrounding tooling</a></li>
+                  <li><a href="#download">Download and documentation</a></li>
+                  <li><a href="#development">Development</a></li>
+                  <li><a href="#status">Status</a></li>
+                </ol>
+              </div>
+
+              <h2 id="features"><span class="no">1</span>Design goals and features</h2>
+              <ul class="features">
+                <li>
+                  <span class="f-name">General-purpose bus interface<span class="mono">16-BIT PARALLEL BUS</span></span>
+                  <p>The simulator itself presents a <strong>16-bit bus</strong> with address/data lines, <strong>RD</strong>, <strong>WR</strong> and interrupt lines from a microcontroller. Signals are presented and received in a form close to real hardware, so the receiving behaviour of the other side can be verified as it is.</p>
+                </li>
+                <li>
+                  <span class="f-name">Cross-platform PC application<span class="mono">GUI + CLI / .NET 8</span></span>
+                  <p>The GUI (WPF) and the CLI (.NET 8) are built to use <strong>the same Core</strong>. Editing on screen and automated execution from scripts pass through the same sequence definitions and the same judgment.</p>
+                </li>
+                <li>
+                  <span class="f-name">Microsecond-level execution and automatic judgment<span class="mono">EXECLOG</span></span>
+                  <p>Sequences are executed with <strong>microsecond-level timing</strong>, and the execution log (<strong>EXECLOG</strong>) is collected automatically. Presented counts, losses and delays are totalled from the log, and whether a run completed is judged mechanically.</p>
+                </li>
+                <li>
+                  <span class="f-name">Large scenarios by templates<span class="mono">TEMPLATES</span></span>
+                  <p>Response message patterns are defined as <strong>templates</strong> and expanded with varying parameters, so large scenarios made of many responses can be composed. They are left as a generation procedure, not arranged by hand.</p>
+                </li>
+                <li>
+                  <span class="f-name">Reusable tooling<span class="mono">OSS TOOLING</span></span>
+                  <p>For surrounding work such as re-injecting and replaying pcap, checking the decoding of Mode S messages, and recording bus waveforms, BusSim combines <strong>proven open-source software</strong>. What is built in-house is kept to the parts specific to BusSim.</p>
+                </li>
+                <li>
+                  <span class="f-name">A thin device side<span class="mono">THIN DEVICE SIDE</span></span>
+                  <p>The simulator itself <strong>concentrates on presentation and reception</strong>. Interpretation, replay, decoding and totalling are handled by tools on the PC side, and what runs on the device is kept to a minimum.</p>
+                </li>
+              </ul>
+
+              <h2 id="cando"><span class="no">2</span>What BusSim can do</h2>
+              <ol class="cando">
+                <li>
+                  <p>Verify the receiving side of equipment connected to the bus, on the desk and on the bench, before the real unit
+                    <span class="sub">With the other side's receiving firmware placed as the counterpart, communication checks can be repeated without the real unit.</span>
+                  </p>
+                </li>
+                <li>
+                  <p>Edit a communication sequence as a project and keep it as a re-executable procedure
+                    <span class="sub">The sequence, the expected values and the judgment conditions are saved as a set, and can be re-run later under exactly the same conditions.</span>
+                  </p>
+                </li>
+                <li>
+                  <p>Total presented counts, losses and delays automatically from the execution log
+                    <span class="sub">The EXECLOG is read and the planned input is collated against the number actually supplied.</span>
+                  </p>
+                </li>
+                <li>
+                  <p>Re-inject captured traffic (pcap) to reproduce the effects of faults or changes
+                    <span class="sub">Traffic that actually flowed in the past is taken out of the recording and run once more, so behaviour can be compared.</span>
+                  </p>
+                </li>
+                <li>
+                  <p>Create test data from real data and check it against public specifications
+                    <span class="sub">Test data is created from measurements and recordings, and is used after being checked against the provisions of public specifications.</span>
+                  </p>
+                </li>
+              </ol>
+
+              <h2 id="architecture"><span class="no">3</span>Overall architecture</h2>
+              <p>The PC application assembles a sequence and sends it to the simulator, which presents the signals on the 16-bit bus. The other side reads from the bus, and the results return to the PC as an execution log. Re-injection of captures, decoding checks and waveform recording are all handled by tools placed around the bus and the LAN.</p>
+              <figure class="arch" aria-label="Overall architecture of BusSim">
+                <svg viewBox="0 0 720 330" role="img" aria-labelledby="arch-title arch-desc">
+                  <title id="arch-title">Overall architecture of BusSim</title>
+                  <desc id="arch-desc">An architecture diagram showing how the PC application, the simulator, the counterpart receiver and the surrounding OSS tools are connected.</desc>
+                  <defs>
+                    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)" />
+                    </marker>
+                  </defs>
+                  <g font-family="'Noto Sans JP', sans-serif">
+                    <!-- PC box -->
+                    <rect x="16" y="30" width="212" height="150" fill="var(--surface)" stroke="var(--line-strong)" />
+                    <text x="32" y="56" font-size="13" font-weight="700" fill="var(--ink)">PC Application</text>
+                    <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--ink-2)">
+                      <text x="32" y="82">BusSim.App — GUI (WPF)</text>
+                      <text x="32" y="104">BusSim.Cli — CLI</text>
+                      <text x="32" y="126">BusSim.Core — shared core</text>
+                    </g>
+                    <text x="32" y="156" font-size="11.5" fill="var(--ink-3)">Edit · Execute · Judge EXECLOG</text>
+
+                    <!-- Firmware box -->
+                    <rect x="292" y="30" width="196" height="150" fill="var(--accent-soft)" stroke="var(--accent)" />
+                    <text x="308" y="56" font-size="13" font-weight="700" fill="var(--ink)">Simulator</text>
+                    <g font-size="11.5" fill="var(--ink-2)">
+                      <text x="308" y="82">Renesas RA series MCU</text>
+                      <text x="308" y="104">Firmware on FreeRTOS</text>
+                      <text x="308" y="126">Presentation and reception only (thin)</text>
+                    </g>
+                    <text x="308" y="156" font-size="11.5" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">UDP :5000</text>
+
+                    <!-- Counterpart box -->
+                    <rect x="552" y="30" width="152" height="150" fill="var(--surface)" stroke="var(--line-strong)" />
+                    <text x="566" y="56" font-size="13" font-weight="700" fill="var(--ink)">Counterpart Receiver</text>
+                    <g font-size="11.5" fill="var(--ink-2)">
+                      <text x="566" y="82">Receiving firmware</text>
+                      <text x="566" y="102">of the side under test</text>
+                      <text x="566" y="126">The receiving side being verified</text>
+                    </g>
+
+                    <!-- LAN arrow -->
+                    <line x1="228" y1="88" x2="292" y2="88" stroke="var(--ink-3)" stroke-width="1.6" marker-end="url(#arr)" marker-start="url(#arr)" />
+                    <text x="232" y="76" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">LAN / UDP</text>
+                    <text x="230" y="112" font-size="11" fill="var(--ink-3)">Sequences / execution logs</text>
+
+                    <!-- Bus arrows -->
+                    <line x1="488" y1="88" x2="552" y2="88" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr)" marker-start="url(#arr)" />
+                    <text x="486" y="70" font-size="11" font-weight="700" fill="var(--accent-ink)" font-family="IBM Plex Mono, monospace">16-BIT BUS</text>
+                    <text x="490" y="112" font-size="11" fill="var(--ink-3)">ADDR / DATA · RD · WR · IRQ</text>
+
+                    <!-- Tools band -->
+                    <rect x="16" y="222" width="688" height="86" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-dasharray="5 4" />
+                    <text x="32" y="246" font-size="12.5" font-weight="700" fill="var(--ink)">Surrounding tooling (PC / bench / VM side)</text>
+                    <g font-size="11.5" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">
+                      <text x="32" y="272">Scapy — pcap parsing and extraction</text>
+                      <text x="330" y="272">tcpreplay — pcap replay</text>
+                      <text x="32" y="294">pyModeS — Mode S decoding checks</text>
+                      <text x="330" y="294">Wireshark — dissector for the logs</text>
+                    </g>
+                    <text x="566" y="283" font-size="11.5" fill="var(--ink-2)">sigrok / PulseView</text>
+                    <text x="566" y="301" font-size="10.5" fill="var(--ink-3)">Bus waveform recording</text>
+
+                    <!-- connectors to tools -->
+                    <line x1="122" y1="180" x2="122" y2="222" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="3 3" />
+                    <line x1="390" y1="180" x2="390" y2="222" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="3 3" />
+                    <line x1="628" y1="180" x2="628" y2="222" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="3 3" />
+                  </g>
+                </svg>
+                <figcaption>The device itself is kept to presentation and reception; parsing and replaying pcap, decoding messages and recording waveforms are handled by the surrounding tools. Every tool sits outside the device, and nothing is added to the device firmware.</figcaption>
+              </figure>
+
+              <h2 id="components"><span class="no">4</span>Components (sub-projects)</h2>
+              <p>BusSim consists of the following sub-projects. The PC side, the device side, the test environment and the tools are each kept independent, and the boundaries are drawn by the transfer protocol and the file formats.</p>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr><th scope="col">Sub-project</th><th scope="col">Role</th><th scope="col">Technology</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="name"><span class="mono">BusSim.App</span> / <span class="mono">BusSim.Cli</span> / <span class="mono">BusSim.Core</span></td>
+                      <td>The PC application. Edits and executes sequences, and collects and judges the EXECLOG. The GUI and the CLI use the same Core.</td>
+                      <td class="tech">C# / .NET 8, WPF for the GUI</td>
+                    </tr>
+                    <tr>
+                      <td class="name">Simulator firmware</td>
+                      <td>The simulator itself. Presents sequences received from the PC onto the 16-bit bus, and accepts reads and writes from the other side.</td>
+                      <td class="tech">Renesas RA series MCU, FreeRTOS, C</td>
+                    </tr>
+                    <tr>
+                      <td class="name">Counterpart receiver</td>
+                      <td>The receiving firmware of the side under evaluation. Receives the simulator's presentations over the bus and reports the reception results. Used as the counterpart before the real unit's receiving side is put in place.</td>
+                      <td class="tech">Renesas RA series MCU, C</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">host-interop</span></td>
+                      <td>A test environment that runs the PC stub against the device side on a host. Checks the behaviour of transfer and judgment without real hardware.</td>
+                      <td class="tech">C (PC stub, device-side stub)</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">tools</span></td>
+                      <td>The place for surrounding tools: decoding checks with pyModeS, the Wireshark dissector, notes on using sigrok, and other tools used outside the device itself.</td>
+                      <td class="tech">Python, Lua, recorded procedures</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2 id="tools"><span class="no">5</span>Surrounding tooling</h2>
+              <p>BusSim leaves general-purpose parts to proven open-source software and concentrates development on its own specific parts: the transfer protocol, the sequence engine, the presentation mechanism and the judgment. The tools currently combined with it are as follows.</p>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr><th scope="col">Tool</th><th scope="col">Role in BusSim</th><th scope="col">Where it runs</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="name"><span class="mono">Scapy</span></td>
+                      <td>Reads a pcap, extracts the data addressed to the device, and converts it into a frame stream that can be re-injected. Parsing pcap is not written in-house.</td>
+                      <td class="tech">PC / VM (Python)</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">tcpreplay</span></td>
+                      <td>Replays a recorded pcap onto the network, running past traffic again as it was.</td>
+                      <td class="tech">Linux environment (on Windows, via Cygwin and similar)</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">pyModeS</span></td>
+                      <td>Used for decoding checks of Mode S messages (interrogations and replies). Verifies the content of what is fed in.</td>
+                      <td class="tech">PC / VM (Python, pure Python)</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">Wireshark</span></td>
+                      <td>Records the traffic on the LAN side. A Lua dissector that expands BusSim's transfer frames and EXECLOG is used together with it.</td>
+                      <td class="tech">PC / bench</td>
+                    </tr>
+                    <tr>
+                      <td class="name"><span class="mono">sigrok / PulseView</span></td>
+                      <td>Takes evidence of the bus itself. Logic-analyzer probes are attached to the data lines, FLAG, RD and other signals, and voltage changes are recorded with timestamps. Because it does not take part in the communication, the measurement does not change the communication itself.</td>
+                      <td class="tech">Bench (logic analyzer + PC)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>In addition, <strong>FreeRTOS</strong> and a vendor-supplied software package are used as the foundation of the firmware. What runs on the device is only that foundation and the processing specific to BusSim; interpreting logs, replay and decoding are handled by the tools outside.</p>
+            </div>
+
+            <aside class="infobox" aria-label="Project summary">
+              <div class="ib-head">
+                <div class="name">BusSim</div>
+                <div class="tag">General-purpose bus simulator environment</div>
+              </div>
+              <table>
+                <tr><th scope="row">Target</th><td>16-bit bus interface (address/data, RD, WR, interrupt lines)</td></tr>
+                <tr><th scope="row">Device</th><td>Renesas RA series MCU + FreeRTOS</td></tr>
+                <tr><th scope="row">PC application</th><td>C# / .NET 8 (GUI: WPF, CLI, shared Core)</td></tr>
+                <tr><th scope="row">Connection</th><td>PC and device connected over LAN (UDP)</td></tr>
+                <tr><th scope="row">Execution log</th><td>EXECLOG collected automatically; presented counts, losses and delays totalled</td></tr>
+                <tr><th scope="row">OSS used with it</th><td>Scapy, tcpreplay, pyModeS, Wireshark, sigrok / PulseView</td></tr>
+                <tr><th scope="row">Design basis</th><td>General-purpose design based on public specifications</td></tr>
+                <tr><th scope="row">Status</th><td><span class="status-pill">Under development</span></td></tr>
+                <tr><th scope="row">License</th><td>Apache License 2.0</td></tr>
+              </table>
+            </aside>
+          </div>
+
+          <h2><span class="no">6</span>Guide</h2>
+
+          <div class="guide">
+            <section class="box" id="download" style="scroll-margin-top:16px" aria-labelledby="g-download">
+              <h3 id="g-download">
+                <span class="glyph" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M2.5 13.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                Download and documentation
+              </h3>
+              <p><strong>BusSim is currently under development, and its release is planned separately as a curated snapshot.</strong> For that reason, nothing can be downloaded from this page yet.</p>
+              <ul>
+                <li>At release, the full source, the design documents and the test assets will be provided together</li>
+                <li>The documentation covers the design, the bus interface specification, and procedures (including the conditions for re-execution)</li>
+              </ul>
+            </section>
+
+            <section class="box" id="development" style="scroll-margin-top:16px" aria-labelledby="g-dev">
+              <h3 id="g-dev">
+                <span class="glyph" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                Development
+              </h3>
+              <p>Development proceeds in parallel on the simulator itself, the PC application, the counterpart receiver and the test environment.</p>
+              <ul>
+                <li>Running the device against the PC is checked both in the host test environment (<span class="mono">host-interop</span>) and on the real-hardware bench</li>
+                <li>Verification procedures are kept in a re-executable form, including their conditions and judgment criteria</li>
+                <li>Incorporating the surrounding tools (pcap, decoding, waveform recording) is also part of the development</li>
+              </ul>
+            </section>
+
+            <section class="box" id="status" style="scroll-margin-top:16px" aria-labelledby="g-status">
+              <h3 id="g-status">
+                <span class="glyph" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 5.2V8l2 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                Status
+              </h3>
+              <ul>
+                <li><strong>Under development</strong> — features and interfaces may change</li>
+                <li><strong>Release</strong> — planned separately as a curated snapshot</li>
+                <li><strong>License</strong> — Apache License 2.0 (the LICENSE file will be placed in the public repository)</li>
+              </ul>
+              <p>The descriptions on this page do not promise the content at the time of release.</p>
+            </section>
+          </div>
+
+          <div class="note">
+            <strong>About the release:</strong>
+            BusSim is currently under development, and its release is planned separately as a curated snapshot. The license is Apache License 2.0.
+          </div>
+
+        </div>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim is under development. Its release is planned separately as a curated snapshot. License: Apache License 2.0.</p>
+        <p>Contact: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>対応ハードウェア — BusSim</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim メインページへ">
+            <img src="../assets/bussim-logo.png" alt="BusSim ロゴ" width="512" height="341">
+          </a>
+          <p class="side-lang"><a href="../hardware.html">English</a> · <span>日本語</span></p>
+          <nav aria-label="サイトメニュー">
+          <h3 class="side-group">ナビゲーション</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="download.html">ダウンロード</a></li>
+            <li><a href="hardware.html" aria-current="page">対応ハードウェア</a></li>
+            <li><a href="formats.html">フォーマット</a></li>
+            <li><a href="decoder.html">デコーダ</a></li>
+          </ul>
+          <h3 class="side-group">プロジェクト</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">開発</a></li>
+            <li><a href="licenses.html">ライセンス</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">状態</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>対応ハードウェア</h1>
+        <p>BusSim は、PC とマイコンボードを組み合わせた構成で動作します。シミュレータ側がバスへ信号とデータを提示し、対向側がそれを受けて検証します。</p>
+        <h2>ボード</h2>
+        <table>
+          <thead><tr><th>役割</th><th>ハードウェア</th><th>備考</th></tr></thead>
+          <tbody>
+            <tr><td>シミュレータ</td><td>Renesas RA8D1 搭載ボード</td><td>シミュレータ ファームウェア（FreeRTOS）が動作します。</td></tr>
+            <tr><td>対向レシーバ</td><td>Renesas RA8P1 搭載ボード</td><td>評価用の対向として、提示されたデータを受けて検証します。</td></tr>
+            <tr><td>PC</td><td>Windows PC</td><td>PC アプリの実行と、バス信号の記録に使います。</td></tr>
+          </tbody>
+        </table>
+        <h2>接続</h2>
+        <ul>
+          <li><strong>16ビット パラレルバス</strong> — データ16本のほか、アドレス、読み出し（RD）と書き込み（WR）の制御線、提示の通知線、セクタ線を接続します。信号の割り当ては設定で変更できます。</li>
+          <li><strong>LAN</strong> — PC とシミュレータは Ethernet で接続し、UDP でシーケンスの転送と実行ログの受け取りを行います。</li>
+          <li><strong>観測</strong> — バス信号はロジックアナライザで記録でき、sigrok / PulseView で表示と保存ができます。アナライザは信号線に高インピーダンスで接続するだけなので、通信そのものには参加しません。</li>
+        </ul>
+        <h2>製作例</h2>
+        <p>環境は基板のままでも動作します。下のユニットは製作例の一つで、シミュレータ基板を専用ケース（112 × 92 × 26 mm）に収めた形です。ケースは設計案で、イメージ図は一号機ができたら実物の写真に差し替えます。</p>
+        <div class="unit-row">
+          <figure class="unit-fig">
+            <img src="../assets/bussim-unit.jpg" alt="蓋をした BusSim ユニット（イメージ図）" width="960" height="670">
+            <figcaption>製作例のユニット（イメージ図）。</figcaption>
+          </figure>
+          <figure class="unit-fig">
+            <a href="../assets/bussim-case-dimensions-large.webp"><img src="../assets/bussim-case-dimensions.jpg" alt="BusSim ユニット ケース寸法図（設計案）" width="1000" height="784"></a>
+            <figcaption>ユニット ケース寸法図（設計案）。クリックで拡大表示。</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim は現在開発中です。公開は、精選したスナップショットとして別途行う予定です。ライセンスは Apache License 2.0 です。</p>
+        <p>連絡先: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

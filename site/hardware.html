@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware — BusSim</title>
+<link rel="stylesheet" href="assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim main page">
+            <img src="assets/bussim-logo.png" alt="BusSim logo" width="512" height="341">
+          </a>
+          <p class="side-lang"><span>English</span> · <a href="ja/hardware.html">日本語</a></p>
+          <nav aria-label="Site menu">
+          <h3 class="side-group">Navigation</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="hardware.html" aria-current="page">Hardware</a></li>
+            <li><a href="formats.html">Formats</a></li>
+            <li><a href="decoder.html">Decoder</a></li>
+          </ul>
+          <h3 class="side-group">Project</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">Development</a></li>
+            <li><a href="licenses.html">Licenses</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">Status</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>Hardware</h1>
+        <p>BusSim runs as a combination of a PC and microcontroller boards. The simulator side presents signals and data on the bus, and the counterpart side receives and verifies them.</p>
+        <h2>Boards</h2>
+        <table>
+          <thead><tr><th>Role</th><th>Hardware</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Simulator</td><td>Board with a Renesas RA8D1</td><td>Runs the simulator firmware (FreeRTOS).</td></tr>
+            <tr><td>Counterpart receiver</td><td>Board with a Renesas RA8P1</td><td>As the evaluation counterpart, receives the presented data and verifies it.</td></tr>
+            <tr><td>PC</td><td>Windows PC</td><td>Runs the PC application and records the bus signals.</td></tr>
+          </tbody>
+        </table>
+        <h2>Connections</h2>
+        <ul>
+          <li><strong>16-bit parallel bus</strong> — in addition to the 16 data lines, the address lines, the read (RD) and write (WR) control lines, the presentation notification line and the sector line are connected. The signal assignment can be changed by configuration.</li>
+          <li><strong>LAN</strong> — the PC and the simulator are connected by Ethernet, and sequences and execution logs are transferred over UDP.</li>
+          <li><strong>Observation</strong> — the bus signals can be recorded with a logic analyzer and displayed and saved with sigrok / PulseView. The analyzer only connects to the signal lines at high impedance, so it does not take part in the communication itself.</li>
+        </ul>
+        <h2>Reference build</h2>
+        <p>The environment also runs on the bare board. The unit below is one build example: the simulator board in a dedicated case (112 × 92 × 26 mm). The case is a design draft; the concept image will be replaced by a photograph of the first unit.</p>
+        <div class="unit-row">
+          <figure class="unit-fig">
+            <img src="assets/bussim-unit.jpg" alt="BusSim unit with the lid on (concept image)" width="960" height="670">
+            <figcaption>The build-example unit (concept image).</figcaption>
+          </figure>
+          <figure class="unit-fig">
+            <a href="assets/bussim-case-dimensions-en-large.webp"><img src="assets/bussim-case-dimensions-en.jpg" alt="BusSim unit case dimension drawing (design draft)" width="1000" height="792"></a>
+            <figcaption>Unit case dimension drawing (design draft). Click for the full-size image.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim is under development. Its release is planned separately as a curated snapshot. License: Apache License 2.0.</p>
+        <p>Contact: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

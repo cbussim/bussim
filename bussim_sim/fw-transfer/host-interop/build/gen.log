@@ -1,0 +1,2 @@
+table_crc32 = 0x6589e9d3, data_crc32 = 0xe49dbb7a
+pc-to-device stream: 605 bytes, 5 frames -> pc-stub-check-pc-to-device.bin

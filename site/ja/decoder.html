@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デコーダ — BusSim</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim メインページへ">
+            <img src="../assets/bussim-logo.png" alt="BusSim ロゴ" width="512" height="341">
+          </a>
+          <p class="side-lang"><a href="../decoder.html">English</a> · <span>日本語</span></p>
+          <nav aria-label="サイトメニュー">
+          <h3 class="side-group">ナビゲーション</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="download.html">ダウンロード</a></li>
+            <li><a href="hardware.html">対応ハードウェア</a></li>
+            <li><a href="formats.html">フォーマット</a></li>
+            <li><a href="decoder.html" aria-current="page">デコーダ</a></li>
+          </ul>
+          <h3 class="side-group">プロジェクト</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">開発</a></li>
+            <li><a href="licenses.html">ライセンス</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#status">状態</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>デコーダ</h1>
+        <p>BusSim は、Mode S メッセージの解読に OSS の <strong>pyModeS</strong> を使います。デコーダの役割は、テストデータの作成と検証です。実データや公開仕様に基づいて作ったテストデータが、正しいメッセージになっているかを解読して確認します。</p>
+        <h2>対応する範囲</h2>
+        <ul>
+          <li>ダウンリンクの監視系フォーマットと ADS-B（拡張スキッタ）の解読。</li>
+          <li>Comm-B レジスタ（BDS）の解読。</li>
+          <li>アップリンクの解読（UF11 のオールコールなど）— pyModeS 3.7.0 で追加された機能です。</li>
+        </ul>
+        <h2>BusSim の中での位置づけ</h2>
+        <p>BusSim がバスに提示するワードは BusSim の内部形式であり、デコーダの対象ではありません。デコーダが扱うのは Mode S メッセージそのもので、データの中身を確認する層を担当します。</p>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim は現在開発中です。公開は、精選したスナップショットとして別途行う予定です。ライセンスは Apache License 2.0 です。</p>
+        <p>連絡先: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — BusSim</title>
+<link rel="stylesheet" href="assets/style.css?v=4">
+</head>
+<body id="top">
+  <div class="page">
+    <div class="layout">
+        <aside class="sidebar">
+          <a class="side-logo" href="index.html" aria-label="BusSim main page">
+            <img src="assets/bussim-logo.png" alt="BusSim logo" width="512" height="341">
+          </a>
+          <p class="side-lang"><span>English</span> · <a href="ja/faq.html">日本語</a></p>
+          <nav aria-label="Site menu">
+          <h3 class="side-group">Navigation</h3>
+          <ul class="side-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="hardware.html">Hardware</a></li>
+            <li><a href="formats.html">Formats</a></li>
+            <li><a href="decoder.html">Decoder</a></li>
+          </ul>
+          <h3 class="side-group">Project</h3>
+          <ul class="side-nav">
+            <li><a href="development.html">Development</a></li>
+            <li><a href="licenses.html">Licenses</a></li>
+            <li><a href="faq.html" aria-current="page">FAQ</a></li>
+            <li><a href="index.html#status">Status</a></li>
+          </ul>
+          </nav>
+        </aside>
+      <article class="content">
+        <h1>FAQ</h1>
+        <h2>What is BusSim?</h2>
+        <p>An open-source environment for building, executing and verifying communication sequences over a general-purpose 16-bit bus interface. It is currently under development.</p>
+        <h2>Is it a tool dedicated to a specific device?</h2>
+        <p>No. It is designed for 16-bit parallel buses in general, not for a specific product. The signal assignment can be changed by configuration.</p>
+        <h2>Does it use other open-source software?</h2>
+        <p>Yes. Scapy (creating and reading packets), tcpreplay (pcap replay), pyModeS (the Mode S decoder), Wireshark (observing the LAN) and sigrok (recording bus signals) are used as surrounding tools. Their use is stated on each page, and each project's license is followed.</p>
+        <h2>What is the license?</h2>
+        <p>Apache License 2.0.</p>
+        <h2>When will it be released?</h2>
+        <p>Even while it is still under development, the plan is to release it as a curated snapshot in a new public repository. The history of the development repository will not be published as it is.</p>
+        <h2>Why is the site available in both English and Japanese?</h2>
+        <p>English is the default, and a Japanese version is provided alongside it. Machine translation often fails to convey technical intent, so both versions are written out as text.</p>
+      </article>
+    </div>
+    <footer class="site-footer">
+        <p>BusSim is under development. Its release is planned separately as a curated snapshot. License: Apache License 2.0.</p>
+        <p>Contact: contact@bussim.org</p>
+      </footer>
+  </div>
+</body>
+</html>
