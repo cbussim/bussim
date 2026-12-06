@@ -70,7 +70,7 @@ def main():
         x, y = xy(a, 265)
         parts.append(
             f"<text x='{x:.1f}' y='{y + 4:.1f}' font-size='11' "
-            f"text-anchor='middle' font-family='Noto Sans CJK JP, "
+            f"text-anchor='middle' font-family='Noto Sans, "
             f"sans-serif' fill='#111827'>{a}°</text>")
     for t in times:
         a = t / SCAN_US * 360.0
@@ -82,29 +82,31 @@ def main():
     def text(x, y, s, size=11.5, bold=False, color='#111827'):
         w = ' font-weight="bold"' if bold else ''
         return (f"<text x='{x}' y='{y}' font-size='{size}'{w} "
-                f"text-anchor='start' font-family='Noto Sans CJK JP, "
+                f"text-anchor='start' font-family='Noto Sans, "
                 f"sans-serif' fill='{color}'>{s}</text>")
 
     parts.append(text(585, 96, '900-item data (Standard 900)', 13, True))
-    parts.append(text(585, 124, f'提示 {n:,} 通（応答 {n_resp:,}＋'))
-    parts.append(text(585, 142, f'スイープ {n_sweep:,}）を方位に換算'))
-    parts.append(text(585, 170, '象限ごとの提示数', bold=True))
-    parts.append(text(585, 190, '／'.join(str(q) for q in quad)))
-    parts.append(text(585, 218, '小ピークのセクタ（実測の密度）', bold=True))
-    parts.append(text(585, 238, '33.8〜45.0°と 213.8〜225.0°'))
+    parts.append(text(585, 124, f'{n:,} presentations ({n_resp:,} replies +'))
+    parts.append(text(585, 142, f'{n_sweep:,} sweeps) converted to azimuth'))
+    parts.append(text(585, 170, 'Presentations per quadrant', bold=True))
+    parts.append(text(585, 190, ' / '.join(str(q) for q in quad)))
+    parts.append(text(585, 218, 'Small-peak sectors (measured density)', bold=True))
+    parts.append(text(585, 238, '33.8–45.0° and 213.8–225.0°'))
     parts.append(text(585, 266,
-                      f'最も密な 3.5° 窓：{win_lo:.1f}〜{win_hi:.1f}°',
+                      f'Densest 3.5° window: {win_lo:.1f}–{win_hi:.1f}°',
                       bold=True))
-    parts.append(text(585, 286, f'（{best_cnt} 通）'))
-    parts.append(text(585, 330, '生成器 seqgen の既定構成', 10.5,
+    parts.append(text(585, 286, f'({best_cnt} presentations)'))
+    parts.append(text(585, 330, 'Default configuration of the generator seqgen', 10.5,
                       color='#374151'))
-    parts.append(text(585, 348, '（シード 20261113、1機あたり6回）', 10.5,
+    parts.append(text(585, 348, '(seed 20261113, 6 replies per item)', 10.5,
                       color='#374151'))
-    parts.append(text(585, 366, 'で生成した実データから描いた。', 10.5,
+    parts.append(text(585, 366, 'drawn from actual data generated with it.', 10.5,
                       color='#374151'))
-    parts.append(text(585, 384, '方位は提示時刻の換算、半径は模式', 10.5,
+    parts.append(text(585, 384, 'Azimuth is converted from presentation time;', 10.5,
                       color='#374151'))
-    parts.append(text(585, 402, '（データに距離の情報はない）。', 10.5,
+    parts.append(text(585, 402, 'the radius is schematic', 10.5,
+                      color='#374151'))
+    parts.append(text(585, 420, '(the data carries no distance information).', 10.5,
                       color='#374151'))
     parts.append('</svg>')
     with open(out_path, 'w', encoding='utf-8') as f:
