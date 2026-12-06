@@ -1,97 +1,97 @@
-<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1353.31 519.4" width="1353.31" height="519.4" id="mb530f0__root" data-diagram-type="flowchart">
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1341.32 519.4" width="1341.32" height="519.4" id="m5a08c2__root" data-diagram-type="flowchart">
   <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-frame{fill:none;stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-header{fill:var(--m-group-hdr)}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-group{font-size:12px;font-weight:600}</style>
-  <style data-mercat-style="theme-light">#mb530f0__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f}</style>
-  <style data-mercat-style="theme-dark">#mb530f0__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3}</style>
-  <style data-mercat-style="type">#mb530f0__root .m-node .flowchart-divider,#mb530f0__root .m-group .flowchart-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#mb530f0__root .m-group&gt;.m-shape{stroke:none}#mb530f0__root .m-group&gt;.m-header{fill:var(--m-group-hdr);stroke:none}#mb530f0__root .m-label.flowchart-subgraph-title{fill:var(--m-text-sec);font-size:12px;font-weight:600}</style>
+  <style data-mercat-style="theme-light">#m5a08c2__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#m5a08c2__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#m5a08c2__root .m-node .flowchart-divider,#m5a08c2__root .m-group .flowchart-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#m5a08c2__root .m-group&gt;.m-shape{stroke:none}#m5a08c2__root .m-group&gt;.m-header{fill:var(--m-group-hdr);stroke:none}#m5a08c2__root .m-label.flowchart-subgraph-title{fill:var(--m-text-sec);font-size:12px;font-weight:600}</style>
   <g class="mercat mercat-flowchart" transform="translate(-35, 13)">
     <defs>
-      <marker id="mb530f0__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <marker id="m5a08c2__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
         <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
       </marker>
     </defs>
-    <g class="m-node m-group" id="mb530f0__group__BusSim_5fSystem" data-role="container">
-      <rect x="321.55" y="2" width="799.57" height="489.4" rx="6" ry="6" class="m-shape"/>
-      <path d="M 321.55 8 Q 321.55 2, 327.55 2 L 1115.12 2 Q 1121.12 2, 1121.12 8 L 1121.12 30 L 321.55 30 Z" class="m-header"/>
-      <line x1="321.55" y1="30" x2="1121.12" y2="30" class="flowchart-divider"/>
-      <rect x="321.55" y="2" width="799.57" height="489.4" rx="6" ry="6" class="m-frame"/>
-      <text x="333.55" y="16" class="m-label flowchart-subgraph-title t-group" text-anchor="start">BusSim Verification Environment</text>
+    <g class="m-node m-group" id="m5a08c2__group__BusSim_5fSystem" data-role="container">
+      <rect x="321.55" y="2" width="787.59" height="489.4" rx="6" ry="6" class="m-shape"/>
+      <path d="M 321.55 8 Q 321.55 2, 327.55 2 L 1103.14 2 Q 1109.14 2, 1109.14 8 L 1109.14 30 L 321.55 30 Z" class="m-header"/>
+      <line x1="321.55" y1="30" x2="1109.14" y2="30" class="flowchart-divider"/>
+      <rect x="321.55" y="2" width="787.59" height="489.4" rx="6" ry="6" class="m-frame"/>
+      <text x="333.55" y="16" class="m-label flowchart-subgraph-title t-group" text-anchor="start">BusSim Verification System</text>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__Tester__UC1__0" data-role="connector">
-      <path d="M 213.78 213.64 L 279.55 213.64 Q 285.55 213.64, 285.55 207.64 L 285.55 74.45 Q 285.55 68.45, 291.55 68.45 L 340.2 68.45" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__Tester__UC1__0" data-role="connector">
+      <path d="M 213.78 213.64 L 301.23 213.64 Q 307.23 213.64, 307.23 207.64 L 307.23 74.45 Q 307.23 68.45, 313.23 68.45 L 383.56 68.45" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__Tester__UC2__0" data-role="connector">
-      <path d="M 213.78 217.95 L 310.73 217.95 Q 316.73 217.95, 316.73 211.95 L 316.73 151.35 Q 316.73 145.35, 322.73 145.35 L 370.56 145.35" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__Tester__UC2__0" data-role="connector">
+      <path d="M 213.78 217.95 L 307.73 217.95 Q 313.73 217.95, 313.73 211.95 L 313.73 151.35 Q 313.73 145.35, 319.73 145.35 L 364.57 145.35" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__Tester__UC3__0" data-role="connector">
-      <path d="M 213.78 222.25 L 368.91 222.25" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__Tester__UC3__0" data-role="connector">
+      <path d="M 213.78 222.25 L 362.92 222.25" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__Tester__UC4__0" data-role="connector">
-      <path d="M 213.78 226.56 L 330.41 226.56 Q 336.41 226.56, 336.41 232.56 L 336.41 293.15 Q 336.41 299.15, 342.41 299.15 L 377.92 299.15" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__Tester__UC4__0" data-role="connector">
+      <path d="M 213.78 226.56 L 327.41 226.56 Q 333.41 226.56, 333.41 232.56 L 333.41 293.15 Q 333.41 299.15, 339.41 299.15 L 371.93 299.15" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__Tester__UC8__0" data-role="connector">
-      <path d="M 213.78 230.86 L 284.97 230.86 Q 290.97 230.86, 290.97 236.86 L 290.97 370.05 Q 290.97 376.05, 296.97 376.05 L 351.05 376.05" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__Tester__UC8__0" data-role="connector">
+      <path d="M 213.78 230.86 L 279.55 230.86 Q 285.55 230.86, 285.55 236.86 L 285.55 370.05 Q 285.55 376.05, 291.55 376.05 L 340.2 376.05" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__CI__UC5__0" data-role="connector">
-      <path d="M 261.55 452.95 L 346.92 452.95" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__CI__UC5__0" data-role="connector">
+      <path d="M 261.55 452.95 L 340.93 452.95" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__UC4__UC6__0" data-role="connector">
-      <path d="M 649.55 303.46 L 704.28 303.46 Q 710.28 303.46, 710.28 309.46 L 710.28 442.65 Q 710.28 448.65, 716.28 448.65 L 745.93 448.65" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__UC4__UC6__0" data-role="connector">
+      <path d="M 643.56 303.46 L 692.29 303.46 Q 698.29 303.46, 698.29 309.46 L 698.29 442.65 Q 698.29 448.65, 704.29 448.65 L 733.94 448.65" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__UC5__UC6__0" data-role="connector">
-      <path d="M 680.55 457.26 L 745.93 457.26" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__UC4__UC7__0" data-role="connector">
+      <path d="M 643.56 294.85 L 711.25 294.85 Q 717.25 294.85, 717.25 300.85 L 717.25 365.75 Q 717.25 371.75, 723.25 371.75 L 741.86 371.75" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__UC4__UC7__0" data-role="connector">
-      <path d="M 649.55 294.85 L 723.24 294.85 Q 729.24 294.85, 729.24 300.85 L 729.24 365.75 Q 729.24 371.75, 735.24 371.75 L 753.85 371.75" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__UC5__UC6__0" data-role="connector">
+      <path d="M 674.56 457.26 L 733.94 457.26" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__UC5__UC7__0" data-role="connector">
-      <path d="M 680.55 448.65 L 723.24 448.65 Q 729.24 448.65, 729.24 442.65 L 729.24 386.36 Q 729.24 380.36, 735.24 380.36 L 753.85 380.36" class="m-path" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__UC5__UC7__0" data-role="connector">
+      <path d="M 674.56 448.65 L 711.25 448.65 Q 717.25 448.65, 717.25 442.65 L 717.25 386.36 Q 717.25 380.36, 723.25 380.36 L 741.86 380.36" class="m-path" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-edge" id="mb530f0__edge__UC7__DUT__0" data-role="connector">
-      <path d="M 1094.55 376.05 L 1179.77 376.05" class="m-path" marker-start="url(#mb530f0__mk-arrow)" marker-end="url(#mb530f0__mk-arrow)"/>
+    <g class="m-node m-edge" id="m5a08c2__edge__UC7__DUT__0" data-role="connector">
+      <path d="M 1082.57 376.05 L 1167.79 376.05" class="m-path" marker-start="url(#m5a08c2__mk-arrow)" marker-end="url(#m5a08c2__mk-arrow)"/>
     </g>
-    <g class="m-node m-node--stadium" id="mb530f0__node__Tester" data-role="vertex">
+    <g class="m-node m-node--stadium" id="m5a08c2__node__Tester" data-role="vertex">
       <rect x="97.76" y="203.8" width="116.02" height="36.9" rx="18.45" ry="18.45" class="m-shape"/>
       <text x="155.77" y="222.25" class="m-label t-label" text-anchor="middle">Test Engineer</text>
     </g>
-    <g class="m-node m-node--stadium" id="mb530f0__node__CI" data-role="vertex">
+    <g class="m-node m-node--stadium" id="m5a08c2__node__CI" data-role="vertex">
       <rect x="50" y="426.05" width="211.55" height="53.8" rx="26.9" ry="26.9" class="m-shape"/>
       <text x="155.77" y="452.95" class="m-label t-label" text-anchor="middle"><tspan x="155.77" dy="-8.45px">CI/CD Pipeline</tspan><tspan x="155.77" dy="16.9px">(GitHub Actions / Jenkins)</tspan></text>
     </g>
-    <g class="m-node m-node--rounded" id="mb530f0__node__UC1" data-role="vertex">
-      <rect x="341.55" y="50" width="345.73" height="36.9" rx="5" ry="5" class="m-shape"/>
-      <text x="514.41" y="68.45" class="m-label t-label" text-anchor="middle">Edit communication sequences &amp; judgment criteria</text>
+    <g class="m-node m-node--rounded" id="m5a08c2__node__UC1" data-role="vertex">
+      <rect x="384.91" y="50" width="247.02" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="508.42" y="68.45" class="m-label t-label" text-anchor="middle">Edit sequences &amp; judgment criteria</text>
     </g>
-    <g class="m-node m-node--rounded" id="mb530f0__node__UC2" data-role="vertex">
-      <rect x="371.91" y="126.9" width="285.01" height="36.9" rx="5" ry="5" class="m-shape"/>
-      <text x="514.41" y="145.35" class="m-label t-label" text-anchor="middle">Generate large scenarios from templates</text>
+    <g class="m-node m-node--rounded" id="m5a08c2__node__UC2" data-role="vertex">
+      <rect x="365.92" y="126.9" width="285.01" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="508.42" y="145.35" class="m-label t-label" text-anchor="middle">Generate large scenarios from templates</text>
     </g>
-    <g class="m-node m-node--rounded" id="mb530f0__node__UC3" data-role="vertex">
-      <rect x="370.26" y="203.8" width="288.3" height="36.9" rx="5" ry="5" class="m-shape"/>
-      <text x="514.41" y="222.25" class="m-label t-label" text-anchor="middle">Extract &amp; re-inject captured traffic (pcap)</text>
+    <g class="m-node m-node--rounded" id="m5a08c2__node__UC3" data-role="vertex">
+      <rect x="364.27" y="203.8" width="288.3" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="508.42" y="222.25" class="m-label t-label" text-anchor="middle">Extract &amp; re-inject captured traffic (pcap)</text>
     </g>
-    <g class="m-node m-node--rounded" id="mb530f0__node__UC4" data-role="vertex">
-      <rect x="379.27" y="280.7" width="270.28" height="36.9" rx="5" ry="5" class="m-shape"/>
-      <text x="514.41" y="299.15" class="m-label t-label" text-anchor="middle">Execute interactively &amp; inspect via GUI</text>
+    <g class="m-node m-node--rounded" id="m5a08c2__node__UC4" data-role="vertex">
+      <rect x="373.28" y="280.7" width="270.28" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="508.42" y="299.15" class="m-label t-label" text-anchor="middle">Execute interactively &amp; inspect via GUI</text>
     </g>
-    <g class="m-node m-node--rounded" id="mb530f0__node__UC8" data-role="vertex">
-      <rect x="352.4" y="357.6" width="324.03" height="36.9" rx="5" ry="5" class="m-shape"/>
-      <text x="514.41" y="376.05" class="m-label t-label" text-anchor="middle">Verify transfer/judgment via host-interop stubs</text>
+    <g class="m-node m-node--rounded" id="m5a08c2__node__UC8" data-role="vertex">
+      <rect x="341.55" y="357.6" width="333.74" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="508.42" y="376.05" class="m-label t-label" text-anchor="middle">Verify logic hardware-free via host-interop stubs</text>
     </g>
-    <g class="m-node m-node--rounded" id="mb530f0__node__UC5" data-role="vertex">
-      <rect x="348.27" y="434.5" width="332.28" height="36.9" rx="5" ry="5" class="m-shape"/>
-      <text x="514.41" y="452.95" class="m-label t-label" text-anchor="middle">Run unattended regression &amp; stress tests via CLI</text>
+    <g class="m-node m-node--rounded" id="m5a08c2__node__UC5" data-role="vertex">
+      <rect x="342.28" y="434.5" width="332.28" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="508.42" y="452.95" class="m-label t-label" text-anchor="middle">Run unattended regression &amp; stress tests via CLI</text>
     </g>
-    <g class="m-node m-node--rounded" id="mb530f0__node__UC7" data-role="vertex">
-      <rect x="755.2" y="357.6" width="338.01" height="36.9" rx="5" ry="5" class="m-shape"/>
-      <text x="924.2" y="376.05" class="m-label t-label" text-anchor="middle">Present 16-bit bus signals &amp; handle RD responses</text>
+    <g class="m-node m-node--rounded" id="m5a08c2__node__UC7" data-role="vertex">
+      <rect x="743.21" y="357.6" width="338.01" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="912.21" y="376.05" class="m-label t-label" text-anchor="middle">Present 16-bit bus signals &amp; handle RD responses</text>
     </g>
-    <g class="m-node m-node--rounded" id="mb530f0__node__UC6" data-role="vertex">
-      <rect x="747.28" y="434.5" width="353.84" height="36.9" rx="5" ry="5" class="m-shape"/>
-      <text x="924.2" y="452.95" class="m-label t-label" text-anchor="middle">Aggregate EXECLOG &amp; judge pass/fail mechanically</text>
+    <g class="m-node m-node--rounded" id="m5a08c2__node__UC6" data-role="vertex">
+      <rect x="735.29" y="434.5" width="353.84" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="912.21" y="452.95" class="m-label t-label" text-anchor="middle">Aggregate EXECLOG &amp; judge pass/fail mechanically</text>
     </g>
-    <g class="m-node m-node--stadium" id="mb530f0__node__DUT" data-role="vertex">
-      <rect x="1181.12" y="349.15" width="192.19" height="53.8" rx="26.9" ry="26.9" class="m-shape"/>
-      <text x="1277.22" y="376.05" class="m-label t-label" text-anchor="middle"><tspan x="1277.22" dy="-8.45px">Device Under Test</tspan><tspan x="1277.22" dy="16.9px">(Counterpart Receiver)</tspan></text>
+    <g class="m-node m-node--stadium" id="m5a08c2__node__DUT" data-role="vertex">
+      <rect x="1169.14" y="349.15" width="192.19" height="53.8" rx="26.9" ry="26.9" class="m-shape"/>
+      <text x="1265.23" y="376.05" class="m-label t-label" text-anchor="middle"><tspan x="1265.23" dy="-8.45px">Device Under Test</tspan><tspan x="1265.23" dy="16.9px">(Counterpart Receiver)</tspan></text>
     </g>
   </g>
 </svg>
