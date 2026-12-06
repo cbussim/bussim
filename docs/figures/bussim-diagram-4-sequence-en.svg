@@ -1,0 +1,213 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1361.02 927.6" width="1361.02" height="927.6" id="m20d5f8__root" data-diagram-type="sequence">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge--dashed .m-path,.mercat .m-edge--dashed{stroke-dasharray:5 4}.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-frame{fill:none;stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-edge{font-size:11px;font-weight:400}.mercat .t-caption{font-size:10px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m20d5f8__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7;--m-key-badge:#e9e9e9}</style>
+  <style data-mercat-style="theme-dark">#m20d5f8__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3;--m-pill-bg:#232323;--m-pill-border:#424242;--m-key-badge:#333333}</style>
+  <style data-mercat-style="type">#m20d5f8__root .seq-actor-icon-bg{fill:none;stroke:var(--m-line);stroke-width:1.5px}#m20d5f8__root .seq-actor-icon-line{fill:none;stroke:var(--m-line);stroke-width:1.5px}#m20d5f8__root .seq-lifeline&gt;.m-path{fill:none;stroke:var(--m-line);stroke-width:0.75px;stroke-dasharray:6 4}#m20d5f8__root .seq-block-box{fill:none;stroke:var(--m-node-stroke);stroke-width:1.5px}#m20d5f8__root .seq-block-badge&gt;.m-shape{fill:var(--m-group-hdr);stroke:var(--m-node-stroke);stroke-width:1.5px}#m20d5f8__root .seq-block-badge--accent&gt;.m-shape{fill:var(--m-key-badge)}#m20d5f8__root .seq-block-badge&gt;.m-label{fill:var(--m-text)}#m20d5f8__root .seq-block-guard&gt;.m-label{fill:var(--m-text)}#m20d5f8__root .seq-number-bg{fill:var(--m-line);stroke:var(--m-bg);stroke-width:1px}#m20d5f8__root .seq-number{fill:var(--m-bg)}</style>
+  <g class="mercat mercat-sequence">
+    <defs>
+      <marker id="m20d5f8__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g>
+      <g class="seq-lifeline">
+        <line x1="109.69" y1="92.45" x2="109.69" y2="835.15" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="537.5" y1="70" x2="537.5" y2="835.15" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="962.22" y1="70" x2="962.22" y2="835.15" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="1232.58" y1="70" x2="1232.58" y2="835.15" class="m-path"/>
+      </g>
+      <g class="m-group seq-block" id="m20d5f8__group__loop_5f0" data-role="group">
+        <rect x="903.65" y="422.95" width="378.07" height="191.3" rx="2" ry="2" class="m-frame seq-block-box"/>
+        <g class="seq-block-badge seq-block-badge--accent">
+          <polygon points="903.65,422.95 950.22,422.95 950.22,437.45 944.72,442.95 903.65,442.95" class="m-shape"/>
+          <text x="925.97" y="432.95" class="m-label t-edge" text-anchor="middle">loop</text>
+        </g>
+        <g class="seq-block-guard">
+          <text x="974.22" y="432.95" class="m-label t-edge" text-anchor="start">Per Data Word (e.g., W0 to W6 / 7 words)</text>
+        </g>
+      </g>
+      <g class="m-group seq-block" id="m20d5f8__group__loop_5f1" data-role="group">
+        <rect x="893.65" y="304.35" width="388.94" height="365.2" rx="2" ry="2" class="m-frame seq-block-box"/>
+        <g class="seq-block-badge seq-block-badge--accent">
+          <polygon points="893.65,304.35 940.22,304.35 940.22,318.85 934.72,324.35 893.65,324.35" class="m-shape"/>
+          <text x="915.97" y="314.35" class="m-label t-edge" text-anchor="middle">loop</text>
+        </g>
+        <g class="seq-block-guard">
+          <text x="974.22" y="314.35" class="m-label t-edge" text-anchor="start">Per Sector Cycle (SECTOR)</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__CI__CLI__0" data-role="connector">
+        <path d="M 109.69 131.75 L 537.5 131.75" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="323.6" y="119.6" class="m-label t-edge" text-anchor="middle">BusSim.Cli device  &lt;project.json&gt;</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="109.69" cy="131.75" r="9" class="seq-number-bg"/>
+          <text x="109.69" y="131.75" class="m-label seq-number t-caption" text-anchor="middle">1</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__CLI__CLI__0" data-role="connector">
+        <path d="M 537.5 155.75 L 561.5 155.75 A 6 6 0 0 1 567.5 161.75 L 567.5 179.75 A 6 6 0 0 1 561.5 185.75 L 537.5 185.75" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="575.5" y="170.75" class="m-label t-edge" text-anchor="start">Load JSON &amp; expand sequence</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="537.5" cy="155.75" r="9" class="seq-number-bg"/>
+          <text x="537.5" y="155.75" class="m-label seq-number t-caption" text-anchor="middle">2</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__CLI__MCU__0" data-role="connector">
+        <path d="M 537.5 229.05 L 962.22 229.05" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="749.86" y="216.9" class="m-label t-edge" text-anchor="middle">UDP:5000 Transfer sequence payload</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="537.5" cy="229.05" r="9" class="seq-number-bg"/>
+          <text x="537.5" y="229.05" class="m-label seq-number t-caption" text-anchor="middle">3</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m20d5f8__edge__MCU__CLI__0" data-role="connector">
+        <path d="M 962.22 272.35 L 537.5 272.35" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="749.86" y="260.2" class="m-label t-edge" text-anchor="middle">ACK (Ready)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="962.22" cy="272.35" r="9" class="seq-number-bg"/>
+          <text x="962.22" y="272.35" class="m-label seq-number t-caption" text-anchor="middle">4</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__MCU__DUT__0" data-role="connector">
+        <path d="M 962.22 357.65 L 1232.58 357.65" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1097.4" y="345.5" class="m-label t-edge" text-anchor="middle">Assert SECTOR notification</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="962.22" cy="357.65" r="9" class="seq-number-bg"/>
+          <text x="962.22" y="357.65" class="m-label seq-number t-caption" text-anchor="middle">5</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__MCU__DUT__1" data-role="connector">
+        <path d="M 962.22 400.95 L 1232.58 400.95" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1097.4" y="388.8" class="m-label t-edge" text-anchor="middle">Assert FLAG (Presentation starts)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="962.22" cy="400.95" r="9" class="seq-number-bg"/>
+          <text x="962.22" y="400.95" class="m-label seq-number t-caption" text-anchor="middle">6</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__MCU__MCU__0" data-role="connector">
+        <path d="M 962.22 466.95 L 986.22 466.95 A 6 6 0 0 1 992.22 472.95 L 992.22 490.95 A 6 6 0 0 1 986.22 496.95 L 962.22 496.95" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1000.22" y="481.95" class="m-label t-edge" text-anchor="start">Drive word onto DATA[15:0] &amp; record timestamp</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="962.22" cy="466.95" r="9" class="seq-number-bg"/>
+          <text x="962.22" y="466.95" class="m-label seq-number t-caption" text-anchor="middle">7</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__DUT__MCU__0" data-role="connector">
+        <path d="M 1232.58 540.25 L 962.22 540.25" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1097.4" y="528.1" class="m-label t-edge" text-anchor="middle">Assert RD pulse (Read request)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="1232.58" cy="540.25" r="9" class="seq-number-bg"/>
+          <text x="1232.58" y="540.25" class="m-label seq-number t-caption" text-anchor="middle">8</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__MCU__MCU__1" data-role="connector">
+        <path d="M 962.22 564.25 L 986.22 564.25 A 6 6 0 0 1 992.22 570.25 L 992.22 588.25 A 6 6 0 0 1 986.22 594.25 L 962.22 594.25" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1000.22" y="579.25" class="m-label t-edge" text-anchor="start">Record RD timestamp &amp; prepare next word</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="962.22" cy="564.25" r="9" class="seq-number-bg"/>
+          <text x="962.22" y="564.25" class="m-label seq-number t-caption" text-anchor="middle">9</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__MCU__DUT__2" data-role="connector">
+        <path d="M 962.22 649.55 L 1232.58 649.55" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1097.4" y="637.4" class="m-label t-edge" text-anchor="middle">De-assert FLAG (Presentation ends)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="962.22" cy="649.55" r="9" class="seq-number-bg"/>
+          <text x="962.22" y="649.55" class="m-label seq-number t-caption" text-anchor="middle">10</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__MCU__CLI__1" data-role="connector">
+        <path d="M 962.22 704.85 L 537.5 704.85" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="749.86" y="692.7" class="m-label t-edge" text-anchor="middle">UDP:5000 Return EXECLOG (Presented counts, losses, delays)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="962.22" cy="704.85" r="9" class="seq-number-bg"/>
+          <text x="962.22" y="704.85" class="m-label seq-number t-caption" text-anchor="middle">11</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m20d5f8__edge__CLI__CLI__1" data-role="connector">
+        <path d="M 537.5 728.85 L 561.5 728.85 A 6 6 0 0 1 567.5 734.85 L 567.5 752.85 A 6 6 0 0 1 561.5 758.85 L 537.5 758.85" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="575.5" y="743.85" class="m-label t-edge" text-anchor="start">Evaluate against criteria (Counts / Losses / μs Latency)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="537.5" cy="728.85" r="9" class="seq-number-bg"/>
+          <text x="537.5" y="728.85" class="m-label seq-number t-caption" text-anchor="middle">12</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m20d5f8__edge__CLI__CI__0" data-role="connector">
+        <path d="M 537.5 802.15 L 109.69 802.15" class="m-path" marker-end="url(#m20d5f8__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="323.6" y="790" class="m-label t-edge" text-anchor="middle">Return Exit Code (0=Pass, 2=Incomplete, 3=Fail, 4=No Evidence)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="537.5" cy="802.15" r="9" class="seq-number-bg"/>
+          <text x="537.5" y="802.15" class="m-label seq-number t-caption" text-anchor="middle">13</text>
+        </g>
+      </g>
+      <g class="m-node m-node--actor seq-actor" id="m20d5f8__node__CI" data-role="actor">
+        <circle cx="109.69" cy="50" r="13.5" class="m-shape seq-actor-icon-bg"/>
+        <circle cx="109.69" cy="47" r="4.5" class="m-path seq-actor-icon-line"/>
+        <path d="M 100.14 59.53 C 102.33 57.56, 105.79 56, 109.69 56 C 113.59 56, 117.06 57.56, 119.25 59.53" class="m-path seq-actor-icon-line"/>
+        <text x="109.69" y="84" class="m-label t-label" text-anchor="middle">CI / Test Operator</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="m20d5f8__node__CLI" data-role="actor">
+        <rect x="459.7" y="30" width="155.59" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="537.5" y="50" class="m-label t-label" text-anchor="middle"><tspan x="537.5" dy="-8.45px">BusSim.Cli / Core</tspan><tspan x="537.5" dy="16.9px">(PC: .NET 8)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="m20d5f8__node__MCU" data-role="actor">
+        <rect x="849.38" y="30" width="225.69" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="962.22" y="50" class="m-label t-label" text-anchor="middle"><tspan x="962.22" dy="-8.45px">Simulator Firmware</tspan><tspan x="962.22" dy="16.9px">(Renesas RA + FreeRTOS)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="m20d5f8__node__DUT" data-role="actor">
+        <rect x="1134.15" y="30" width="196.87" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="1232.58" y="50" class="m-label t-label" text-anchor="middle"><tspan x="1232.58" dy="-8.45px">Device Under Test</tspan><tspan x="1232.58" dy="16.9px">(Counterpart Receiver)</tspan></text>
+      </g>
+      <g class="m-node m-node--actor seq-actor">
+        <circle cx="109.69" cy="855.15" r="13.5" class="m-shape seq-actor-icon-bg"/>
+        <circle cx="109.69" cy="852.15" r="4.5" class="m-path seq-actor-icon-line"/>
+        <path d="M 100.14 864.68 C 102.33 862.71, 105.79 861.15, 109.69 861.15 C 113.59 861.15, 117.06 862.71, 119.25 864.68" class="m-path seq-actor-icon-line"/>
+        <text x="109.69" y="889.15" class="m-label t-label" text-anchor="middle">CI / Test Operator</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="459.7" y="835.15" width="155.59" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="537.5" y="855.15" class="m-label t-label" text-anchor="middle"><tspan x="537.5" dy="-8.45px">BusSim.Cli / Core</tspan><tspan x="537.5" dy="16.9px">(PC: .NET 8)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="849.38" y="835.15" width="225.69" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="962.22" y="855.15" class="m-label t-label" text-anchor="middle"><tspan x="962.22" dy="-8.45px">Simulator Firmware</tspan><tspan x="962.22" dy="16.9px">(Renesas RA + FreeRTOS)</tspan></text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="1134.15" y="835.15" width="196.87" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="1232.58" y="855.15" class="m-label t-label" text-anchor="middle"><tspan x="1232.58" dy="-8.45px">Device Under Test</tspan><tspan x="1232.58" dy="16.9px">(Counterpart Receiver)</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

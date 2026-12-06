@@ -1,0 +1,175 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1158.36 1671.32" width="1158.36" height="1671.32" id="m47a033__root" data-diagram-type="flowchart">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-edge{font-size:11px;font-weight:400}</style>
+  <style data-mercat-style="theme-light">#m47a033__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7}</style>
+  <style data-mercat-style="theme-dark">#m47a033__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-pill-bg:#232323;--m-pill-border:#424242}</style>
+  <g class="mercat mercat-flowchart" transform="translate(49.26, -35)">
+    <defs>
+      <marker id="m47a033__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node m-edge" id="m47a033__edge__Start__ModeSelect__0" data-role="connector">
+      <path d="M 699.97 86.9 L 699.97 145.55" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__ModeSelect__Tpl__0" data-role="connector">
+      <path d="M 821.95 195 L 831.95 195 Q 837.95 195, 837.95 201 L 837.95 273.1 Q 837.95 279.1, 831.95 279.1 L 827.95 279.1 Q 821.95 279.1, 821.95 285.1 L 821.95 361.75" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__ModeSelect__Pcap__0" data-role="connector">
+      <path d="M 577.98 195 L 567.98 195 Q 561.98 195, 561.98 201 L 561.98 273.1 Q 561.98 279.1, 567.98 279.1 L 571.98 279.1 Q 577.98 279.1, 577.98 285.1 L 577.98 361.75" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Pcap__Decode__0" data-role="connector">
+      <path d="M 491.97 400 L 491.97 458.65" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Tpl__SaveProj__0" data-role="connector">
+      <path d="M 907.96 400 L 907.96 569.35 Q 907.96 575.35, 901.96 575.35 L 893.62 575.35" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Decode__SaveProj__0" data-role="connector">
+      <path d="M 491.97 496.9 L 491.97 526.9 Q 491.97 532.9, 497.97 532.9 L 693.97 532.9 Q 699.97 532.9, 699.97 538.9 L 699.97 555.55" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__SaveProj__ExecMode__0" data-role="connector">
+      <path d="M 699.97 593.8 L 699.97 652.45" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__ExecMode__HostRun__0" data-role="connector">
+      <path d="M 799.95 696.59 L 904.05 696.59 Q 910.05 696.59, 910.05 702.59 L 910.05 858.04" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__ExecMode__CliRun__0" data-role="connector">
+      <path d="M 599.98 696.59 L 494.51 696.59 Q 488.51 696.59, 488.51 702.59 L 488.51 858.04" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__CliRun__UdpSend__0" data-role="connector">
+      <path d="M 488.51 896.29 L 488.51 954.94" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__UdpSend__BusLoop__0" data-role="connector">
+      <path d="M 488.51 993.19 L 488.51 1051.84" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__BusLoop__LogCollect__0" data-role="connector">
+      <path d="M 488.51 1090.09 L 488.51 1148.74" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__LogCollect__Judge__0" data-role="connector">
+      <path d="M 488.51 1186.99 L 488.51 1245.64" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Judge__Result__0" data-role="connector">
+      <path d="M 488.51 1283.89 L 488.51 1342.54" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Result__Pass__0" data-role="connector">
+      <path d="M 488.51 1437.52 L 488.51 1556.17" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Result__Fail__0" data-role="connector">
+      <path d="M 371.84 1390.7 L 169.74 1390.7 Q 163.74 1390.7, 163.74 1396.7 L 163.74 1556.17" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Result__Retry__0" data-role="connector">
+      <path d="M 605.17 1390.7 L 751.81 1390.7 Q 757.81 1390.7, 757.81 1396.7 L 757.81 1556.17" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Fail__End__0" data-role="connector">
+      <path d="M 163.74 1594.42 L 163.74 1625.42 Q 163.74 1631.42, 169.74 1631.42 L 607.36 1631.42 Q 613.36 1631.42, 613.36 1637.42 L 613.36 1653.07" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Retry__End__0" data-role="connector">
+      <path d="M 757.81 1594.42 L 757.81 1625.42 Q 757.81 1631.42, 751.81 1631.42 L 638.34 1631.42 Q 632.34 1631.42, 632.34 1637.42 L 632.34 1653.07" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__Pass__End__0" data-role="connector">
+      <path d="M 487.89 1594.42 L 487.89 1611.42 Q 487.89 1617.42, 493.89 1617.42 L 616.85 1617.42 Q 622.85 1617.42, 622.85 1623.42 L 622.85 1653.07" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m47a033__edge__HostRun__End__0" data-role="connector">
+      <path d="M 910.05 896.29 L 910.05 1666.87 Q 910.05 1672.87, 904.05 1672.87 L 651.31 1672.87" class="m-path" marker-end="url(#m47a033__mk-arrow)"/>
+    </g>
+    <g class="m-node m-node--stadium" id="m47a033__node__Start" data-role="vertex">
+      <rect x="669.31" y="50" width="61.32" height="36.9" rx="18.45" ry="18.45" class="m-shape"/>
+      <text x="699.97" y="68.45" class="m-label t-label" text-anchor="middle">Start</text>
+    </g>
+    <g class="m-node m-node--diamond" id="m47a033__node__ModeSelect" data-role="vertex">
+      <polygon points="699.97,146.9 821.95,195 699.97,243.1 577.98,195" class="m-shape"/>
+      <text x="699.97" y="195" class="m-label t-label" text-anchor="middle">Test Data Preparation</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__Pcap" data-role="vertex">
+      <rect x="312.98" y="363.1" width="357.99" height="36.9" class="m-shape"/>
+      <text x="491.97" y="381.55" class="m-label t-label" text-anchor="middle">Extract &amp; convert target frames from pcap via Scapy</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__Tpl" data-role="vertex">
+      <rect x="725.55" y="363.1" width="364.83" height="36.9" class="m-shape"/>
+      <text x="907.96" y="381.55" class="m-label t-label" text-anchor="middle">Define templates &amp; expand parameters in BusSim.App</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__Decode" data-role="vertex">
+      <rect x="327.75" y="460" width="328.44" height="36.9" class="m-shape"/>
+      <text x="491.97" y="478.45" class="m-label t-label" text-anchor="middle">Verify message contents via pyModeS decoding</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__SaveProj" data-role="vertex">
+      <rect x="507.66" y="556.9" width="384.6" height="36.9" class="m-shape"/>
+      <text x="699.97" y="575.35" class="m-label t-label" text-anchor="middle">Save sequence, expected values &amp; criteria to project.json</text>
+    </g>
+    <g class="m-node m-node--diamond" id="m47a033__node__ExecMode" data-role="vertex">
+      <polygon points="699.97,653.8 799.95,696.59 699.97,739.39 599.98,696.59" class="m-shape"/>
+      <text x="699.97" y="696.59" class="m-label t-label" text-anchor="middle">Execution Target</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__CliRun" data-role="vertex">
+      <rect x="354.47" y="859.39" width="268.07" height="36.9" class="m-shape"/>
+      <text x="488.51" y="877.84" class="m-label t-label" text-anchor="middle">Run: BusSim.Cli device  &lt;project.json&gt;</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__HostRun" data-role="vertex">
+      <rect x="725.99" y="859.39" width="368.12" height="36.9" class="m-shape"/>
+      <text x="910.05" y="877.84" class="m-label t-label" text-anchor="middle">Verify transfer &amp; judgment logic via host-interop stubs</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__UdpSend" data-role="vertex">
+      <rect x="323.46" y="956.29" width="330.09" height="36.9" class="m-shape"/>
+      <text x="488.51" y="974.74" class="m-label t-label" text-anchor="middle">Send sequence from PC to MCU over UDP:5000</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__BusLoop" data-role="vertex">
+      <rect x="285.97" y="1053.19" width="405.06" height="36.9" class="m-shape"/>
+      <text x="488.51" y="1071.64" class="m-label t-label" text-anchor="middle">Drive 16-bit bus on MCU (FLAG -&gt; Wait RD -&gt; Output DATA)</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__LogCollect" data-role="vertex">
+      <rect x="309.37" y="1150.09" width="358.28" height="36.9" class="m-shape"/>
+      <text x="488.51" y="1168.54" class="m-label t-label" text-anchor="middle">Record timestamps &amp; counts into EXECLOG on MCU</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__Judge" data-role="vertex">
+      <rect x="319.99" y="1246.99" width="337.03" height="36.9" class="m-shape"/>
+      <text x="488.51" y="1265.44" class="m-label t-label" text-anchor="middle">Collate EXECLOG against criteria in BusSim.Core</text>
+    </g>
+    <g class="m-node m-node--diamond" id="m47a033__node__Result" data-role="vertex">
+      <polygon points="488.51,1343.89 605.17,1390.7 488.51,1437.52 371.84,1390.7" class="m-shape"/>
+      <text x="488.51" y="1390.7" class="m-label t-label" text-anchor="middle">Exit Code Evaluation</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__Fail" data-role="vertex">
+      <rect x="-34.26" y="1557.52" width="395.99" height="36.9" class="m-shape"/>
+      <text x="163.74" y="1575.97" class="m-label t-label" text-anchor="middle">Analyze root cause via Wireshark (Lua) &amp; sigrok waveforms</text>
+    </g>
+    <g class="m-node m-node--stadium" id="m47a033__node__Pass" data-role="vertex">
+      <rect x="401.73" y="1557.52" width="172.32" height="36.9" rx="18.45" ry="18.45" class="m-shape"/>
+      <text x="487.89" y="1575.97" class="m-label t-label" text-anchor="middle">PASS: Test Succeeded</text>
+    </g>
+    <g class="m-node m-node--rect" id="m47a033__node__Retry" data-role="vertex">
+      <rect x="632.54" y="1557.52" width="250.53" height="36.9" class="m-shape"/>
+      <text x="757.81" y="1575.97" class="m-label t-label" text-anchor="middle">Check network/bench setup &amp; retry</text>
+    </g>
+    <g class="m-node m-node--stadium" id="m47a033__node__End" data-role="vertex">
+      <rect x="595.74" y="1654.42" width="54.22" height="36.9" rx="18.45" ry="18.45" class="m-shape"/>
+      <text x="622.85" y="1672.87" class="m-label t-label" text-anchor="middle">End</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="761.75" y="309.95" width="120.39" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="821.95" y="321.1" class="m-label t-edge" text-anchor="middle">Template Generation</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="527.73" y="309.95" width="100.5" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="577.98" y="321.1" class="m-label t-edge" text-anchor="middle">Real Data Replay</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="867.16" y="766.84" width="85.77" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="910.05" y="777.99" class="m-label t-edge" text-anchor="middle">Host Unit Test</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="427.27" y="766.84" width="122.46" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="488.51" y="777.99" class="m-label t-edge" text-anchor="middle">Hardware Bench Test</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="463.49" y="1486.37" width="50.03" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="488.51" y="1497.52" class="m-label t-edge" text-anchor="middle">0: Pass</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="75.2" y="1462.96" width="177.08" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="163.74" y="1474.11" class="m-label t-edge" text-anchor="middle">2: Incomplete / 3: Judgment Fail</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="713.28" y="1462.96" width="89.06" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="757.81" y="1474.11" class="m-label t-edge" text-anchor="middle">4: No Evidence</text>
+    </g>
+  </g>
+</svg>

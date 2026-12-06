@@ -1,0 +1,171 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2195.23 955.45" width="2195.23" height="955.45" id="me2dcbe__root" data-diagram-type="flowchart">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge--dotted .m-path,.mercat .m-edge--dotted{stroke-dasharray:2 3}.mercat .m-edge--thick .m-path,.mercat .m-edge--thick{stroke-width:2.5px}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-frame{fill:none;stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-header{fill:var(--m-group-hdr)}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-group{font-size:12px;font-weight:600}.mercat .t-edge{font-size:11px;font-weight:400}</style>
+  <style data-mercat-style="theme-light">#me2dcbe__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7}</style>
+  <style data-mercat-style="theme-dark">#me2dcbe__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3;--m-pill-bg:#232323;--m-pill-border:#424242}</style>
+  <style data-mercat-style="type">#me2dcbe__root .m-node .flowchart-divider,#me2dcbe__root .m-group .flowchart-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#me2dcbe__root .m-edge--dotted .m-path{stroke-dasharray:3 3}#me2dcbe__root .m-group&gt;.m-shape{stroke:none}#me2dcbe__root .m-group&gt;.m-header{fill:var(--m-group-hdr);stroke:none}#me2dcbe__root .m-label.flowchart-subgraph-title{fill:var(--m-text-sec);font-size:12px;font-weight:600}</style>
+  <g class="mercat mercat-flowchart" transform="translate(-35, -35.45)">
+    <defs>
+      <marker id="me2dcbe__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+      <marker id="me2dcbe__mk-arrow-s25" refX="12.2" refY="4.39" markerWidth="13.94" markerHeight="8.78" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 13.94 4.39 L 0 8.78 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node m-group" id="me2dcbe__group__External_5fTools" data-role="container">
+      <rect x="50" y="98" width="1341.05" height="121.8" rx="6" ry="6" class="m-shape"/>
+      <path d="M 50 104 Q 50 98, 56 98 L 1385.05 98 Q 1391.05 98, 1391.05 104 L 1391.05 126 L 50 126 Z" class="m-header"/>
+      <line x1="50" y1="126" x2="1391.05" y2="126" class="flowchart-divider"/>
+      <rect x="50" y="98" width="1341.05" height="121.8" rx="6" ry="6" class="m-frame"/>
+      <text x="62" y="112" class="m-label flowchart-subgraph-title t-group" text-anchor="start">External OSS &amp; Verification Tooling (PC / Test Bench)</text>
+    </g>
+    <g class="m-node m-group" id="me2dcbe__group__BusSim_5fBoundary" data-role="container">
+      <rect x="1443.05" y="50.45" width="648.58" height="683.65" rx="6" ry="6" class="m-shape"/>
+      <path d="M 1443.05 56.45 Q 1443.05 50.45, 1449.05 50.45 L 2085.62 50.45 Q 2091.62 50.45, 2091.62 56.45 L 2091.62 78.45 L 1443.05 78.45 Z" class="m-header"/>
+      <line x1="1443.05" y1="78.45" x2="2091.62" y2="78.45" class="flowchart-divider"/>
+      <rect x="1443.05" y="50.45" width="648.58" height="683.65" rx="6" ry="6" class="m-frame"/>
+      <text x="1455.05" y="64.45" class="m-label flowchart-subgraph-title t-group" text-anchor="start">[System Boundary] BusSim Core System (In-House Development)</text>
+      <g class="m-node m-group" id="me2dcbe__group__PC_5fSub" data-role="container">
+        <rect x="1471.05" y="106.45" width="387.84" height="324.05" rx="6" ry="6" class="m-shape"/>
+        <path d="M 1471.05 112.45 Q 1471.05 106.45, 1477.05 106.45 L 1852.89 106.45 Q 1858.89 106.45, 1858.89 112.45 L 1858.89 134.45 L 1471.05 134.45 Z" class="m-header"/>
+        <line x1="1471.05" y1="134.45" x2="1858.89" y2="134.45" class="flowchart-divider"/>
+        <rect x="1471.05" y="106.45" width="387.84" height="324.05" rx="6" ry="6" class="m-frame"/>
+        <text x="1483.05" y="120.45" class="m-label flowchart-subgraph-title t-group" text-anchor="start">PC Application (.NET 8 / C#)</text>
+      </g>
+      <g class="m-node m-group" id="me2dcbe__group__Dev_5fSub" data-role="container">
+        <rect x="1517.73" y="550.5" width="318.55" height="155.6" rx="6" ry="6" class="m-shape"/>
+        <path d="M 1517.73 556.5 Q 1517.73 550.5, 1523.73 550.5 L 1830.27 550.5 Q 1836.27 550.5, 1836.27 556.5 L 1836.27 578.5 L 1517.73 578.5 Z" class="m-header"/>
+        <line x1="1517.73" y1="578.5" x2="1836.27" y2="578.5" class="flowchart-divider"/>
+        <rect x="1517.73" y="550.5" width="318.55" height="155.6" rx="6" ry="6" class="m-frame"/>
+        <text x="1529.73" y="564.5" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Simulator-Specific Logic (C)</text>
+      </g>
+    </g>
+    <g class="m-node m-group" id="me2dcbe__group__MCU_5fInfra" data-role="container">
+      <rect x="70" y="862.55" width="465.42" height="104.9" rx="6" ry="6" class="m-shape"/>
+      <path d="M 70 868.55 Q 70 862.55, 76 862.55 L 529.42 862.55 Q 535.42 862.55, 535.42 868.55 L 535.42 890.55 L 70 890.55 Z" class="m-header"/>
+      <line x1="70" y1="890.55" x2="535.42" y2="890.55" class="flowchart-divider"/>
+      <rect x="70" y="862.55" width="465.42" height="104.9" rx="6" ry="6" class="m-frame"/>
+      <text x="82" y="876.55" class="m-label flowchart-subgraph-title t-group" text-anchor="start">MCU Platform (External Foundation)</text>
+    </g>
+    <g class="m-node m-group" id="me2dcbe__group__DUT_5fSide" data-role="container">
+      <rect x="1499.28" y="854.1" width="331.66" height="121.8" rx="6" ry="6" class="m-shape"/>
+      <path d="M 1499.28 860.1 Q 1499.28 854.1, 1505.28 854.1 L 1824.94 854.1 Q 1830.94 854.1, 1830.94 860.1 L 1830.94 882.1 L 1499.28 882.1 Z" class="m-header"/>
+      <line x1="1499.28" y1="882.1" x2="1830.94" y2="882.1" class="flowchart-divider"/>
+      <rect x="1499.28" y="854.1" width="331.66" height="121.8" rx="6" ry="6" class="m-frame"/>
+      <text x="1511.28" y="868.1" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Device Under Test (External System)</text>
+    </g>
+    <g class="m-node m-edge" id="me2dcbe__edge__App__Core__0" data-role="connector">
+      <path d="M 1580.04 191.35 L 1580.04 239.8 Q 1580.04 245.8, 1586.04 245.8 L 1726.64 245.8 Q 1732.64 245.8, 1732.64 251.8 L 1732.64 338.45" class="m-path" marker-end="url(#me2dcbe__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="me2dcbe__edge__Cli__Core__0" data-role="connector">
+      <path d="M 1769.73 191.35 L 1769.73 338.45" class="m-path" marker-end="url(#me2dcbe__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dotted" id="me2dcbe__edge__Scapy__Core__0" data-role="connector">
+      <path d="M 195.45 199.8 L 195.45 303.8 Q 195.45 309.8, 201.45 309.8 L 1578.27 309.8 Q 1584.27 309.8, 1584.27 315.8 L 1584.27 338.45" class="m-path" marker-end="url(#me2dcbe__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dotted" id="me2dcbe__edge__tcpreplay__Core__0" data-role="connector">
+      <path d="M 1014.35 199.8 L 1014.35 255.8 Q 1014.35 261.8, 1020.35 261.8 L 1689.54 261.8 Q 1695.54 261.8, 1695.54 267.8 L 1695.54 338.45" class="m-path" marker-end="url(#me2dcbe__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dotted" id="me2dcbe__edge__pyModeS__Core__0" data-role="connector">
+      <path d="M 776.06 199.8 L 776.06 271.8 Q 776.06 277.8, 782.06 277.8 L 1652.45 277.8 Q 1658.45 277.8, 1658.45 283.8 L 1658.45 338.45" class="m-path" marker-end="url(#me2dcbe__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--thick" id="me2dcbe__edge__Core__SimFW__0" data-role="connector">
+      <path d="M 1677 412.24 L 1677 596.76" class="m-path" marker-start="url(#me2dcbe__mk-arrow-s25)" marker-end="url(#me2dcbe__mk-arrow-s25)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dotted" id="me2dcbe__edge__Wireshark__Core__0" data-role="connector">
+      <path d="M 505.56 199.8 L 505.56 287.8 Q 505.56 293.8, 511.56 293.8 L 1615.36 293.8 Q 1621.36 293.8, 1621.36 299.8 L 1621.36 338.45" class="m-path" marker-end="url(#me2dcbe__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="me2dcbe__edge__SimFW__FreeRTOS__0" data-role="connector">
+      <path d="M 1613.36 686.1 L 1613.36 784.32 Q 1613.36 790.32, 1607.36 790.32 L 189.91 790.32 Q 183.91 790.32, 183.91 796.32 L 183.91 909.2" class="m-path" marker-end="url(#me2dcbe__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="me2dcbe__edge__SimFW__VendorHAL__0" data-role="connector">
+      <path d="M 1677 686.1 L 1677 800.32 Q 1677 806.32, 1671 806.32 L 422.62 806.32 Q 416.62 806.32, 416.62 812.32 L 416.62 909.2" class="m-path" marker-end="url(#me2dcbe__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--thick" id="me2dcbe__edge__SimFW__DUT__0" data-role="connector">
+      <path d="M 1740.64 687.84 L 1740.64 900.36" class="m-path" marker-start="url(#me2dcbe__mk-arrow-s25)" marker-end="url(#me2dcbe__mk-arrow-s25)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dotted" id="me2dcbe__edge__sigrok__DUT__0" data-role="connector">
+      <path d="M 1258.92 199.8 L 1258.92 241.48 Q 1258.92 247.48, 1264.92 247.48 L 2142.62 247.48 Q 2148.62 247.48, 2148.62 253.48 L 2148.62 923 Q 2148.62 929, 2142.62 929 L 1784.06 929" class="m-path" marker-end="url(#me2dcbe__mk-arrow)"/>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__App" data-role="vertex">
+      <rect x="1491.05" y="154.45" width="177.98" height="36.9" class="m-shape"/>
+      <text x="1580.04" y="172.9" class="m-label t-label" text-anchor="middle">BusSim.App (GUI: WPF)</text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__Cli" data-role="vertex">
+      <rect x="1709.03" y="154.45" width="129.87" height="36.9" class="m-shape"/>
+      <text x="1773.96" y="172.9" class="m-label t-label" text-anchor="middle">BusSim.Cli (CLI)</text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__HostStub" data-role="vertex">
+      <rect x="1898.89" y="146" width="164.73" height="53.8" class="m-shape"/>
+      <text x="1981.26" y="172.9" class="m-label t-label" text-anchor="middle"><tspan x="1981.26" dy="-8.45px">host-interop (C)</tspan><tspan x="1981.26" dy="16.9px">PC stub / Device stub</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__Scapy" data-role="vertex">
+      <rect x="70" y="146" width="250.91" height="53.8" class="m-shape"/>
+      <text x="195.45" y="172.9" class="m-label t-label" text-anchor="middle"><tspan x="195.45" dy="-8.45px">Scapy (Python)</tspan><tspan x="195.45" dy="16.9px">pcap extraction &amp; frame conversion</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__Wireshark" data-role="vertex">
+      <rect x="380.91" y="146" width="249.31" height="53.8" class="m-shape"/>
+      <text x="505.56" y="172.9" class="m-label t-label" text-anchor="middle"><tspan x="505.56" dy="-8.45px">Wireshark + Lua dissector</tspan><tspan x="505.56" dy="16.9px">LAN packet &amp; EXECLOG inspection</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__pyModeS" data-role="vertex">
+      <rect x="670.22" y="146" width="211.69" height="53.8" class="m-shape"/>
+      <text x="776.06" y="172.9" class="m-label t-label" text-anchor="middle"><tspan x="776.06" dy="-8.45px">pyModeS (Python)</tspan><tspan x="776.06" dy="16.9px">Mode S decoding verification</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__tcpreplay" data-role="vertex">
+      <rect x="921.91" y="146" width="184.88" height="53.8" class="m-shape"/>
+      <text x="1014.35" y="172.9" class="m-label t-label" text-anchor="middle"><tspan x="1014.35" dy="-8.45px">tcpreplay (Linux/Cygwin)</tspan><tspan x="1014.35" dy="16.9px">Historical traffic replay</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__sigrok" data-role="vertex">
+      <rect x="1146.79" y="146" width="224.26" height="53.8" class="m-shape"/>
+      <text x="1258.92" y="172.9" class="m-label t-label" text-anchor="middle"><tspan x="1258.92" dy="-8.45px">sigrok / PulseView</tspan><tspan x="1258.92" dy="16.9px">Physical bus waveform capture</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__Core" data-role="vertex">
+      <rect x="1535.18" y="339.8" width="283.64" height="70.7" class="m-shape"/>
+      <text x="1677" y="375.15" class="m-label t-label" text-anchor="middle"><tspan x="1677" dy="-16.9px">BusSim.Core (Shared Core)</tspan><tspan x="1677" dy="16.9px">- Sequence editing / Template expansion</tspan><tspan x="1677" dy="16.9px">- Transfer engine / Automated judgment</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__SimFW" data-role="vertex">
+      <rect x="1537.73" y="598.5" width="278.55" height="87.6" class="m-shape"/>
+      <text x="1677" y="642.3" class="m-label t-label" text-anchor="middle"><tspan x="1677" dy="-25.35px">Simulator Firmware (Thin)</tspan><tspan x="1677" dy="16.9px">- UDP frame reception / Buffering</tspan><tspan x="1677" dy="16.9px">- 16-bit bus driving &amp; handshake control</tspan><tspan x="1677" dy="16.9px">- EXECLOG microsecond timestamping</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__FreeRTOS" data-role="vertex">
+      <rect x="90" y="910.55" width="187.82" height="36.9" class="m-shape"/>
+      <text x="183.91" y="929" class="m-label t-label" text-anchor="middle">FreeRTOS (RTOS Kernel)</text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__VendorHAL" data-role="vertex">
+      <rect x="317.82" y="910.55" width="197.6" height="36.9" class="m-shape"/>
+      <text x="416.62" y="929" class="m-label t-label" text-anchor="middle">Renesas FSP / HAL Drivers</text>
+    </g>
+    <g class="m-node m-node--rect" id="me2dcbe__node__DUT" data-role="vertex">
+      <rect x="1547.52" y="902.1" width="235.19" height="53.8" class="m-shape"/>
+      <text x="1665.11" y="929" class="m-label t-label" text-anchor="middle"><tspan x="1665.11" dy="-8.45px">Counterpart Receiver</tspan><tspan x="1665.11" dy="16.9px">Receiving Firmware / Target Unit</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="809.51" y="298.65" width="160.7" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="889.86" y="309.8" class="m-label t-edge" text-anchor="middle">JSON / pcap / Frame stream</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="1274.6" y="250.65" width="160.7" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="1354.95" y="261.8" class="m-label t-edge" text-anchor="middle">JSON / pcap / Frame stream</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="1094.22" y="266.65" width="160.7" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="1174.57" y="277.8" class="m-label t-edge" text-anchor="middle">JSON / pcap / Frame stream</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="1589.63" y="486.2" width="174.74" height="36.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="1677" y="504.5" class="m-label t-edge" text-anchor="middle"><tspan x="1677" dy="-7.15px">[Boundary 1] UDP :5000</tspan><tspan x="1677" dy="14.3px">(Transfer Protocol / EXECLOG)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="1262.92" y="282.65" width="155.43" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="1340.63" y="293.8" class="m-label t-edge" text-anchor="middle">LAN capture / Lua dissector</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="1641.19" y="810.32" width="198.9" height="36.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="1740.64" y="828.62" class="m-label t-edge" text-anchor="middle"><tspan x="1740.64" dy="-7.15px">[Boundary 2] 16-BIT PARALLEL BUS</tspan><tspan x="1740.64" dy="14.3px">(DATA[15:0], FLAG, RD, WR, IRQ)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="2094.02" y="577.09" width="121.22" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="2154.62" y="588.24" class="m-label t-edge" text-anchor="middle">Passive logic probing</text>
+    </g>
+  </g>
+</svg>
