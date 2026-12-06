@@ -1,9 +1,0 @@
-PASS: rx: EXECLOG terminator received
-PASS: rx: all EXECLOG frames CRC16 ok
-PASS: rx: record count == 3
-PASS: rx: ev_id sequence == 1,2,3
-PASS: rx: actions == PRESENT(1),IRQ_SET(2),END(9)
-PASS: rx: all results ok (0)
-rx record: ev=1 seq=1 action=1 result=0 delay=10
-rx record: ev=2 seq=1 action=2 result=0 delay=0
-rx record: ev=3 seq=1 action=9 result=0 delay=0

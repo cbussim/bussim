@@ -1,3 +1,0 @@
-pc_send: targets=900 msgs=3037 events=6213 words=21259 table_crc32=409117ea data_crc32=d8bc5957 -> udp 127.0.0.1:6110
-pc_send: logsummary total=6213 abnormal=7 max_delay=264 det_peak=0 det_abn=7 dropped=0 tier3=0
-pc_send: execlog collected: 6213 records in 64 frames (complete) -> build/udp900-execlog.bin

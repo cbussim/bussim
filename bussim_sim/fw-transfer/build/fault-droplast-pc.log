@@ -1,2 +1,0 @@
-pc_send: targets=250 msgs=1687 events=3513 words=11809 table_crc32=758eb0e9 data_crc32=8df23f52 -> udp 127.0.0.1:6310
-pc_send: execlog collected: 0 records in 0 frames (TIMEOUT - incomplete) -> build/fault-droplast-execlog.bin

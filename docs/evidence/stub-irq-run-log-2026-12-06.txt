@@ -1,0 +1,514 @@
+﻿START 2026-12-06 02:32:37
+ELF SHA256 A0D0EE71718744EEC7F184BC4088DC799E8DA6040B103E9F27891E52718DF380
+SERVER-PORT 50323
+DRIVER EXIT 
+--- DRIVER OUT ---
+[  0.082] STEP 101 -list-thread-groups -> done
+[  0.099] STEP 102 -gdb-set non-stop on -> done
+[  0.117] STEP 103 -gdb-set target-async on -> done
+[  0.133] STEP 104 -gdb-set auto-solib-add on -> done
+[  0.150] STEP 105 set step-mode off -> done
+[  0.167] STEP 106 set breakpoint always-inserted on -> done
+[  0.200] STEP 107 symbol-file bussim_sim_stub\Debug\b -> done
+[  0.217] STEP 108 set remotetimeout 10 -> done
+[  0.233] STEP 109 set tcp connect-timeout 30 -> done
+[  2.383] STEP 110 target extended-remote localhost:50323 -> done
+[  2.602] STEP 111 -list-thread-groups -> done
+[  2.618] STEP 112 monitor is_target_connected -> done
+[  2.633] STEP 113 -list-thread-groups --available -> error
+[  2.850] STEP 114 -list-thread-groups -> done
+[  3.067] STEP 115 -list-thread-groups i1 -> done
+[  3.083] STEP 116 monitor set_target,R7FA8D1BH -> done
+[  3.099] STEP 117 -thread-select 1 -> done
+[  3.116] STEP 118 -thread-select 1 -> done
+[  3.133] STEP 119 monitor is_target_connected -> done
+[  3.366] STEP 120 monitor reset -> done
+STATE after pre-reset: NO *stopped within 5 s
+[  9.397] STEP 121 -data-evaluate-expression $pc -> error
+STATE $pc after pre-reset: []
+STEP io table: 314 commands
+[  9.414] STEP 122 monitor set_io_access_width,RW,4,40000204-40000208,40000214-40000218,4 -> done
+[  9.432] STEP 123 monitor set_io_access_width,RW,4,40000614-40000618,40000624-40000628,4 -> done
+[  9.449] STEP 124 monitor set_io_access_width,RW,4,40000e14-40000e18,40003004-40003008,4 -> done
+[  9.465] STEP 125 monitor set_io_access_width,RW,4,40004100,40004200,40004210,40004218,4 -> done
+[  9.481] STEP 126 monitor set_io_access_width,RW,4,40004438,40004500,40004508,40004510,4 -> done
+[  9.497] STEP 127 monitor set_io_access_width,RW,4,40008050-40008054,40008070-40008078,4 -> done
+[  9.514] STEP 128 monitor set_io_access_width,RW,4,4000a000-4000a00c,4000a018,4000a020-4 -> done
+[  9.530] STEP 129 monitor set_io_access_width,RW,4,4000a0e0-4000a0ec,4000a100-4000a10c,4 -> done
+[  9.547] STEP 130 monitor set_io_access_width,RW,4,4000a1d8,4000a1e0-4000a1ec,4000a840,4 -> done
+[  9.564] STEP 131 monitor set_io_access_width,RW,4,40011140,40011150,4001b010,4001b020-4 -> done
+[  9.580] STEP 132 monitor set_io_access_width,RW,4,4011e030-4011e034,4011e068,402010e0-4 -> done
+[  9.597] STEP 133 monitor set_io_access_width,RW,4,40220100-40220108,402500b0-402500b4,4 -> done
+[  9.614] STEP 134 monitor set_io_access_width,RW,4,40252400,40252408-40252414,40252438-4 -> done
+[  9.630] STEP 135 monitor set_io_access_width,RW,4,4025d100-4025d104,4025d110-4025d114,4 -> done
+[  9.647] STEP 136 monitor set_io_access_width,RW,4,40268130-4026816c,40268198,40310004-4 -> done
+[  9.664] STEP 137 monitor set_io_access_width,RW,4,403220d0-403220d4,40322100-40322108,4 -> done
+[  9.681] STEP 138 monitor set_io_access_width,RW,4,40322248-40322268,40322270-4032228c,4 -> done
+[  9.699] STEP 139 monitor set_io_access_width,RW,4,403223b8-403223bc,403223d0-403223d4,4 -> done
+[  9.715] STEP 140 monitor set_io_access_width,RW,4,40322510-40322540,40322548-40322568,4 -> done
+[  9.731] STEP 141 monitor set_io_access_width,RW,4,403226a4,403226b8-403226bc,403226d0-4 -> done
+[  9.748] STEP 142 monitor set_io_access_width,RW,4,40322800-40322808,40322810-40322840,4 -> done
+[  9.765] STEP 143 monitor set_io_access_width,RW,4,40322970-4032298c,403229a4,403229b8-4 -> done
+[  9.781] STEP 144 monitor set_io_access_width,RW,4,40322ad0-40322ad4,40322b00-40322b08,4 -> done
+[  9.797] STEP 145 monitor set_io_access_width,RW,4,40322c48-40322c68,40322c70-40322c8c,4 -> done
+[  9.814] STEP 146 monitor set_io_access_width,RW,4,40322db8-40322dbc,40322dd0-40322dd4,4 -> done
+[  9.830] STEP 147 monitor set_io_access_width,RW,4,40343300-40343304,40343304-40343338,4 -> done
+[  9.847] STEP 148 monitor set_io_access_width,RW,4,40346104-40346108,40346110,40346120,4 -> done
+[  9.864] STEP 149 monitor set_io_access_width,RW,4,40346324-40346328,40346400,40346414-4 -> done
+[  9.881] STEP 150 monitor set_io_access_width,RW,4,40346c20-40346c24,40346c30-40346c38,4 -> done
+[  9.898] STEP 151 monitor set_io_access_width,RW,4,40349060-40349064,40349090-4034909c,4 -> done
+[  9.914] STEP 152 monitor set_io_access_width,RW,4,40354020,40354028,40354030,40354038,4 -> done
+[  9.931] STEP 153 monitor set_io_access_width,RW,4,40354150-40354158,40354164,4035416c,4 -> done
+[  9.947] STEP 154 monitor set_io_access_width,RW,4,40358120-40358124,4035812c-4035813c,4 -> done
+[  9.964] STEP 155 monitor set_io_access_width,RW,4,40358420-40358424,4035842c-4035843c,4 -> done
+[  9.981] STEP 156 monitor set_io_access_width,RW,4,4035c140-4035c144,4035c168-4035c16c,4 -> done
+[  9.997] STEP 157 monitor set_io_access_width,RW,4,4035f0b0,4035f0c0,4035f124,4035f12c,4 -> done
+[ 10.014] STEP 158 monitor set_io_access_width,RW,4,4035f244,4035f24c,4035f254,4035f25c,4 -> done
+[ 10.030] STEP 159 monitor set_io_access_width,RW,4,40380020,40380028-4038005c,40380088-4 -> done
+[ 10.047] STEP 160 monitor set_io_access_width,RW,4,403819b8-40381a00,40382000-4038200c,4 -> done
+[ 10.064] STEP 161 monitor set_io_access_width,RW,4,40382120-40382264,40382280-4038237c,4 -> done
+[ 10.080] STEP 162 monitor set_io_access_width,RW,4,404000e0,40400100,40400120,40400140,4 -> done
+[ 10.097] STEP 163 monitor set_io_access_width,RW,4,50000234-50000238,50000244-50000248,5 -> done
+[ 10.114] STEP 164 monitor set_io_access_width,RW,4,50000804-50000808,50000814-50000818,5 -> done
+[ 10.130] STEP 165 monitor set_io_access_width,RW,4,50003024-50003028,50003034-50003038,5 -> done
+[ 10.147] STEP 166 monitor set_io_access_width,RW,4,50004250,50004258,50004260,50004268,5 -> done
+[ 10.163] STEP 167 monitor set_io_access_width,RW,4,50004600,50004608,50004610,50004618,5 -> done
+[ 10.179] STEP 168 monitor set_io_access_width,RW,4,50008110-50008114,50008130-50008134,5 -> done
+[ 10.195] STEP 169 monitor set_io_access_width,RW,4,5000a040-5000a04c,5000a058,5000a060-5 -> done
+[ 10.213] STEP 170 monitor set_io_access_width,RW,4,5000a120-5000a12c,5000a140-5000a14c,5 -> done
+[ 10.230] STEP 171 monitor set_io_access_width,RW,4,5000a880-5000a89c,5000ac04,5000ac04,5 -> done
+[ 10.247] STEP 172 monitor set_io_access_width,RW,4,5001b020-5001b024,5001b030-5001b034,5 -> done
+[ 10.264] STEP 173 monitor set_io_access_width,RW,4,502010e0-502010e4,502010f0-502010f4,5 -> done
+[ 10.281] STEP 174 monitor set_io_access_width,RW,4,502500b0-502500b4,502500f8,50250400-5 -> done
+[ 10.297] STEP 175 monitor set_io_access_width,RW,4,50252408-50252414,50252438-50252450,5 -> done
+[ 10.313] STEP 176 monitor set_io_access_width,RW,4,5025d110-5025d114,5025d120-5025d124,5 -> done
+[ 10.329] STEP 177 monitor set_io_access_width,RW,4,50268198,50310004-50310008,5031100c,5 -> done
+[ 10.346] STEP 178 monitor set_io_access_width,RW,4,50322100-50322108,50322110-50322140,5 -> done
+[ 10.363] STEP 179 monitor set_io_access_width,RW,4,50322270-5032228c,503222a4,503222b8-5 -> done
+[ 10.380] STEP 180 monitor set_io_access_width,RW,4,503223d0-503223d4,50322400-50322408,5 -> done
+[ 10.396] STEP 181 monitor set_io_access_width,RW,4,50322548-50322568,50322570-5032258c,5 -> done
+[ 10.413] STEP 182 monitor set_io_access_width,RW,4,503226b8-503226bc,503226d0-503226d4,5 -> done
+[ 10.430] STEP 183 monitor set_io_access_width,RW,4,50322810-50322840,50322848-50322868,5 -> done
+[ 10.447] STEP 184 monitor set_io_access_width,RW,4,503229a4,503229b8-503229bc,503229d0-5 -> done
+[ 10.463] STEP 185 monitor set_io_access_width,RW,4,50322b00-50322b08,50322b10-50322b40,5 -> done
+[ 10.480] STEP 186 monitor set_io_access_width,RW,4,50322c70-50322c8c,50322ca4,50322cb8-5 -> done
+[ 10.497] STEP 187 monitor set_io_access_width,RW,4,50322dd0-50322dd4,50323f00,50342000-5 -> done
+[ 10.514] STEP 188 monitor set_io_access_width,RW,4,50343304-50343338,50343340-50343378,5 -> done
+[ 10.531] STEP 189 monitor set_io_access_width,RW,4,50346120,50346160-5034616c,50346204-5 -> done
+[ 10.547] STEP 190 monitor set_io_access_width,RW,4,50346414-50346418,50346420,50346428-5 -> done
+[ 10.564] STEP 191 monitor set_io_access_width,RW,4,50348000-50348018,50348028-5034804c,5 -> done
+[ 10.581] STEP 192 monitor set_io_access_width,RW,4,5034a010-5034a014,5034a030-5034a04c,5 -> done
+[ 10.597] STEP 193 monitor set_io_access_width,RW,4,50354040,50354048,50354050,50354058,5 -> done
+[ 10.614] STEP 194 monitor set_io_access_width,RW,4,503541c8,503541d0-503541dc,503541e4-5 -> done
+[ 10.631] STEP 195 monitor set_io_access_width,RW,4,50358220-50358224,5035822c-5035823c,5 -> done
+[ 10.647] STEP 196 monitor set_io_access_width,RW,4,50358920-50358924,5035892c-5035893c,5 -> done
+[ 10.665] STEP 197 monitor set_io_access_width,RW,4,5035f020-5035f024,5035f034-5035f038,5 -> done
+[ 10.682] STEP 198 monitor set_io_access_width,RW,4,5035f1c0-5035f1c8,5035f1d4-5035f1d8,5 -> done
+[ 10.697] STEP 199 monitor set_io_access_width,RW,4,5035f320-5035f328,5035f364-5035f37c,5 -> done
+[ 10.714] STEP 200 monitor set_io_access_width,RW,4,503800a8-503800b0,503800bc-503800d8,5 -> done
+[ 10.731] STEP 201 monitor set_io_access_width,RW,4,50382028-5038205c,50382088-50382090,5 -> done
+[ 10.747] STEP 202 monitor set_io_access_width,RW,4,503839b8-50383a00,50400000,50400020,5 -> done
+[ 10.763] STEP 203 monitor set_io_access_width,RW,4,504001a0,504001c0,504001e0,50400200,5 -> done
+[ 10.780] STEP 204 monitor set_io_access_width,R,4,40002050-40002058,40002150,40004830,40 -> done
+[ 10.797] STEP 205 monitor set_io_access_width,R,4,4011b17c,4011e04c-4011e050,4011e080,40 -> done
+[ 10.813] STEP 206 monitor set_io_access_width,R,4,40268180-40268190,40343018,40343154,40 -> done
+[ 10.830] STEP 207 monitor set_io_access_width,R,4,40346300,40346320,40346410,403465d0,40 -> done
+[ 10.847] STEP 208 monitor set_io_access_width,R,4,40358100,40358148-40358160,40358200,40 -> done
+[ 10.863] STEP 209 monitor set_io_access_width,R,4,4035c158-4035c160,4035f044,4035f210,40 -> done
+[ 10.880] STEP 210 monitor set_io_access_width,R,4,4038001c,40380024,40380060-4038006c,40 -> done
+[ 10.897] STEP 211 monitor set_io_access_width,R,4,40381920-403819b4,40382010,4038201c,40 -> done
+[ 10.914] STEP 212 monitor set_io_access_width,R,4,40383120-4038337c,40383520-4038377c,40 -> done
+[ 10.931] STEP 213 monitor set_io_access_width,R,4,404001a4,404001c4,404001e4,40400204,50 -> done
+[ 10.948] STEP 214 monitor set_io_access_width,R,4,50004b00,50004b20,50011300,5001b000,50 -> done
+[ 10.963] STEP 215 monitor set_io_access_width,R,4,50252458-5025245c,5025d01c,5025d11c,50 -> done
+[ 10.980] STEP 216 monitor set_io_access_width,R,4,50346240-5034624c,503462c0-503462cc,50 -> done
+[ 10.996] STEP 217 monitor set_io_access_width,R,4,50354168,50358000,50358048-50358060,50 -> done
+[ 11.013] STEP 218 monitor set_io_access_width,R,4,5035c050,5035c058-5035c060,5035c150,50 -> done
+[ 11.030] STEP 219 monitor set_io_access_width,R,4,5035f3e0-5035f3e4,5036f210,5036f310,50 -> done
+[ 11.047] STEP 220 monitor set_io_access_width,R,4,50380d20-50380f7c,50381120-5038137c,50 -> done
+[ 11.064] STEP 221 monitor set_io_access_width,R,4,50382740-50382744,50382920-50382b7c,50 -> done
+[ 11.081] STEP 222 monitor set_io_access_width,R,4,504000e4,50400104,50400124,50400144,50 -> done
+[ 11.096] STEP 223 monitor set_io_access_width,W,4,4025d018,4025d118,40268064,40268194,40 -> done
+[ 11.113] STEP 224 monitor set_io_access_width,W,4,40344000-40344004,40344010-4034405c,40 -> done
+[ 11.130] STEP 225 monitor set_io_access_width,W,4,40358168-40358178,40358268-40358278,40 -> done
+[ 11.147] STEP 226 monitor set_io_access_width,W,4,4035f1d0,4035f1dc,4035f1ec,4035f20c,40 -> done
+[ 11.180] STEP 227 monitor set_io_access_width,W,4,40400088,404000a8,404000c8,404000e8,40 -> done
+[ 11.197] STEP 228 monitor set_io_access_width,W,4,5032210c,5032220c,5032230c,5032240c,50 -> done
+[ 11.213] STEP 229 monitor set_io_access_width,W,4,50344074-50344080,50344090-503440ac,50 -> done
+[ 11.230] STEP 230 monitor set_io_access_width,W,4,50358468-50358478,50358968-50358978,50 -> done
+[ 11.247] STEP 231 monitor set_io_access_width,W,4,5035f2d0-5035f2ec,5035f350-5035f35c,50 -> done
+[ 11.264] STEP 232 monitor set_io_access_width,W,4,50400128,50400148,50400168,50400188,50 -> done
+[ 11.281] STEP 233 monitor set_io_access_width,DRW,4,4035f154,4035f180,4035f188,5035f154, -> done
+[ 11.298] STEP 234 monitor set_io_access_width,RW,2,40000000,40000004,40000100,40000104,4 -> done
+[ 11.315] STEP 235 monitor set_io_access_width,RW,2,40000620,40000630,40000700,40000704,4 -> done
+[ 11.331] STEP 236 monitor set_io_access_width,RW,2,40000d08,40000e00,40000e10,40002000,4 -> done
+[ 11.347] STEP 237 monitor set_io_access_width,RW,2,4000382a,40003832,4000383a,40003842,4 -> done
+[ 11.363] STEP 238 monitor set_io_access_width,RW,2,4000a010,4000a014,4000a050,4000a054,4 -> done
+[ 11.380] STEP 239 monitor set_io_access_width,RW,2,4000c200,4001c100,4001c104,4001c140,4 -> done
+[ 11.396] STEP 240 monitor set_io_access_width,RW,2,4011e084,4011e08c,4011e0e0,4011e0e4,4 -> done
+[ 11.413] STEP 241 monitor set_io_access_width,RW,2,40201058,4020105c,40201060,40201064,4 -> done
+[ 11.430] STEP 242 monitor set_io_access_width,RW,2,40250000,40250008,40250014,40250018,4 -> done
+[ 11.448] STEP 243 monitor set_io_access_width,RW,2,4025006c-40250080,40250090-402500a2,4 -> done
+[ 11.464] STEP 244 monitor set_io_access_width,RW,2,40332094-403320a2,403320a8-403320aa,4 -> done
+[ 11.480] STEP 245 monitor set_io_access_width,RW,2,40346104,40346108,40346110-40346112,4 -> done
+[ 11.497] STEP 246 monitor set_io_access_width,RW,2,40346304-4034630a,40346314-40346318,4 -> done
+[ 11.513] STEP 247 monitor set_io_access_width,RW,2,40346600-40346602,40346614-4034661a,4 -> done
+[ 11.530] STEP 248 monitor set_io_access_width,RW,2,403467e8-403467f2,403467f8-40346802,4 -> done
+[ 11.547] STEP 249 monitor set_io_access_width,RW,2,40346848-4034684c,40346850-40346852,4 -> done
+[ 11.563] STEP 250 monitor set_io_access_width,RW,2,40346c20,40346c24-40346c26,40346c30-4 -> done
+[ 11.580] STEP 251 monitor set_io_access_width,RW,2,40351064,40351068-40351080,40351090-4 -> done
+[ 11.597] STEP 252 monitor set_io_access_width,RW,2,40358020-40358026,4035802c-4035803e,4 -> done
+[ 11.613] STEP 253 monitor set_io_access_width,RW,2,40358308-4035831a,40358320-40358326,4 -> done
+[ 11.630] STEP 254 monitor set_io_access_width,RW,2,4035892c-4035893e,4035f000,4035f014-4 -> done
+[ 11.647] STEP 255 monitor set_io_access_width,RW,2,4035f084-4035f088,4035f08c,4035f090,4 -> done
+[ 11.663] STEP 256 monitor set_io_access_width,RW,2,4035f1d4-4035f1da,4035f1e0-4035f1ea,4 -> done
+[ 11.681] STEP 257 monitor set_io_access_width,RW,2,4035f254-4035f256,4035f25c-4035f25e,4 -> done
+[ 11.697] STEP 258 monitor set_io_access_width,RW,2,4036f204,4036f304,40400000-40400002,4 -> done
+[ 11.714] STEP 259 monitor set_io_access_width,RW,2,4040008c-4040008e,404000a0-404000a2,4 -> done
+[ 11.731] STEP 260 monitor set_io_access_width,RW,2,404001a0-404001a2,404001c0-404001c2,4 -> done
+[ 11.747] STEP 261 monitor set_io_access_width,RW,2,4040082c,40400830,40400834,40400838,4 -> done
+[ 11.764] STEP 262 monitor set_io_access_width,RW,2,40400878,4040087c,40400880,40400884,4 -> done
+[ 11.780] STEP 263 monitor set_io_access_width,RW,2,404008c4,404008c8,404008cc,404008d0,4 -> done
+[ 11.797] STEP 264 monitor set_io_access_width,RW,2,40400910,40400914,40400918,4040091c,4 -> done
+[ 11.813] STEP 265 monitor set_io_access_width,RW,2,4040095c,40400960,40400964,40400968,4 -> done
+[ 11.830] STEP 266 monitor set_io_access_width,RW,2,404009a8,404009ac,404009b0,404009b4,4 -> done
+[ 11.846] STEP 267 monitor set_io_access_width,RW,2,404009f4,404009f8,404009fc,40400a00,4 -> done
+[ 11.864] STEP 268 monitor set_io_access_width,RW,2,40400a40,40400a44,40400a48,40400a4c,4 -> done
+[ 11.881] STEP 269 monitor set_io_access_width,RW,2,40400a8c,40400a90,40400a94,40400a98,4 -> done
+[ 11.897] STEP 270 monitor set_io_access_width,RW,2,40400ad8,40400adc,40400ae0,40400ae4,4 -> done
+[ 11.913] STEP 271 monitor set_io_access_width,RW,2,40400d54,40400d58,40400d5c,40400d60,4 -> done
+[ 11.930] STEP 272 monitor set_io_access_width,RW,2,50000250,50000260,50000270,50000500,5 -> done
+[ 11.947] STEP 273 monitor set_io_access_width,RW,2,50000a10,50000a20,50000b00,50000b04,5 -> done
+[ 11.963] STEP 274 monitor set_io_access_width,RW,2,50003052,50003062,50003072,50003802,5 -> done
+[ 11.980] STEP 275 monitor set_io_access_width,RW,2,50003880,50003c14,50003c24,50003c48,5 -> done
+[ 11.996] STEP 276 monitor set_io_access_width,RW,2,5000a154,5000a190,5000a194,5000a1d0,5 -> done
+[ 12.013] STEP 277 monitor set_io_access_width,RW,2,5001e3b4,5001e3b8,5001e3fa,5001e3fe,5 -> done
+[ 12.030] STEP 278 monitor set_io_access_width,RW,2,50201038,5020103c,50201040,50201044,5 -> done
+[ 12.046] STEP 279 monitor set_io_access_width,RW,2,50202406-50202408,50202602-50202604,5 -> done
+[ 12.063] STEP 280 monitor set_io_access_width,RW,2,50250040-50250042,50250046-50250050,5 -> done
+[ 12.080] STEP 281 monitor set_io_access_width,RW,2,50332004-5033200a,5033200e-50332016,5 -> done
+[ 12.097] STEP 282 monitor set_io_access_width,RW,2,50332294-503322a2,503322a8-503322aa,5 -> done
+[ 12.114] STEP 283 monitor set_io_access_width,RW,2,50346228-5034622a,50346234-50346236,5 -> done
+[ 12.130] STEP 284 monitor set_io_access_width,RW,2,50346428-50346436,503465c0-503465c2,5 -> done
+[ 12.146] STEP 285 monitor set_io_access_width,RW,2,503467b8-503467c2,503467c8-503467d2,5 -> done
+[ 12.163] STEP 286 monitor set_io_access_width,RW,2,50346830-50346832,50346838-5034683c,5 -> done
+[ 12.178] STEP 287 monitor set_io_access_width,RW,2,50346878-5034687c,50346c00,50346c04-5 -> done
+[ 12.195] STEP 288 monitor set_io_access_width,RW,2,50351028-50351032,50351036-50351042,5 -> done
+[ 12.213] STEP 289 monitor set_io_access_width,RW,2,50351144-5035114a,50351154-50351156,5 -> done
+[ 12.230] STEP 290 monitor set_io_access_width,RW,2,5035812c-5035813e,50358204,50358208-5 -> done
+[ 12.246] STEP 291 monitor set_io_access_width,RW,2,50358420-50358426,5035842c-5035843e,5 -> done
+[ 12.264] STEP 292 monitor set_io_access_width,RW,2,5035f058,5035f060,5035f064-5035f066,5 -> done
+[ 12.280] STEP 293 monitor set_io_access_width,RW,2,5035f12c,5035f140,5035f190-5035f196,5 -> done
+[ 12.296] STEP 294 monitor set_io_access_width,RW,2,5035f234-5035f236,5035f23c-5035f23e,5 -> done
+[ 12.313] STEP 295 monitor set_io_access_width,RW,2,5035f328-5035f32a,5035f364,5035f368,5 -> done
+[ 12.330] STEP 296 monitor set_io_access_width,RW,2,5040004c-5040004e,50400060-50400062,5 -> done
+[ 12.347] STEP 297 monitor set_io_access_width,RW,2,50400120-50400122,50400140-50400142,5 -> done
+[ 12.363] STEP 298 monitor set_io_access_width,RW,2,5040080c,50400810,50400814,50400818,5 -> done
+[ 12.380] STEP 299 monitor set_io_access_width,RW,2,50400858,5040085c,50400860,50400864,5 -> done
+[ 12.397] STEP 300 monitor set_io_access_width,RW,2,504008a4,504008a8,504008ac,504008b0,5 -> done
+[ 12.413] STEP 301 monitor set_io_access_width,RW,2,504008f0,504008f4,504008f8,504008fc,5 -> done
+[ 12.429] STEP 302 monitor set_io_access_width,RW,2,5040093c,50400940,50400944,50400948,5 -> done
+[ 12.446] STEP 303 monitor set_io_access_width,RW,2,50400988,5040098c,50400990,50400994,5 -> done
+[ 12.462] STEP 304 monitor set_io_access_width,RW,2,504009d4,504009d8,504009dc,504009e0,5 -> done
+[ 12.479] STEP 305 monitor set_io_access_width,RW,2,50400a20,50400a24,50400a28,50400a2c,5 -> done
+[ 12.496] STEP 306 monitor set_io_access_width,RW,2,50400a6c,50400a70,50400a74,50400a78,5 -> done
+[ 12.513] STEP 307 monitor set_io_access_width,RW,2,50400ab8,50400abc,50400ac0,50400ac4,5 -> done
+[ 12.530] STEP 308 monitor set_io_access_width,RW,2,50400d34,50400d38,50400d3c,50400d40,5 -> done
+[ 12.546] STEP 309 monitor set_io_access_width,R,2,40002040,4000ac0e,4000c120,4011e0a0,40 -> done
+[ 12.563] STEP 310 monitor set_io_access_width,R,2,40332284-40332286,403322b0-403322ce,40 -> done
+[ 12.580] STEP 311 monitor set_io_access_width,R,2,40346240-4034624e,403462c0-403462ce,40 -> done
+[ 12.597] STEP 312 monitor set_io_access_width,R,2,4035f210,4035f218,4035f332,4035f336,40 -> done
+[ 12.613] STEP 313 monitor set_io_access_width,R,2,40400024-40400026,40400044-40400046,40 -> done
+[ 12.630] STEP 314 monitor set_io_access_width,R,2,40400144-40400146,40400164-40400166,40 -> done
+[ 12.647] STEP 315 monitor set_io_access_width,R,2,50250004,50332018-50332026,50332026-50 -> done
+[ 12.664] STEP 316 monitor set_io_access_width,R,2,50346010-50346012,50346102,50346114,50 -> done
+[ 12.680] STEP 317 monitor set_io_access_width,R,2,50346320-50346322,50346406,50346410-50 -> done
+[ 12.696] STEP 318 monitor set_io_access_width,R,2,5035f380,5035f394-5035f398,5035f3c0,50 -> done
+[ 12.713] STEP 319 monitor set_io_access_width,R,2,50400084-50400086,504000a4-504000a6,50 -> done
+[ 12.729] STEP 320 monitor set_io_access_width,R,2,504001a4-504001a6,504001c4-504001c6,50 -> done
+[ 12.763] STEP 321 monitor set_io_access_width,W,2,40311010,4034610e,40358068-4035806c,40 -> done
+[ 12.780] STEP 322 monitor set_io_access_width,W,2,40358370,40358374,40358378,40358468-40 -> done
+[ 12.796] STEP 323 monitor set_io_access_width,W,2,4035f1dc-4035f1de,4035f1ec-4035f1ee,40 -> done
+[ 12.813] STEP 324 monitor set_io_access_width,W,2,4035f35c-4035f35e,40400008-4040000a,40 -> done
+[ 12.829] STEP 325 monitor set_io_access_width,W,2,40400108-4040010a,40400128-4040012a,40 -> done
+[ 12.846] STEP 326 monitor set_io_access_width,W,2,5034610e,50358068-5035806c,50358070,50 -> done
+[ 12.863] STEP 327 monitor set_io_access_width,W,2,50358374,50358378,50358468-5035846c,50 -> done
+[ 12.879] STEP 328 monitor set_io_access_width,W,2,5035f1dc-5035f1de,5035f1ec-5035f1ee,50 -> done
+[ 12.896] STEP 329 monitor set_io_access_width,W,2,5035f35c-5035f35e,50400008-5040000a,50 -> done
+[ 12.913] STEP 330 monitor set_io_access_width,W,2,50400108-5040010a,50400128-5040012a,50 -> done
+[ 12.930] STEP 331 monitor set_io_access_width,RW,1,40002008,40002010,40002014,40002030,4 -> done
+[ 12.946] STEP 332 monitor set_io_access_width,RW,1,40004a88,40004a98,40004aa8,40004ab8,4 -> done
+[ 12.963] STEP 333 monitor set_io_access_width,RW,1,4000a0dc-4000a0de,4000a0f0,4000a113,4 -> done
+[ 12.979] STEP 334 monitor set_io_access_width,RW,1,4000a800,4000ac00,4000ac00,4000ac0c,4 -> done
+[ 12.996] STEP 335 monitor set_io_access_width,RW,1,4001e038-4001e039,4001e03e-4001e041,4 -> done
+[ 13.013] STEP 336 monitor set_io_access_width,RW,1,4001e0cc,4001e0e0-4001e0e3,4001e0f0,4 -> done
+[ 13.029] STEP 337 monitor set_io_access_width,RW,1,4001ea2c,4001ea30,4001ea38,4001ea40,4 -> done
+[ 13.046] STEP 338 monitor set_io_access_width,RW,1,4001ead8,4001eb04,4001eb08,4001eb0c,4 -> done
+[ 13.064] STEP 339 monitor set_io_access_width,RW,1,4011e018,4011e048,4011e064,4011e0d0,4 -> done
+[ 13.080] STEP 340 monitor set_io_access_width,RW,1,40202012,40202012,40202014,40202014,4 -> done
+[ 13.096] STEP 341 monitor set_io_access_width,RW,1,40202038,40202040,40202042,40202044,4 -> done
+[ 13.113] STEP 342 monitor set_io_access_width,RW,1,4022100c-4022100f,40221108-4022110a,4 -> done
+[ 13.129] STEP 343 monitor set_io_access_width,RW,1,40236144,40250014-40250015,40250018-4 -> done
+[ 13.146] STEP 344 monitor set_io_access_width,RW,1,4033207a,4033207c,40332092-40332093,4 -> done
+[ 13.163] STEP 345 monitor set_io_access_width,RW,1,403322dd-403322ef,40333004-40333006,4 -> done
+[ 13.180] STEP 346 monitor set_io_access_width,RW,1,40346204-4034620b,40346228-4034622a,4 -> done
+[ 13.196] STEP 347 monitor set_io_access_width,RW,1,40346414-4034641b,40346420-40346422,4 -> done
+[ 13.213] STEP 348 monitor set_io_access_width,RW,1,40346798,4034679a-403467a3,403467a8,4 -> done
+[ 13.230] STEP 349 monitor set_io_access_width,RW,1,403467fa-40346803,40346808,4034680a-4 -> done
+[ 13.246] STEP 350 monitor set_io_access_width,RW,1,4034685a-40346863,40346868,4034686a-4 -> done
+[ 13.263] STEP 351 monitor set_io_access_width,RW,1,40346c2c-40346c2d,40346c30-40346c36,4 -> done
+[ 13.280] STEP 352 monitor set_io_access_width,RW,1,40358024-40358027,4035802c-40358032,4 -> done
+[ 13.297] STEP 353 monitor set_io_access_width,RW,1,40358204-40358205,40358208-4035821b,4 -> done
+[ 13.313] STEP 354 monitor set_io_access_width,RW,1,40358320-40358322,40358324-40358327,4 -> done
+[ 13.330] STEP 355 monitor set_io_access_width,RW,1,40358434-4035843f,40358904-40358905,4 -> done
+[ 13.346] STEP 356 monitor set_io_access_width,RW,1,4035f01a-4035f01b,4035f020-4035f022,4 -> done
+[ 13.363] STEP 357 monitor set_io_access_width,RW,1,4035f088-4035f089,4035f08c,4035f090,4 -> done
+[ 13.379] STEP 358 monitor set_io_access_width,RW,1,4035f1c4-4035f1c5,4035f1c8-4035f1cb,4 -> done
+[ 13.396] STEP 359 monitor set_io_access_width,RW,1,4035f224-4035f227,4035f22c-4035f22f,4 -> done
+[ 13.414] STEP 360 monitor set_io_access_width,RW,1,4035f2b0-4035f2b2,4035f2b4-4035f2b5,4 -> done
+[ 13.431] STEP 361 monitor set_io_access_width,RW,1,4035f37c,40380070-40380077,40382070-4 -> done
+[ 13.446] STEP 362 monitor set_io_access_width,RW,1,40400838,4040083c,40400840,40400844,4 -> done
+[ 13.464] STEP 363 monitor set_io_access_width,RW,1,40400884,40400888,4040088c,40400890,4 -> done
+[ 13.480] STEP 364 monitor set_io_access_width,RW,1,404008d0,404008d4,404008d8,404008dc,4 -> done
+[ 13.496] STEP 365 monitor set_io_access_width,RW,1,4040091c,40400920,40400924,40400928,4 -> done
+[ 13.512] STEP 366 monitor set_io_access_width,RW,1,40400968,4040096c,40400970,40400974,4 -> done
+[ 13.529] STEP 367 monitor set_io_access_width,RW,1,404009b4,404009b8,404009bc,404009c0,4 -> done
+[ 13.546] STEP 368 monitor set_io_access_width,RW,1,40400a00,40400a04,40400a08,40400a0c,4 -> done
+[ 13.562] STEP 369 monitor set_io_access_width,RW,1,40400a4c,40400a50,40400a54,40400a58,4 -> done
+[ 13.579] STEP 370 monitor set_io_access_width,RW,1,40400a98,40400a9c,40400aa0,40400aa4,4 -> done
+[ 13.596] STEP 371 monitor set_io_access_width,RW,1,40400ae4,40400ae8,40400aec,40400af0,4 -> done
+[ 13.612] STEP 372 monitor set_io_access_width,RW,1,50003c16,50003c20,50003c40,50004a08,5 -> done
+[ 13.629] STEP 373 monitor set_io_access_width,RW,1,5000a01c-5000a01e,5000a030,5000a053,5 -> done
+[ 13.646] STEP 374 monitor set_io_access_width,RW,1,5000a153,5000a15c-5000a15e,5000a170,5 -> done
+[ 13.663] STEP 375 monitor set_io_access_width,RW,1,5000c020,5001c11c,5001e00c,5001e00e,5 -> done
+[ 13.679] STEP 376 monitor set_io_access_width,RW,1,5001e05a-5001e05f,5001e061-5001e062,5 -> done
+[ 13.696] STEP 377 monitor set_io_access_width,RW,1,5001e402,5001ea00,5001ea04,5001ea08,5 -> done
+[ 13.713] STEP 378 monitor set_io_access_width,RW,1,5001ea54,5001ea58,5001ea5c,5001ea70,5 -> done
+[ 13.730] STEP 379 monitor set_io_access_width,RW,1,5001ec40,5001ec45-5001ec46,5001ec48-5 -> done
+[ 13.746] STEP 380 monitor set_io_access_width,RW,1,50202002,50202002,50202004,50202004,5 -> done
+[ 13.764] STEP 381 monitor set_io_access_width,RW,1,50202018,5020201a,5020201a,5020201e,5 -> done
+[ 13.779] STEP 382 monitor set_io_access_width,RW,1,50202400-50202403,50202600,50202606,5 -> done
+[ 13.796] STEP 383 monitor set_io_access_width,RW,1,50236000,50236004,50236008,50236010,5 -> done
+[ 13.813] STEP 384 monitor set_io_access_width,RW,1,5025e000-5025e012,5025e016-5025e017,5 -> done
+[ 13.829] STEP 385 monitor set_io_access_width,RW,1,503320d0,503320dd-503320ef,5033220c,5 -> done
+[ 13.846] STEP 386 monitor set_io_access_width,RW,1,50346100-50346101,50346104,50346108,5 -> done
+[ 13.864] STEP 387 monitor set_io_access_width,RW,1,50346306,50346308,5034630a,50346314-5 -> done
+[ 13.880] STEP 388 monitor set_io_access_width,RW,1,503465d4-503465db,50346600-50346602,5 -> done
+[ 13.896] STEP 389 monitor set_io_access_width,RW,1,503467ba-503467c3,503467c8,503467ca-5 -> done
+[ 13.913] STEP 390 monitor set_io_access_width,RW,1,5034681a-50346823,50346828,5034682a-5 -> done
+[ 13.929] STEP 391 monitor set_io_access_width,RW,1,5034687a-5034687f,50346c00,50346c04-5 -> done
+[ 13.945] STEP 392 monitor set_io_access_width,RW,1,50351017-50351018,5035101b-5035101c,5 -> done
+[ 13.962] STEP 393 monitor set_io_access_width,RW,1,50358104-50358105,50358108-5035811b,5 -> done
+[ 13.979] STEP 394 monitor set_io_access_width,RW,1,50358220-50358222,50358224-50358227,5 -> done
+[ 13.996] STEP 395 monitor set_io_access_width,RW,1,50358334-5035833f,50358404-50358405,5 -> done
+[ 14.012] STEP 396 monitor set_io_access_width,RW,1,5035891e,50358920-50358922,50358924-5 -> done
+[ 14.029] STEP 397 monitor set_io_access_width,RW,1,5035f039,5035f058,5035f060-5035f061,5 -> done
+[ 14.045] STEP 398 monitor set_io_access_width,RW,1,5035f0a4,5035f0b0-5035f0b1,5035f0b3,5 -> done
+[ 14.063] STEP 399 monitor set_io_access_width,RW,1,5035f1e0-5035f1e2,5035f1e4-5035f1e6,5 -> done
+[ 14.079] STEP 400 monitor set_io_access_width,RW,1,5035f23c-5035f23f,5035f244-5035f247,5 -> done
+[ 14.096] STEP 401 monitor set_io_access_width,RW,1,5035f320-5035f321,5035f324-5035f325,5 -> done
+[ 14.113] STEP 402 monitor set_io_access_width,RW,1,50400804,50400808,5040080c,50400810,5 -> done
+[ 14.130] STEP 403 monitor set_io_access_width,RW,1,50400850,50400854,50400858,5040085c,5 -> done
+[ 14.147] STEP 404 monitor set_io_access_width,RW,1,5040089c,504008a0,504008a4,504008a8,5 -> done
+[ 14.163] STEP 405 monitor set_io_access_width,RW,1,504008e8,504008ec,504008f0,504008f4,5 -> done
+[ 14.180] STEP 406 monitor set_io_access_width,RW,1,50400934,50400938,5040093c,50400940,5 -> done
+[ 14.196] STEP 407 monitor set_io_access_width,RW,1,50400980,50400984,50400988,5040098c,5 -> done
+[ 14.212] STEP 408 monitor set_io_access_width,RW,1,504009cc,504009d0,504009d4,504009d8,5 -> done
+[ 14.229] STEP 409 monitor set_io_access_width,RW,1,50400a18,50400a1c,50400a20,50400a24,5 -> done
+[ 14.244] STEP 410 monitor set_io_access_width,RW,1,50400a64,50400a68,50400a6c,50400a70,5 -> done
+[ 14.263] STEP 411 monitor set_io_access_width,RW,1,50400ab0,50400ab4,50400ab8,50400abc,5 -> done
+[ 14.279] STEP 412 monitor set_io_access_width,RW,1,50400afc,50400d00,50400d0c,50400d14,5 -> done
+[ 14.296] STEP 413 monitor set_io_access_width,R,1,40003c50,40004834,40004844,40004854,40 -> done
+[ 14.312] STEP 414 monitor set_io_access_width,R,1,40004a60,40004a70,40004a80,40004a90,40 -> done
+[ 14.329] STEP 415 monitor set_io_access_width,R,1,4020205a,4020205c,40202062,40202062,40 -> done
+[ 14.346] STEP 416 monitor set_io_access_width,R,1,4020207c,40202404,4023600c,4023610c,40 -> done
+[ 14.362] STEP 417 monitor set_io_access_width,R,1,40346224-40346226,40346230,40346233-40 -> done
+[ 14.379] STEP 418 monitor set_io_access_width,R,1,403465d0-403465d3,40346610-40346613,40 -> done
+[ 14.396] STEP 419 monitor set_io_access_width,R,1,4035f33a-4035f33b,4035f360,4035f380,40 -> done
+[ 14.412] STEP 420 monitor set_io_access_width,R,1,50004844,50004854,50004864,50004874,50 -> done
+[ 14.429] STEP 421 monitor set_io_access_width,R,1,50004a80,50004a90,50004aa0,50004ab0,50 -> done
+[ 14.446] STEP 422 monitor set_io_access_width,R,1,50202062,50202062,50202064,50202064,50 -> done
+[ 14.463] STEP 423 monitor set_io_access_width,R,1,5023600c,5023610c,5025e013,5025e113,50 -> done
+[ 14.479] STEP 424 monitor set_io_access_width,R,1,50346230,50346233-50346234,50346238,50 -> done
+[ 14.496] STEP 425 monitor set_io_access_width,R,1,50346610-50346613,50346c1c-50346c1d,50 -> done
+[ 14.513] STEP 426 monitor set_io_access_width,R,1,5035f360,5035f380,5035f394-5035f399,50 -> done
+[ 14.529] STEP 427 monitor set_io_access_width,W,1,40311008,403320d2,403322d2,4034610f,40 -> done
+[ 14.545] STEP 428 monitor set_io_access_width,W,1,4035826a-4035826c,40358270,40358274,40 -> done
+[ 14.562] STEP 429 monitor set_io_access_width,W,1,4035896a-4035896c,40358970,40358974,40 -> done
+[ 14.579] STEP 430 monitor set_io_access_width,W,1,4035f214-4035f216,4035f2d1,4035f2d5,40 -> done
+[ 14.596] STEP 431 monitor set_io_access_width,W,1,5034610f,503465c3,50346603,50358068,50 -> done
+[ 14.613] STEP 432 monitor set_io_access_width,W,1,50358274,50358279,50358368,5035836a-50 -> done
+[ 14.629] STEP 433 monitor set_io_access_width,W,1,50358979,5035f031,5035f03d,5035f120,50 -> done
+[ 14.645] STEP 434 monitor set_io_access_width,W,1,5035f2dd,5035f2e1,5035f2e5,5035f2e9,50 -> done
+[ 14.663] STEP 435 monitor set_io_access_width,DRW,1,40311004,50311004 -> done
+[ 14.680] STEP 436 monitor force_rtos_off -> done
+[ 14.696] STEP 437 monitor configuration_complete -> done
+[ 14.712] STEP 438 monitor prg_download_start_on_connect -> done
+[ 14.728] STEP 439 -data-evaluate-expression $pc -> error
+STATE $pc before download: []
+[ 14.746] STEP 440 exec-file bussim_sim_stub\Debug\bus -> done
+[ 14.762] STEP 441 set remotetimeout 300 -> done
+[ 15.063] STEP 442 load bussim_sim_stub\Debug\bussim_s -> done
+    LOAD ~"Loading section .text, size 0x12764 lma 0x2000000\n"
+    LOAD ~"Loading section .data, size 0xb8 lma 0x2012764\n"
+    LOAD ~"Loading section .option_setting_ofs, size 0x14 lma 0x300a100\n"
+    LOAD ~"Loading section .option_setting_sas, size 0x4 lma 0x300a134\n"
+    LOAD ~"Loading section .option_setting_s, size 0xd0 lma 0x300a200\n"
+    LOAD ~"Loading section .option_setting_data_flash_s, size 0x2e0 lma 0x27030080\n"
+    LOAD ~"Start address 0x02002c48, load size 76772\n"
+    LOAD ~"Transfer rate: 255 KB/sec, 2476 bytes/write.\n"
+[ 24.709] STEP 443 monitor prg_download_end -> done
+[ 24.943] STEP 444 monitor reset -> done
+[ 24.959] STEP 445 set remotetimeout 10 -> done
+[ 24.975] STEP 446 monitor enable_stopped_notify_on_connect -> done
+[ 24.975] STEP 447 monitor enable_execute_on_connect -> done
+[ 25.191] STEP 448 monitor do_nothing -> done
+[ 25.209] STEP 449 monitor do_nothing -> done
+STATE after reset: *stopped,reason="signal-received",signal-name="SIGTRAP",signal-meaning="Trace/breakpoint trap",frame={addr="0x02002c48",func="Reset_Handler",args=[],file="../ra/fsp/src/bsp/cmsis/Device/RENESAS/Source
+[ 25.225] STEP 450 -data-evaluate-expression $pc -> done
+STATE $pc after reset: ['450^done,value="0x2002c48 <Reset_Handler>"']
+[ 25.449] STEP 451 -list-thread-groups i1 -> done
+[ 25.492] STEP 452 -break-insert -h -f *0x02000402 -> done
+[ 25.525] STEP 453 -break-insert -h -f *0x020003f4 -> done
+[ 25.558] STEP 454 -break-insert -h -f *0x020002ae -> done
+[ 25.592] STEP 455 -break-insert -h -f *0x02000524 -> done
+[ 25.625] STEP 456 -break-insert -h -f *0x020008c6 -> done
+[ 25.642] STEP 457 info address main -> done
+STEP main address: 0x2000a04
+[ 25.690] STEP 458 monitor query_breakpoint_availability 0x2000a04 -> done
+[ 25.726] STEP 459 -break-insert -t -h -f main -> done
+[ 25.742] STEP 460 monitor ignore_continue_during_connect -> done
+[ 25.758] STEP 461 continue& -> running
+[ 25.975] STEP 462 monitor start_interface,ADM,ADMmain -> done
+[ 25.992] STEP 463 monitor launch_complete -> done
+[ 26.008] STEP 464 monitor all_launches_complete -> done
+STATE intermediate stop: *stopped,reason="signal-received",signal-name="SIGTRAP",signal-meaning="Trace/breakpoint trap",frame={addr="0x02002c48",func="Reset_Handler",args=[],file="../ra/fsp/src/bsp/cmsis/Device/RENESAS/Source
+[ 26.025] STEP 465 -data-evaluate-expression $pc -> done
+STATE $pc at intermediate stop: ['465^done,value="0x2002c48 <Reset_Handler>"']
+[ 26.042] STEP 466 monitor get_interface_port,ADM,ADMmain -> done
+[ 26.058] STEP 467 monitor get_debugger_name -> done
+[ 26.074] STEP 468 -exec-continue --thread 1 -> running
+STATE final stop: *stopped,reason="breakpoint-hit",disp="del",bkptno="6",frame={addr="0x02000a04",func="main",args=[],file="../ra_gen/main.c",fullname="bussim_sim_stub\\ra_gen\\main.c",line="81",arc
+[ 26.693] STEP 469 monitor get_target_max_address -> done
+[ 26.776] STEP 470 -data-evaluate-expression s_boot_stage -> done
+VERIFY s_boot_stage record: ['470^done,value="0"']
+[ 26.791] STEP 471 -data-evaluate-expression $pc -> done
+STATE $pc at main: ['471^done,value="0x2000a04 <main>"']
+[ 26.841] STEP 472 -break-delete -> done
+STUB all breakpoints deleted
+[ 26.942] STEP 473 -data-evaluate-expression g_rx_stub_enable=1 -> done
+[ 27.025] STEP 474 -data-evaluate-expression g_rx_stub_enable -> done
+STUB g_rx_stub_enable -> ['474^done,value="1"']
+STEP-STATE t0
+[ 27.108] STEP 475 -data-evaluate-expression s_status -> done
+STUB s_status -> ['475^done,value="{presents_started = 0, presents_completed = 0, words_served = 0, stall_events = 0, words_captured = 0, write_conflicts = 0, claim_defers = 0, arm_rejected = 0, arm_miss = 0, timer_starts = 0, imm_starts = 0, arm_timer_reject = 0, start_late_max = 0, start_early_max = 0, hc_requests = 0, hc_max_isr_latency = 0, flag_state = 0}"']
+[ 27.290] STEP 476 -data-evaluate-expression s_engine->seqs[0].state -> done
+STUB s_engine->seqs[0].state -> ['476^done,value="-1763768303"']
+[ 27.447] STEP 477 -data-evaluate-expression s_engine->seqs[0].pc -> done
+STUB s_engine->seqs[0].pc -> ['477^done,value="2678632704"']
+[ 27.608] STEP 478 -data-evaluate-expression s_engine->present.active -> error
+STUB s_engine->present.active -> []
+[ 27.692] STEP 479 -data-evaluate-expression g_rx_stub_taken -> done
+STUB g_rx_stub_taken -> ['479^done,value="0"']
+[ 27.841] STEP 480 -data-evaluate-expression s_engine->present -> error
+STUB s_engine->present -> []
+[ 28.008] STEP 481 -data-evaluate-expression s_engine->seqs[0] -> error
+STUB s_engine->seqs[0] -> []
+[ 28.123] STEP 482 -data-evaluate-expression g_rx_stub_stats -> done
+STUB g_rx_stub_stats -> ['482^done,value="{total_msgs = 0, kind = {{code = 0 \'\\\\000\', received = 0, lost = 0, dup_ooo = 0, synced = false, last_seq = 0}, {code = 0 \'\\\\000\', received = 0, lost = 0, dup_ooo = 0, synced = false, last_seq = 0}, {code = 0 \'\\\\000\', received = 0, lost = 0, dup_ooo = 0, synced = false, last_seq = 0}, {code = 0 \'\\\\000\', received = 0, lost = 0, dup_ooo = 0, synced = false, last_seq = 0}}, resync_drops = 0, pattern_errors = 0, ctr_synced = false, ctr_lost = 0, ctr_dup_ooo = 0, hc_requests = 0, hc_responses = 0, hc_timeouts = 0, hc_over_deadline = 0, hc_last_us = 0, hc_max_us = 0, hc_sum_us = 0, has_first_error = false, first_error = \'\\\\000\' <repeats 95 times>, words_read = 0, sector_count = 0, reply_irq_count = 0}"']
+[ 28.207] STEP 483 -data-evaluate-expression g_rx_stub_irq_count -> done
+STUB g_rx_stub_irq_count -> ['483^done,value="0"']
+[ 28.224] STEP 484 -data-evaluate-expression g_rx_stub_first_sample -> error
+STUB g_rx_stub_first_sample -> []
+[ 28.308] STEP 485 -data-evaluate-expression g_rx_stub_words -> done
+STUB g_rx_stub_words -> ['485^done,value="{0 <repeats 32 times>}"']
+[ 28.391] STEP 486 -data-evaluate-expression g_rx_stub_words_n -> done
+STUB g_rx_stub_words_n -> ['486^done,value="0"']
+[ 28.407] STEP 487 -data-evaluate-expression g_rx_stub_dbg_serving -> error
+STUB g_rx_stub_dbg_serving -> []
+[ 28.424] STEP 488 -data-evaluate-expression g_rx_stub_dbg_idx -> error
+STUB g_rx_stub_dbg_idx -> []
+[ 28.441] STEP 489 -data-evaluate-expression g_rx_stub_dbg_driving -> error
+STUB g_rx_stub_dbg_driving -> []
+[ 28.525] STEP 490 -data-evaluate-expression g_rx_stub_trace -> done
+STUB g_rx_stub_trace -> ['490^done,value="{{seq = 0, flag_level = 0, serving = 0, idx = 0, driving = 0, sample = 0, taken = 0}, {seq = 0, flag_level = 0, serving = 0, idx = 0, driving = 0, sample = 0, taken = 0}, {seq = 0, flag_level = 0, serving = 0, idx = 0, driving = 0, sample = 0, taken = 0}, {seq = 0, flag_level = 0, serving = 0, idx = 0, driving = 0, sample = 0, taken = 0}, {seq = 0, flag_level = 0, serving = 0, idx = 0, driving = 0, sample = 0, taken = 0}, {seq = 0, flag_level = 0, serving = 0, idx = 0, driving = 0, sample = 0, taken = 0}, {seq = 0, flag_level = 0, serving = 0, idx = 0, driving = 0, sample = 0, taken = 0}, {seq = 0, flag_level = 0, serving = 0, idx = 0, driving = 0, sample = 0, taken = 0}}"']
+[ 28.624] STEP 491 -data-evaluate-expression g_rx_stub_trace_n -> done
+STUB g_rx_stub_trace_n -> ['491^done,value="0"']
+[ 28.640] STEP 492 -exec-continue --all -> running
+STUB step1: running 4 s
+[ 32.723] STEP 493 -exec-interrupt --all -> done
+STUB halted (step1): *stopped,reason="breakpoint-hit",disp="del",bkptno="6",frame={addr="0x02000a04",func="main",args=[],file="../ra_gen/main.c",fullname="bussim_sim_stub\\ra_gen\\m
+[ 32.941] STEP 494 -data-evaluate-expression $pc -> done
+STATE $pc step1: ['*stopped,reason="signal-received",signal-name="SIGINT",signal-meaning="Interrupt",frame={addr="0x020015ac",func="R_BSP_IrqStatusClear",args=[{name="irq",value="<optimized out>"}],file="bussim_sim_stub/ra/fsp/src/bsp/mcu/all/bsp_irq.h",fullname="bussim_sim_stub\\\\ra\\\\fsp\\\\src\\\\bsp\\\\mcu\\\\all\\\\bsp_irq.h",line="73",arch="armv8.1-m.main"},thread-id="1",stopped-threads=["1"],core="0"']
+STEP-STATE step1
+[ 33.023] STEP 495 -data-evaluate-expression s_status -> done
+STUB s_status -> ['495^done,value="{presents_started = 4, presents_completed = 4, words_served = 28, stall_events = 0, words_captured = 0, write_conflicts = 0, claim_defers = 0, arm_rejected = 0, arm_miss = 4, timer_starts = 0, imm_starts = 0, arm_timer_reject = 0, start_late_max = 0, start_early_max = 0, hc_requests = 0, hc_max_isr_latency = 0, flag_state = 0}"']
+[ 33.189] STEP 496 -data-evaluate-expression s_engine->seqs[0].state -> done
+STUB s_engine->seqs[0].state -> ['496^done,value="6"']
+[ 33.341] STEP 497 -data-evaluate-expression s_engine->seqs[0].pc -> done
+STUB s_engine->seqs[0].pc -> ['497^done,value="8"']
+[ 33.489] STEP 498 -data-evaluate-expression s_engine->present.active -> done
+STUB s_engine->present.active -> ['498^done,value="false"']
+[ 33.589] STEP 499 -data-evaluate-expression g_rx_stub_taken -> done
+STUB g_rx_stub_taken -> ['499^done,value="28"']
+[ 33.741] STEP 500 -data-evaluate-expression s_engine->present -> done
+STUB s_engine->present -> ['500^done,value="{active = false, seq_idx = 0, region = 0, offset = 21, length = 7, served_base = 21, from_resp = false, resp_ev_id = 0}"']
+[ 33.906] STEP 501 -data-evaluate-expression s_engine->seqs[0] -> done
+STUB s_engine->seqs[0] -> ['501^done,value="{desc = 0x220dc3b0 <s_descs>, pc = 8, state = 6, avail = 122374390, wake = 0, served_target = 0, barrier_idx = -1, executed = 12, no_progress = 0, last_time = 122374907, last_served = 21, loop_pc = -1, loop_remain = 0, underrun_logged = false, present_contended = false, armed_pc = -1, armed_served_base = 0, cur = {ev_id = 0, time_kind = 0 \'\\\\000\', action = 0 \'\\\\000\', cond = 0 \'\\\\000\', prov = 0 \'\\\\000\', time = 0, region = 0, offset = 0, length = 0, generation = 0, target = 0, flags = 0, cond_val = 0, aux = 0, src_ref = 0}, cur_state = 0 \'\\\\000\', wait_src = false}"']
+[ 34.005] STEP 502 -data-evaluate-expression g_rx_stub_stats -> done
+STUB g_rx_stub_stats -> ['502^done,value="{total_msgs = 4, kind = {{code = 12 \'\\\\f\', received = 2, lost = 0, dup_ooo = 0, synced = true, last_seq = 2}, {code = 8 \'\\\\b\', received = 2, lost = 0, dup_ooo = 0, synced = true, last_seq = 2}, {code = 0 \'\\\\000\', received = 0, lost = 0, dup_ooo = 0, synced = false, last_seq = 0}, {code = 0 \'\\\\000\', received = 0, lost = 0, dup_ooo = 0, synced = false, last_seq = 0}}, resync_drops = 0, pattern_errors = 0, ctr_synced = false, ctr_lost = 0, ctr_dup_ooo = 0, hc_requests = 0, hc_responses = 0, hc_timeouts = 0, hc_over_deadline = 0, hc_last_us = 0, hc_max_us = 0, hc_sum_us = 0, has_first_error = false, first_error = \'\\\\000\' <repeats 95 times>, words_read = 28, sector_count = 0, reply_irq_count = 0}"']
+[ 34.090] STEP 503 -data-evaluate-expression g_rx_stub_irq_count -> done
+STUB g_rx_stub_irq_count -> ['503^done,value="8"']
+[ 34.106] STEP 504 -data-evaluate-expression g_rx_stub_first_sample -> error
+STUB g_rx_stub_first_sample -> []
+[ 34.195] STEP 505 -data-evaluate-expression g_rx_stub_words -> done
+STUB g_rx_stub_words -> ['505^done,value="{49153, 4369, 8738, 13107, 17476, 21845, 26214, 32769, 4369, 8738, 13107, 17476, 21845, 26214, 49154, 4369, 8738, 13107, 17476, 21845, 26214, 32770, 4369, 8738, 13107, 17476, 21845, 26214, 0, 0, 0, 0}"']
+[ 34.273] STEP 506 -data-evaluate-expression g_rx_stub_words_n -> done
+STUB g_rx_stub_words_n -> ['506^done,value="28"']
+[ 34.289] STEP 507 -data-evaluate-expression g_rx_stub_dbg_serving -> error
+STUB g_rx_stub_dbg_serving -> []
+[ 34.306] STEP 508 -data-evaluate-expression g_rx_stub_dbg_idx -> error
+STUB g_rx_stub_dbg_idx -> []
+[ 34.322] STEP 509 -data-evaluate-expression g_rx_stub_dbg_driving -> error
+STUB g_rx_stub_dbg_driving -> []
+[ 34.406] STEP 510 -data-evaluate-expression g_rx_stub_trace -> done
+STUB g_rx_stub_trace -> ['510^done,value="{{seq = 1, flag_level = 0, serving = 1, idx = 0, driving = 0, sample = 65535, taken = 0}, {seq = 2, flag_level = 1, serving = 1, idx = 7, driving = 0, sample = 65535, taken = 0}, {seq = 3, flag_level = 0, serving = 1, idx = 7, driving = 0, sample = 65535, taken = 0}, {seq = 4, flag_level = 1, serving = 1, idx = 7, driving = 0, sample = 65535, taken = 0}, {seq = 5, flag_level = 0, serving = 1, idx = 7, driving = 0, sample = 65535, taken = 0}, {seq = 6, flag_level = 1, serving = 1, idx = 7, driving = 0, sample = 65535, taken = 0}, {seq = 7, flag_level = 0, serving = 1, idx = 7, driving = 0, sample = 65535, taken = 0}, {seq = 8, flag_level = 1, serving = 1, idx = 7, driving = 0, sample = 65535, taken = 0}}"']
+[ 34.506] STEP 511 -data-evaluate-expression g_rx_stub_trace_n -> done
+STUB g_rx_stub_trace_n -> ['511^done,value="8"']
+STUB-DONE
+REPLAY-DONE
+[ 34.522] STEP 512 -gdb-exit -> exit
+CLOSE GDB exited: 0
+--- DRIVER ERR ---
+--- SERVER LOG (tail) ---
+	-	Code Flash Secure	(kB)	: 2016
+	-	Data Flash Secure	(kB)	: 12
+
+Version Information:
+  RFWARM.dll		1.13.00.002
+  BFW versions
+  	LEVEL0			1.00.00.004
+  	LEVEL1			1.03.00.004
+  Communi.dll			3.11.00.001
+  FPGA				00
+  	Communication FPGA	00
+
+Emulator Information:
+  Emulator Board Revision	E2LITE  Rev.0
+  User Vcc			3.30483 V
+  USB Bus Power			5.18525 V
+繧ｿ繝ｼ繧ｲ繝・ヨ謗･邯夂ｵゆｺ・
+GDB: 50323
+繧ｿ繝ｼ繧ｲ繝・ヨ謗･邯夂憾豕・- OK
+繧ｿ繝ｼ繧ｲ繝・ヨ謗･邯夂憾豕・- OK
+繝繧ｦ繝ｳ繝ｭ繝ｼ繝蛾幕蟋・
+繝繧ｦ繝ｳ繝ｭ繝ｼ繝臥ｵゆｺ・
+繝上・繝峨え繧ｧ繧｢繝ｻ繝悶Ξ繝ｼ繧ｯ繝昴う繝ｳ繝医ｒ繧｢繝峨Ξ繧ｹ0x2000402縺ｫ險ｭ螳壹＠縺ｾ縺吶・
+繝上・繝峨え繧ｧ繧｢繝ｻ繝悶Ξ繝ｼ繧ｯ繝昴う繝ｳ繝医ｒ繧｢繝峨Ξ繧ｹ0x20003f4縺ｫ險ｭ螳壹＠縺ｾ縺吶・
+繝上・繝峨え繧ｧ繧｢繝ｻ繝悶Ξ繝ｼ繧ｯ繝昴う繝ｳ繝医ｒ繧｢繝峨Ξ繧ｹ0x20002ae縺ｫ險ｭ螳壹＠縺ｾ縺吶・
+繝上・繝峨え繧ｧ繧｢繝ｻ繝悶Ξ繝ｼ繧ｯ繝昴う繝ｳ繝医ｒ繧｢繝峨Ξ繧ｹ0x2000524縺ｫ險ｭ螳壹＠縺ｾ縺吶・
+繝上・繝峨え繧ｧ繧｢繝ｻ繝悶Ξ繝ｼ繧ｯ繝昴う繝ｳ繝医ｒ繧｢繝峨Ξ繧ｹ0x20008c6縺ｫ險ｭ螳壹＠縺ｾ縺吶・
+繝上・繝峨え繧ｧ繧｢繝ｻ繝悶Ξ繝ｼ繧ｯ繝昴う繝ｳ繝医ｒ繧｢繝峨Ξ繧ｹ0x2000a04縺ｫ險ｭ螳壹＠縺ｾ縺吶・
+GDB 縺ｮ謫堺ｽ・'繝｡繝｢繝ｪ縺ｮ隱ｭ霎ｼ縺ｿ' 縺ｯ 'Error 0x03000504: SWD騾壻ｿ｡縺ｮACK縺ｧFAULT縺檎匱逕溘＠縺ｾ縺励◆縲ゅお繝ｩ繝ｼ縺檎音螳壹〒縺阪∪縺帙ｓ縲・
+' 縺ｮ繧ｨ繝ｩ繝ｼ縺ｧ螟ｱ謨励＠縺ｾ縺励◆.
+END 2026-12-06 02:33:17

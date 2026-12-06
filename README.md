@@ -30,6 +30,8 @@ receiver over the physical bus is in preparation.
 | `fw-ra8p-receiver/` | Counterpart receiver firmware core |
 | `fw-ra8p-simulator/`, `fw-ra8d-sender/`, `fw-comm-test/`, `fw-txn/` | Supporting firmware modules and tests |
 | `bussim_sim/` | e2 studio project for the simulator device (sources and configuration; FSP-generated code is not included and is regenerated from `configuration.xml`) |
+| `bussim_sim_stub/` | e2 studio project for the unit test with the receiver stub inside the simulator device (the form verified on the real board) |
+| `docs/` | Design documents (English) and test evidence (`docs/evidence/`) |
 | `tools/` | pyModeS decoder notes, Wireshark dissector, sigrok notes, pcap utilities |
 | `samples/` | Sample sequence definitions |
 | `site/` | The project website (https://bussim.org) |
@@ -50,8 +52,10 @@ source, and is not included in this repository.
 
 - PC application: Visual Studio 2026 / .NET 8. Open
   `pc-app-csharp/BusSim.sln`.
-- Firmware: e2 studio with FSP 5.1.0. Import `bussim_sim/`; the FSP
-  generated code is produced from `configuration.xml` on first build.
+- Firmware: e2 studio with FSP 5.1.0. Import `bussim_sim/` (or
+  `bussim_sim_stub/`); the FSP generated code is produced from
+  `configuration.xml` on first build. FSP itself is obtained from
+  Renesas; it is the one prerequisite not included in this repository.
 
 ## License
 
