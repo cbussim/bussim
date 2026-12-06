@@ -92,7 +92,7 @@ int main(void)
     /* ---- バインディング ---- */
     nf = bs_check_ssr_bindings(finds, 64, &sum);
     CHECK(nf >= 0 && sum.n_errors == 0 && sum.n_warnings == 2,
-          "SSR bindings: 0 errors, exactly 2 unconfirmed warnings");
+          "BUS-16 bindings: 0 errors, exactly 2 unconfirmed warnings");
 
     free(records); free(words); free(log);
     printf("test_bussim: %s (%d failures)\n",
