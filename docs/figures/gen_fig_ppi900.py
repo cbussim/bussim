@@ -1,118 +1,145 @@
 #!/usr/bin/env python3
-# fig-ppi900.svg の生成スクリプト（2026-11-27、図の再現可能性のため新設）
+# Generator for fig-ppi900.svg (created 2026-11-27 for reproducibility;
+# redrawn on a horizontal time axis on 2026-12-06).
 #
-# 入力：seqgen 既定構成（標準900）の feeder 列の PRESENT 時刻列。
-#   fw-transfer で次をビルド・実行して作る：
-#     gcc -std=c99 -O1 -I. -I../fw-engine tools/dump_ppi_times.c \
-#         seqgen.c seq_codec.c -o /tmp/dump_ppi -lm
-#     /tmp/dump_ppi > docs/design/figures/ppi_times.txt
-# 使い方： python3 gen_fig_ppi900.py ppi_times.txt fig-ppi900.svg
+# Input: the PRESENT time column of the seqgen default configuration
+# (Standard 900) feeder sequence. Build and run in fw-transfer:
+#   gcc -std=c99 -O1 -I. -I../fw-engine tools/dump_ppi_times.c \
+#       seqgen.c seq_codec.c -o /tmp/dump_ppi -lm
+#   /tmp/dump_ppi > docs/design/figures/ppi_times.txt
+# Usage: python3 gen_fig_ppi900.py ppi_times.txt fig-ppi900.svg
 #
-# 方位は提示時刻の換算（4秒スキャン）、半径は模式（データに距離の
-# 情報はない）。半径は時刻から決定的に散らす（再生成で同一になる）。
-import math
+# The horizontal axis is the time in one scan (4 s = azimuth 0-360 deg).
+# The bar height is the number of presentations per 10 ms, so the
+# density of the data along the scan is read directly.
+import bisect
 import sys
+from collections import Counter
 
 SCAN_US = 4_000_000.0
-CX, CY, R = 300.0, 300.0, 245.0
+W, H = 860, 440
+X0, X1 = 60.0, 830.0
+YTOP, YBASE = 84.0, 244.0
+BIN_US = 10_000
 
 
-def xy(az_deg, r):
-    a = math.radians(az_deg)
-    return CX + r * math.sin(a), CY - r * math.cos(a)
-
-
-def wedge(az0, az1, fill, opacity):
-    x0, y0 = xy(az0, R)
-    x1, y1 = xy(az1, R)
-    large = 1 if (az1 - az0) > 180 else 0
-    return (f"<path d='M{CX:.0f},{CY:.0f} L{x0:.1f},{y0:.1f} "
-            f"A{R:.0f},{R:.0f} 0 {large} 1 {x1:.1f},{y1:.1f} Z' "
-            f"fill='{fill}' opacity='{opacity}'/>")
+def X(t_ms):
+    return X0 + (X1 - X0) * (t_ms / 4000.0)
 
 
 def main():
     times = [int(x) for x in open(sys.argv[1]) if x.strip()]
     out_path = sys.argv[2]
-    az = sorted(t / SCAN_US * 360.0 for t in times)
-    n = len(az)
+    n = len(times)
+    n_sweep = n // 9
+    n_resp = n - n_sweep
 
+    az = sorted(t / SCAN_US * 360.0 for t in times)
     quad = [0, 0, 0, 0]
     for a in az:
         quad[int(a // 90)] += 1
 
-    # 最も密な 3.5° 窓（循環を考慮した走査）
+    # Densest 3.5-degree window (circular scan)
     ext = az + [a + 360.0 for a in az]
-    best_cnt, best_lo, j = 0, 0.0, 0
-    for i in range(n):
-        while j < i + n and ext[j] - ext[i] <= 3.5:
-            j += 1
+    best_cnt, win_lo = 0, 0.0
+    for i, a in enumerate(az):
+        j = bisect.bisect_right(ext, a + 3.5, i, i + n)
         if j - i > best_cnt:
-            best_cnt, best_lo = j - i, ext[i]
-    win_lo, win_hi = best_lo, best_lo + 3.5
+            best_cnt, win_lo = j - i, a
+    win_hi = win_lo + 3.5
 
-    # 内訳は生成器の定義から：スイープは応答8通に1通なので、
-    # 提示総数の 1/9 がスイープ、残りが応答
-    n_sweep = n // 9
-    n_resp = n - n_sweep
+    bins = Counter(t // BIN_US for t in times)
+    max_bin = max(bins.values())
+    scale = (YBASE - YTOP) / 100.0  # 100 presentations -> full height
 
-    parts = []
-    parts.append("<?xml version='1.0' encoding='UTF-8'?>")
-    parts.append("<svg xmlns='http://www.w3.org/2000/svg' width='830' "
-                 "height='600' viewBox='0 0 830 600'>")
-    parts.append(wedge(33.8, 45.0, '#bfdbfe', '1.0'))
-    parts.append(wedge(213.8, 225.0, '#bfdbfe', '1.0'))
-    parts.append(wedge(win_lo, win_hi, '#2563eb', '0.55'))
-    for r in (82, 163, 245):
-        parts.append(f"<circle cx='300' cy='300' r='{r}' fill='none' "
-                     f"stroke='#475569' stroke-width='0.7'/>")
-    for a in range(0, 360, 30):
-        x, y = xy(a, 265)
-        parts.append(
-            f"<text x='{x:.1f}' y='{y + 4:.1f}' font-size='11' "
-            f"text-anchor='middle' font-family='Noto Sans, "
-            f"sans-serif' fill='#111827'>{a}°</text>")
-    for t in times:
-        a = t / SCAN_US * 360.0
-        r = 30 + ((t * 2654435761) >> 16) % 210
-        x, y = xy(a, r)
-        parts.append(f"<circle cx='{x:.1f}' cy='{y:.1f}' r='1.5' "
-                     f"fill='#1d4ed8' opacity='0.5'/>")
-
-    def text(x, y, s, size=11.5, bold=False, color='#111827'):
+    def text(x, y, s, size=11.5, bold=False, color='#111827', anchor='start'):
         w = ' font-weight="bold"' if bold else ''
-        return (f"<text x='{x}' y='{y}' font-size='{size}'{w} "
-                f"text-anchor='start' font-family='Noto Sans, "
+        return (f"<text x='{x:.0f}' y='{y:.0f}' font-size='{size}'{w} "
+                f"text-anchor='{anchor}' font-family='Noto Sans, "
                 f"sans-serif' fill='{color}'>{s}</text>")
 
-    parts.append(text(585, 96, '900-item data (Standard 900)', 13, True))
-    parts.append(text(585, 124, f'{n:,} presentations ({n_resp:,} replies +'))
-    parts.append(text(585, 142, f'{n_sweep:,} sweeps) converted to azimuth'))
-    parts.append(text(585, 170, 'Presentations per quadrant', bold=True))
-    parts.append(text(585, 190, ' / '.join(str(q) for q in quad)))
-    parts.append(text(585, 218, 'Small-peak sectors (measured density)', bold=True))
-    parts.append(text(585, 238, '33.8–45.0° and 213.8–225.0°'))
-    parts.append(text(585, 266,
-                      f'Densest 3.5° window: {win_lo:.1f}–{win_hi:.1f}°',
-                      bold=True))
-    parts.append(text(585, 286, f'({best_cnt} presentations)'))
-    parts.append(text(585, 330, 'Default configuration of the generator seqgen', 10.5,
-                      color='#374151'))
-    parts.append(text(585, 348, '(seed 20261113, 6 replies per item)', 10.5,
-                      color='#374151'))
-    parts.append(text(585, 366, 'drawn from actual data generated with it.', 10.5,
-                      color='#374151'))
-    parts.append(text(585, 384, 'Azimuth is converted from presentation time;', 10.5,
-                      color='#374151'))
-    parts.append(text(585, 402, 'the radius is schematic', 10.5,
-                      color='#374151'))
-    parts.append(text(585, 420, '(the data carries no distance information).', 10.5,
-                      color='#374151'))
+    def deg2ms(d):
+        return d / 360.0 * 4000.0
+
+    parts = [f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' "
+             f"height='{H}' viewBox='0 0 {W} {H}'>",
+             f"<rect width='{W}' height='{H}' fill='white'/>"]
+    parts.append(text(30, 32, '900-item data (Standard 900)', 14.5, True))
+    parts.append(text(30, 54,
+                      f'{n:,} presentations ({n_resp:,} replies + '
+                      f'{n_sweep:,} sweeps) in one scan, plotted against time'))
+    # shaded spans: small-peak sectors, then the densest window
+    for d0, d1 in ((33.8, 45.0), (213.8, 225.0)):
+        x0, x1 = X(deg2ms(d0)), X(deg2ms(d1))
+        parts.append(f"<rect x='{x0:.1f}' y='{YTOP:.0f}' width='{x1 - x0:.1f}' "
+                     f"height='{YBASE - YTOP:.0f}' fill='#dbeafe'/>")
+    wx0, wx1 = X(deg2ms(win_lo)), X(deg2ms(win_hi))
+    parts.append(f"<rect x='{wx0:.1f}' y='{YTOP:.0f}' width='{wx1 - wx0:.1f}' "
+                 f"height='{YBASE - YTOP:.0f}' fill='#fecaca' opacity='0.85'/>")
+    # quadrant dividers and counts
+    for k in range(4):
+        cx = X(1000 * k + 500)
+        parts.append(text(cx, YTOP - 8, f'{quad[k]:,}', 11, True,
+                          '#374151', 'middle'))
+        if k:
+            x = X(1000 * k)
+            parts.append(f"<line x1='{x:.1f}' y1='{YTOP:.0f}' x2='{x:.1f}' "
+                         f"y2='{YBASE:.0f}' stroke='#9ca3af' "
+                         f"stroke-dasharray='4 3'/>")
+    # 50-count gridline
+    gy = YBASE - 50 * scale
+    parts.append(f"<line x1='{X0:.0f}' y1='{gy:.1f}' x2='{X1:.0f}' "
+                 f"y2='{gy:.1f}' stroke='#e5e7eb'/>")
+    parts.append(text(X0 - 6, gy + 4, '50', 9.5, False, '#6b7280', 'end'))
+    parts.append(text(X0 - 6, YTOP + 4, 'per 10 ms', 9.5, False, '#6b7280', 'end'))
+    # bars
+    bw = (X1 - X0) / (SCAN_US / BIN_US)
+    for b in range(int(SCAN_US / BIN_US)):
+        c = bins.get(b, 0)
+        if not c:
+            continue
+        x = X0 + b * bw
+        h = c * scale
+        parts.append(f"<rect x='{x:.1f}' y='{YBASE - h:.1f}' "
+                     f"width='{bw:.2f}' height='{h:.1f}' "
+                     f"fill='#1d4ed8' opacity='0.55'/>")
+    # axis
+    parts.append(f"<line x1='{X0:.0f}' y1='{YBASE:.0f}' x2='{X1:.0f}' "
+                 f"y2='{YBASE:.0f}' stroke='#111827'/>")
+    for ms in range(0, 4001, 500):
+        x = X(ms)
+        parts.append(f"<line x1='{x:.1f}' y1='{YBASE:.0f}' x2='{x:.1f}' "
+                     f"y2='{YBASE + 5:.0f}' stroke='#111827'/>")
+        parts.append(text(x, YBASE + 20, f'{ms:,}', 10, False, '#111827', 'middle'))
+    parts.append(text((X0 + X1) / 2, YBASE + 42,
+                      'Time in one scan (ms) — azimuth equivalent 0–360°',
+                      11, False, '#111827', 'middle'))
+    # annotations
+    ay = YBASE + 78
+    parts.append(text(60, ay,
+                      'Presentations per quadrant: ' +
+                      ' / '.join(f'{q:,}' for q in quad), 11, True))
+    parts.append(text(60, ay + 22,
+                      'Small-peak sectors (measured density): 33.8–45.0° and '
+                      '213.8–225.0° — shaded spans (376–500 ms and '
+                      '2,376–2,500 ms)', 11))
+    parts.append(text(60, ay + 44,
+                      f'Densest 3.5° window: {win_lo:.1f}–{win_hi:.1f}° '
+                      f'({best_cnt} presentations) — red span '
+                      f'({deg2ms(win_lo):,.0f}–{deg2ms(win_hi):,.0f} ms)', 11))
+    parts.append(text(60, ay + 72,
+                      'Default configuration of the generator seqgen '
+                      '(seed 20261113, 6 replies per item),', 10.5,
+                      False, '#374151'))
+    parts.append(text(60, ay + 90,
+                      'drawn from actual data generated with it. Bar height '
+                      'is the number of presentations per 10 ms.', 10.5,
+                      False, '#374151'))
     parts.append('</svg>')
     with open(out_path, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(parts))
-    print(f"points={n} quadrants={quad} window={win_lo:.1f}-{win_hi:.1f} "
-          f"count={best_cnt} resp={n_resp} sweep={n_sweep}")
+        f.write('\n'.join(parts) + '\n')
+    print(f'points={n} quadrants={quad} window={win_lo:.1f}-{win_hi:.1f} '
+          f'count={best_cnt} resp={n_resp} sweep={n_sweep} maxbin={max_bin}')
 
 
 if __name__ == '__main__':
