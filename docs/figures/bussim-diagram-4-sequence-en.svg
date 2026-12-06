@@ -39,7 +39,7 @@
           <text x="977.68" y="314.35" class="m-label t-edge" text-anchor="middle">loop</text>
         </g>
         <g class="seq-block-guard">
-          <text x="1035.93" y="314.35" class="m-label t-edge" text-anchor="start">Per Sector Cycle (SECTOR)</text>
+          <text x="1035.93" y="314.35" class="m-label t-edge" text-anchor="start">Per Period (PERIODIC)</text>
         </g>
       </g>
       <g class="m-node m-edge" id="m965ea0__edge__CI__CLI__0" data-role="connector">
@@ -85,7 +85,7 @@
       <g class="m-node m-edge" id="m965ea0__edge__MCU__DUT__0" data-role="connector">
         <path d="M 1023.93 357.65 L 1422.63 357.65" class="m-path" marker-end="url(#m965ea0__mk-arrow)"/>
         <g class="m-edge-label">
-          <text x="1223.28" y="345.5" class="m-label t-edge" text-anchor="middle">Assert SECTOR notification (Active-LOW)</text>
+          <text x="1223.28" y="345.5" class="m-label t-edge" text-anchor="middle">Assert PERIODIC notification (Active-LOW)</text>
         </g>
         <g class="seq-number-badge">
           <circle cx="1023.93" cy="357.65" r="9" class="seq-number-bg"/>
