@@ -39,3 +39,45 @@ Host-form interop check of the PC side and the device side
   sequence checking exactly; word-value fidelity and the real media
   layer (device Ethernet and UDP) are verified on the real board (see
   the stub log above).
+
+## Addendum (2026-12-06, design review)
+
+The unit test design was reviewed by ChatGPT on 2026-12-06
+(provisional judgement: conditional pass; no objection to starting
+the stage 09-1 isolation work). The reviewer fetched this log from
+the repository and verified the counts and the received word values
+independently. The points the review asked to have recorded are
+answered here.
+
+- What is verified, by what: the message count, the headers and the
+  per-kind sequence numbers are verified by the receiver core. The
+  values of all 28 words were collated individually against the
+  AUTO_SEQ expectations: message headers C001, 8001, C002, 8002
+  (kind in the high nibble, per-kind sequence 1 then 2) and words
+  1-6 equal to 0x1111, 0x2222, 0x3333, 0x4444, 0x5555, 0x6666 in
+  every message. COUNTER_CHECK is out of scope for this test
+  (vflags 0), because words 1-2 of AUTO_SEQ are pattern fills.
+- The single-reader gate: with stub mode on, `rd_irq_callback`
+  returns immediately (`backend_ra8d_set_stub_mode` /
+  `s_stub_mode` in `fw-ra8d-backend/backend_ra8d.c`). Stub mode
+  changes nothing else: the presentation logic and the completion
+  conditions are shared with the RD path.
+- `arm_miss = 4`: this counter records presentation commits that
+  arrived without prior arming and were taken in immediately.
+  AUTO_SEQ commits its four presentations internally, without the
+  arming step used for LAN-supplied sequences, so 4 is the expected
+  value here; all four presentations completed and all words were
+  served.
+- The GDB errors in the log are in the diagnostic read steps of the
+  debug session (a thread-group listing and register/expression
+  reads the session did not support). The run records and the
+  collated values were obtained through the successful reads; the
+  errors do not affect the judgement.
+- Linkage: source project `bussim_sim_stub/` in this repository
+  (development commit 1f2fc11); ELF SHA-256
+  A0D0EE71718744EEC7F184BC4088DC799E8DA6040B103E9F27891E52718DF380;
+  procedure: run AUTO_SEQ with `g_rx_stub_enable = 1` set from the
+  debugger; judgement from the receiver-core statistics read after
+  the run.
+- Release note: the evidence files were added to the repository
+  after the v0.5.0 tag was created; they are included from v0.5.1.
