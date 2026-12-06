@@ -4,6 +4,8 @@ BusSim itself is licensed under the Apache License 2.0 (see `LICENSE`).
 This file lists the third-party software BusSim uses, and how each item
 is used. License texts are published at https://bussim.org/licenses/ .
 
+![BusSim and external OSS: architecture and license boundaries](docs/figures/oss-ecosystem.png)
+
 ## Included in the device firmware
 
 | Component | Version | License | Use |
