@@ -1,3 +1,8 @@
+-- SPDX-License-Identifier: GPL-2.0-or-later
+-- Copyright (C) 2026 BusSim
+-- This Wireshark dissector is free software, distributed under the terms of the
+-- GNU General Public License, version 2 or any later version (the same license as Wireshark).
+--
 -- bussim_seq.lua -- BusSim 転送プロトコルの Wireshark ディセクタ
 --
 -- フレーム形式 (fw-transfer/seqwire.h):
