@@ -60,7 +60,7 @@
  * 36 flags u8（記録フラグ。旧版は 0 埋め） / 37..39 予備
  */
 #define SEQ_LOGREC_SIZE  40u
-#define SEQ_LOG_MAX_RECS 100u
+#define SEQ_LOG_MAX_RECS 36u   /* 7 + 6 + 36*40 = 1453 <= 1472 (UDP payload limit) */
 
 /* 集計フレームのペイロード（148バイト固定、すべて little-endian）。
  * 詳細記録に残らなかった分も含む全件の集計（engine_log_summary_t）。

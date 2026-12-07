@@ -53,6 +53,11 @@
 
 #define GLUE_COUNTS_PER_US 120u   /* PCLKD 120 MHz 前提 */
 
+/* glue_prime_peer の弱い既定：実機ではシム（ra8d_udp_shim.c）の
+ * 強い定義が優先される。ホスト結合試験のリンクではこちらが
+ * 使われる（何もしない） */
+__attribute__((weak)) void glue_prime_peer(void) {}
+
 /* 中断した転送のステージングを自律失効させる無受信時間（µs）。
  * 実装上の選択値であり、プロトコルや仕様の値ではない (C-2)。
  * 試験では短い値に差し替えられる */
@@ -234,6 +239,10 @@ void glue_rx_frame(const uint8_t * frame, uint32_t len)
         sim_app_note_accept(glue_now_counts());
         if (s_table_loaded && sim_app_start(glue_now_counts()) == 0) {
             s_running = 1;
+            /* 戻りバーストの先頭が未解決アドレスへの初回送信と
+             * して消費されないよう、相手のアドレス解決を実行中
+             * に先行させる */
+            glue_prime_peer();
         } else {
             /* GL-04: ロード無し・開始失敗時はセッションを閉じて
              * 復旧する（app 側 started と実態の食い違いを残さない） */
@@ -340,8 +349,8 @@ void glue_poll(void)
              * ゲート＋step 完了待ちが保証する（本ロックは
              * 実行中の step を止めるものではない） */
             sim_app_engine_lock();
-            (void) app_emit_execlog2(&s_app, eng, glue_emit, NULL, 1,
-                                     GLUE_COUNTS_PER_US);
+            (void) app_emit_execlog3(&s_app, eng, glue_emit, NULL, 1,
+                                     GLUE_COUNTS_PER_US, 1);
             (void) app_emit_logsummary(&s_app, eng, glue_emit, NULL,
                                         GLUE_COUNTS_PER_US,
                                         s_tier3_mode);

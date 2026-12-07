@@ -70,7 +70,8 @@ static void pin_write(volatile uint16_t *podr, uint16_t mask, bool phys_high)
 
 /* ---------------- 状態 ---------------- */
 #define MAX_REGIONS      8
-#define MAX_PRESENT_WORDS 256
+/* 提示サイズの上限は持たない(2026-12-07 設計変更):提示は領域を
+ * 直接参照して流す。中継機の形 — サイズは中継の制限にならない */
 
 typedef struct { const uint16_t *base; uint32_t capacity, loaded; bool used; } region_slot_t;
 
@@ -82,7 +83,7 @@ static volatile uint64_t s_served_total;     /* 累積供給語数（単調） *
 static volatile uint64_t s_serve_base;       /* 現在の提示が始まった
                                               * 時点の累積供給語数 */
 
-static uint16_t  s_stage[MAX_PRESENT_WORDS]; /* アーミングの保持領域 */
+/* 保持領域へのコピーは廃止(2026-12-07):提示は領域を直接参照する */
 static bool      s_armed;
 static uint16_t  s_arm_region;
 static uint32_t  s_arm_offset, s_arm_length;
@@ -103,6 +104,10 @@ static const uint16_t   *s_cur_data;
 static uint32_t          s_cur_length;
 static volatile uint32_t s_cur_idx;          /* 次に出す語の位置 */
 static uint64_t          s_present_start;
+/* 直近の serve_start で実際に始まった提示の開始時刻（論理時刻）。
+ * エンジンの実行記録が「信号が始まった時刻」を引くための受け渡し。
+ * 開始が使用権競合で遅延した場合は 0（未開始）に戻す */
+static uint64_t          s_confirm_start;
 
 static backend_ra8d_status_t s_status;
 
@@ -196,6 +201,53 @@ void logic_timer_callback(timer_callback_args_t *p_args)
     if (p_args->event == TIMER_EVENT_CYCLE_END) s_epoch++;
 }
 
+
+/* ---------------- 提示通過時間の実測（2026-12-07） ----------------
+ * serve_start が s_present_start へ記録した開始時刻（GPT論理時刻）と、
+ * serve_advance の完了分岐での時刻との差を、提示1回の通過時間として
+ * 記録する。読み手のペース（スタブ／RD）で進んだ実測であり、仕様値
+ * からの換算ではない。GPT は生成設定で 0xFFFFFFFF カウント＝
+ * 35.791394125 秒、すなわち 120 MHz（1カウント≒8.33 ns）。 */
+#define BE_TIMING_MAX 32u   /* 2026-12-07: 30回測定のため 24→32 */
+volatile uint32_t g_be_timing_count     __attribute__((section(".dtcm_bss"), aligned(8)));
+volatile uint32_t g_be_timing_last      __attribute__((section(".dtcm_bss"), aligned(8)));
+volatile uint32_t g_be_timing_max       __attribute__((section(".dtcm_bss"), aligned(8)));
+volatile uint64_t g_be_timing_total     __attribute__((section(".dtcm_bss"), aligned(8)));
+volatile uint32_t g_be_timing_durations[BE_TIMING_MAX]
+    __attribute__((section(".dtcm_bss"), aligned(8)));
+/* 内訳(2026-12-07 追加):開始→先頭語の消費まで(wake)と、
+ * 先頭語の消費→完了まで(drain)を分けて記録する。スタブ環境の
+ * オーバーヘッド(タスク起床と通知)が wake 側に、語ごとの処理が
+ * drain 側に現れる。serve_advance はスタブ経路と RD 経路の共通路
+ * なので、初回の serve_advance で wake を確定させる */
+volatile uint32_t g_be_timing_wake[BE_TIMING_MAX]
+    __attribute__((section(".dtcm_bss"), aligned(8)));
+volatile uint32_t g_be_timing_drain[BE_TIMING_MAX]
+    __attribute__((section(".dtcm_bss"), aligned(8)));
+static bool     s_timing_first_done;
+static uint64_t s_timing_wake_val;
+
+static void timing_record(void)
+{
+    uint64_t dur = ra8d_now64(NULL) - s_present_start;
+    uint32_t d32 = (dur > 0xFFFFFFFFull) ? 0xFFFFFFFFu : (uint32_t) dur;
+    if (g_be_timing_count < BE_TIMING_MAX)
+    {
+        g_be_timing_durations[g_be_timing_count] = d32;
+        g_be_timing_wake[g_be_timing_count] =
+            (uint32_t) (s_timing_wake_val & 0xFFFFFFFFull);
+        g_be_timing_drain[g_be_timing_count] =
+            (uint32_t) ((dur - s_timing_wake_val) & 0xFFFFFFFFull);
+    }
+    g_be_timing_count++;
+    g_be_timing_last = d32;
+    if (d32 > g_be_timing_max)
+    {
+        g_be_timing_max = d32;
+    }
+    g_be_timing_total += dur;
+}
+
 /* ---------------- 従動供給（RD割込み） ----------------
  * RD はアクティブロー（仮置き）。相手が RD を解除したエッジで
  * 「1語読まれた」と数え、次の語を先行して駆動する（プリドライブ
@@ -205,6 +257,11 @@ void logic_timer_callback(timer_callback_args_t *p_args)
 static void serve_advance(void)
 {
     if (!s_serving) return;
+    if (!s_timing_first_done)
+    {
+        s_timing_first_done = true;
+        s_timing_wake_val = ra8d_now64(NULL) - s_present_start;
+    }
     s_served_total++;
     s_status.words_served++;
     s_cur_idx++;
@@ -227,6 +284,7 @@ static void serve_advance(void)
          * この遅延は完了後のタスク処理にのみ及び、RD の
          * 従動処理や周期イベントの発生時刻には影響しない。 */
         s_complete_count++;
+        timing_record();
     }
     else
     {
@@ -312,10 +370,19 @@ static void serve_start(const uint16_t *data, uint32_t length, int64_t sched)
      * backend_ra8d_poll が WR の非活性を見て再試行する。解放側の
      * 順序（ハイZ → FLAG 解除）は serve_advance の完了処理と
      * ra8d_present_clear が担う。 */
-    /* 供給中フラグは宣言（NOTIFY の駆動）より先に立てる。FLAG の
-     * 変化を割込みで受ける受信側（実機の IRQ2、スタブの IRQ2）が、
-     * エッジの時点で供給中であることを前提に読むため。宣言を
-     * 取り下げる（遅延）場合は元へ戻す */
+    /* 提示パラメータは、供給中フラグと宣言（NOTIFY の駆動）より
+     * 先に格納する。FLAG の変化を見た相手の RD エッジが割込みで
+     * serve_advance を呼ぶため、パラメータの格納が宣言より後にあると、
+     * その窓で割り込んだ serve_advance が長さ 0 の提示として
+     * 完了分岐に入ってしまう（2026-12-06、run13〜15 で実機確認）。
+     * 供給中フラグは宣言より先に立てる。FLAG の変化を割込みで
+     * 受ける受信側（実機の IRQ2、スタブの IRQ2）が、エッジの時点で
+     * 供給中であることを前提に読むため。宣言を取り下げる（遅延）
+     * 場合は元へ戻す */
+    s_serve_base = s_served_total;   /* 完了判定の基準は開始時点 */
+    s_cur_data = data;
+    s_cur_length = length;
+    s_cur_idx = 0;
     s_serving = true;
     s_stalled = false;
     s_status.flag_state = 1;   /* READY：解放済み・未読（FLAGはアサート済み） */
@@ -329,17 +396,17 @@ static void serve_start(const uint16_t *data, uint32_t length, int64_t sched)
         s_defer_length = length;
         s_defer_sched = sched;
         s_start_deferred = true;
+        s_confirm_start = 0;   /* まだ始まっていない */
         s_status.claim_defers++;
         return;
     }
     s_start_deferred = false;
-    s_serve_base = s_served_total;   /* 完了判定の基準は開始時点 */
-    s_cur_data = data;
-    s_cur_length = length;
-    s_cur_idx = 0;
+    s_timing_first_done = false;
+    s_timing_wake_val = 0;
     drive_word(data[0]);                    /* 先行駆動 */
     data_pins_output();
     s_present_start = ra8d_now64(NULL);
+    s_confirm_start = s_present_start;
     if (sched >= 0)
     {
         int64_t err = (int64_t) s_present_start - sched;
@@ -391,7 +458,8 @@ void start_timer_callback(timer_callback_args_t *p_args)
     s_timer_pending = false;
     s_timer_fired = true;
     s_status.timer_starts++;
-    serve_start(s_stage, s_arm_length, (int64_t) s_arm_at);
+    serve_start(s_regions[s_arm_region].base + s_arm_offset,
+                s_arm_length, (int64_t) s_arm_at);
 }
 
 /* ---------------- backend_t 実装 ---------------- */
@@ -400,14 +468,12 @@ static int ra8d_present_arm(void *ctx, uint16_t region, uint32_t offset,
 {
     (void) ctx;
     if (region >= MAX_REGIONS || !s_regions[region].used) return -1;
-    if (length == 0 || length > MAX_PRESENT_WORDS) return -1;
+    if (length == 0) return -1;
     if (offset + length > s_regions[region].loaded)
     {
         s_status.arm_rejected++;
         return -1;   /* 未到着：エンジンが次の step で再試行する */
     }
-    memcpy(s_stage, s_regions[region].base + offset,
-           length * sizeof(uint16_t));
     s_armed = true;
     s_start_deferred = false;   /* 新しいアーミングが前の遅延開始に優先する */
     s_arm_region = region;
@@ -447,25 +513,31 @@ static void ra8d_present(void *ctx, uint16_t region, uint32_t offset, uint32_t l
         start_timer_cancel();   /* 発火直前の確定ならタイマを止めて即時開始 */
         s_armed = false;
         s_status.imm_starts++;
-        serve_start(s_stage, length, (int64_t) s_arm_at);
+        serve_start(s_regions[region].base + offset, length,
+                    (int64_t) s_arm_at);
         return;
     }
     /* アーミング無しの確定：その場で取り込む（タイミング保証は弱い） */
     s_status.arm_miss++;
     if (region >= MAX_REGIONS || !s_regions[region].used ||
-        length > MAX_PRESENT_WORDS ||
         offset + length > s_regions[region].capacity)
         return;
-    memcpy(s_stage, s_regions[region].base + offset,
-           length * sizeof(uint16_t));
     s_armed = false;
-    serve_start(s_stage, length, -1);   /* 予定時刻の対応付けなし */
+    serve_start(s_regions[region].base + offset, length, -1);
+    /* 予定時刻の対応付けなし */
+}
+
+static uint64_t ra8d_present_started_at(void *ctx)
+{
+    (void) ctx;
+    return s_confirm_start;
 }
 
 static void ra8d_present_clear(void *ctx)
 {
     (void) ctx;
     start_timer_cancel();
+    s_confirm_start = 0;
     s_start_deferred = false;   /* 遅らせた開始も取り消す */
     if (s_serving)
     {
@@ -636,6 +708,7 @@ void backend_ra8d_init(const backend_ra8d_cfg_t *cfg, backend_t *out)
     s_cur_length = 0;
     s_cur_idx = 0;
     s_present_start = 0;
+    s_confirm_start = 0;
     s_complete_count = 0;
     s_write_sink = NULL;
 
@@ -695,6 +768,7 @@ void backend_ra8d_init(const backend_ra8d_cfg_t *cfg, backend_t *out)
     out->present_clear = ra8d_present_clear;
     out->served_total = ra8d_served_total;
     out->present_base = ra8d_present_base;
+    out->present_started_at = ra8d_present_started_at;
     out->irq_set = ra8d_irq_set;
     out->ctx = NULL;
 }

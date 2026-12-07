@@ -14,7 +14,7 @@ The design is based on public specifications, so that verification can be
 left as a procedure that a successor can re-run as-is, on the desk and on
 the bench.
 
-**Status: version 0.5.0, under development.** The PC-to-device round trip
+**Status: version 0.5.3, under development.** The PC-to-device round trip
 (sequence transfer, execution and EXECLOG collection) is verified with a
 device-internal receiver; the coupling test against the counterpart
 receiver over the physical bus is in preparation.

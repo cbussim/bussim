@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BusSim — BusSim</title>
-<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/style.css?v=9">
 </head>
 <body id="top">
   <div class="page">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-scrim"></label>
+    <div class="mobile-bar"><label for="nav-toggle" class="nav-button">☰ メニュー</label><span class="mobile-bar-title">BusSim</span></div>
     <div class="layout">
         <aside class="sidebar">
           <a class="side-logo" href="index.html" aria-label="BusSim メインページへ">
@@ -15,6 +18,7 @@
           </a>
           <p class="side-lang"><a href="../index.html">English</a> · <span>日本語</span></p>
           <nav aria-label="サイトメニュー">
+            <label for="nav-toggle" class="nav-close" aria-label="メニューを閉じる">✕</label>
           <h3 class="side-group">ナビゲーション</h3>
           <ul class="side-nav">
             <li><a href="index.html" aria-current="page">ホーム</a></li>
@@ -60,11 +64,11 @@
               <figure class="wave" aria-label="バス信号のタイミング図">
                 <svg viewBox="0 0 720 168" role="img" aria-labelledby="wave-title wave-desc">
                   <title id="wave-title">16ビットバスの信号タイミング</title>
-                  <desc id="wave-desc">セクタ通知、フラグ、RDの順に信号が変化し、データ線にワードが提示される様子を示すタイミング図。</desc>
+                  <desc id="wave-desc">周期通知、フラグ、RDの順に信号が変化し、データ線にワードが提示される様子を示すタイミング図。</desc>
                   <g font-family="IBM Plex Mono, monospace" font-size="11">
                     <!-- labels -->
                     <g fill="var(--ink-2)">
-                      <text x="0" y="26">SECTOR</text>
+                      <text x="0" y="26">PERIODIC</text>
                       <text x="0" y="66">FLAG</text>
                       <text x="0" y="106">RD</text>
                       <text x="0" y="146">DATA[15:0]</text>
@@ -76,8 +80,8 @@
                       <line x1="424" y1="8" x2="424" y2="158" stroke-dasharray="3 4" />
                       <line x1="584" y1="8" x2="584" y2="158" stroke-dasharray="3 4" />
                     </g>
-                    <!-- SECTOR -->
-                    <polyline points="104,30 184,30 184,14 216,14 216,30 344,30 344,14 376,14 376,30 504,30 504,14 536,14 536,30 712,30"
+                    <!-- PERIODIC -->
+                    <polyline points="104,30 264,30 264,14 296,14 296,30 712,30"
                       fill="none" stroke="var(--ink-3)" stroke-width="1.6" />
                     <!-- FLAG -->
                     <polyline points="104,70 264,70 264,54 584,54 584,70 712,70"
@@ -174,6 +178,17 @@
                   </p>
                 </li>
               </ol>
+              <h3>使用例</h3>
+              <ul>
+                <li>壊れたデータや想定外の並びを大量に流し、受信側が止まらずに処理できるかを確かめる（堅牢性の試験）</li>
+                <li>特定の区間にメッセージを段階的に密集させ、相手側が処理しきれなくなる限界点を数値で見つける</li>
+                <li>CLI の無人実行をビルドと組み合わせ、夜間に実機で回帰テストを回して朝に結果を受け取る</li>
+                <li>入手できなくなった旧式の周辺機器の代わりに接続し、古い機器を PC と連携して動かす</li>
+              </ul>
+              <figure class="unit-fig" style="max-width:100%">
+                <a href="../assets/bussim-usecases-ja-full.webp" target="_blank" rel="noopener"><img src="../assets/bussim-usecases-ja.webp" alt="BusSim 使用例：堅牢性テスト、限界の定量化、無人回帰テスト、レガシー置き換え" width="1280" height="698"></a>
+                <figcaption>BusSim の主な使用例（画像をクリックすると大きな画像が開きます）</figcaption>
+              </figure>
 
               <h2 id="architecture"><span class="no">3</span>全体構成</h2>
               <p>PC アプリがシーケンスを組み立ててシミュレータ本体へ送り、本体が 16ビットバスへ信号を提示します。相手側はバスから読み取り、結果は実行記録として PC へ戻ります。キャプチャの再投入、デコード確認、波形の記録は、すべてバスと LAN の周囲に置いた道具が担います。</p>
@@ -352,9 +367,9 @@
                 </span>
                 ダウンロードとドキュメント
               </h3>
-              <p><strong>現在開発中であり、公開は精選したスナップショットとして別途行う予定です。</strong>そのため、このページからはダウンロードは行えません。</p>
+              <p><strong>現在開発中です。</strong>ソース一式は、精選したスナップショットとして Git リポジトリで公開しています: <a href="https://github.com/cbussim/bussim">github.com/cbussim/bussim</a></p>
               <ul>
-                <li>公開時に、ソース一式と設計ドキュメント、試験資産をまとめて提供する予定です</li>
+                <li>ソース一式は Git リポジトリで公開しています（設計ドキュメントは英語版の用意ができてから追加します）</li>
                 <li>ドキュメントは、設計、バスインタフェースの仕様、手順（再実行の条件を含む）を対象とします</li>
               </ul>
             </section>
@@ -386,6 +401,15 @@
                 <li><strong>公開</strong> — 精選したスナップショットとして別途行う予定です</li>
                 <li><strong>ライセンス</strong> — Apache License 2.0（公開リポジトリに LICENSE を置きます）</li>
               </ul>
+              <figure class="run-fig">
+                <a href="../assets/bussim-pc-app-run-head-full.webp" target="_blank" rel="noopener"><img src="../assets/bussim-pc-app-run-head.webp" alt="BusSim PCアプリで100件のパルス列シーケンスを実機実行した結果（先頭部、EXECLOG 101件・完了・異常0）" width="1280" height="672"></a>
+                <a href="../assets/bussim-pc-app-run-tail-full.webp" target="_blank" rel="noopener"><img src="../assets/bussim-pc-app-run-tail.webp" alt="同じ実行結果の末尾部（Endイベントまで）" width="1280" height="672"></a>
+                <figcaption>PCアプリから実機で100件のパルス列シーケンスを実行した結果（上は先頭部、下は末尾部）。実行記録（EXECLOG）101件をすべて受領し、完了、異常0でした。各イベントの遅延は数µsです（2026-12-08）。</figcaption>
+              </figure>
+              <figure class="run-fig">
+                <a href="../assets/bussim-pc-app-standard900-full.webp" target="_blank" rel="noopener"><img src="../assets/bussim-pc-app-standard900.webp" alt="標準900機シナリオをBusSim PCアプリに読み込んだ画面（SEQ 1 は12,151件、チャートに大セクタの塊と空白が現れている）" width="1280" height="672"></a>
+                <figcaption>標準900機シナリオ（公開仕様に基づく評価用シナリオ）をPCアプリに読み込んだ画面。SEQ 1 は12,151件のイベントを持ち、チャートには大セクタ4か所の塊と、その間の空白（スキャン4秒の半分）が現れています（2026-12-08）。</figcaption>
+              </figure>
               <p>このページの記述は、公開時点の内容を約束するものではありません。</p>
             </section>
           </div>

@@ -47,6 +47,15 @@
                 <DataGrid x:Name="EventGrid" Grid.Row="0" AutoGenerateColumns="False"
                           SelectionChanged="OnEventSelectionChanged"
                           CellEditEnding="OnCellEditEnding">
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Abnormal}" Value="True">
+                                    <Setter Property="Background" Value="Yellow"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ev_id" Binding="{Binding EvId}" Width="60"/>
                         <DataGridTextColumn Header="時刻種別" Binding="{Binding TimeKind}" Width="70"/>

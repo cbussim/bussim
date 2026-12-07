@@ -10,6 +10,7 @@ TaskHandle_t xTaskCreateStatic(TaskFunction_t fn, const char * name,
                                UBaseType_t prio, StackType_t * stack,
                                StaticTask_t * tcb);
 uint32_t ulTaskNotifyTake(BaseType_t clear, TickType_t ticks);
+void xTaskNotifyGive(TaskHandle_t task);
 void vTaskDelay(TickType_t ticks);
 void vTaskDelete(TaskHandle_t h);
 #endif

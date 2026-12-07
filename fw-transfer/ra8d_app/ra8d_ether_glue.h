@@ -37,5 +37,10 @@ int  glue_session_peer(uint32_t * token_out);
 int      glue_udp_send(const uint8_t * frame, uint32_t len);
 uint32_t glue_last_peer_token(void);
 uint64_t glue_now_counts(void);   /* バックエンドと同一時計 */
+/* セッション相手へのアドレス解決を先行させる（START 受理時）。
+ * 実行後の戻りバーストの先頭が、未解決アドレスへの初回送信と
+ * してスタックに消費されることを防ぐ。ホスト側のリンクでは
+ * glue 側の弱い既定（何もしない）が使われる */
+void     glue_prime_peer(void);
 
 #endif /* RA8D_ETHER_GLUE_H */

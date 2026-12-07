@@ -11,6 +11,7 @@ static void hb_present(void *ctx, uint16_t region, uint32_t offset, uint32_t len
 {
     host_backend_t *hb = (host_backend_t *) ctx;
     hb->present_base = hb->served;
+    hb->started_at = hb_now64(ctx);
     hb->present_active = true;
     hb->present_len = length;
     hb->present_done = 0;
@@ -39,6 +40,11 @@ static uint64_t hb_served(void *ctx)
 static uint64_t hb_present_base(void *ctx)
 {
     return ((host_backend_t *) ctx)->present_base;
+}
+
+static uint64_t hb_present_started_at(void *ctx)
+{
+    return ((host_backend_t *) ctx)->started_at;
 }
 
 static void hb_irq(void *ctx, int line, int value)
@@ -79,12 +85,14 @@ static int hb_present_arm(void *ctx, uint16_t region, uint32_t offset,
 backend_t host_backend_iface(host_backend_t *hb)
 {
     backend_t b;
+    memset(&b, 0, sizeof(b));   /* 任意フィールドの未設定を NULL に保つ */
     b.now64 = hb_now64;
     b.present_arm = hb_present_arm;
     b.present = hb_present;
     b.present_clear = hb_present_clear;
     b.served_total = hb_served;
     b.present_base = hb_present_base;
+    b.present_started_at = hb_present_started_at;
     b.irq_set = hb_irq;
     b.ctx = hb;
     return b;

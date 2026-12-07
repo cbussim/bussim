@@ -14,8 +14,16 @@ namespace BusSim.Core.Wire;
 /// </summary>
 public static class SequenceFrames
 {
-    public const int DataMaxRecs = 80;      // SEQ_DATA_MAX_RECS
-    public const int RDataMaxWords = 2000;  // SEQ_RDATA_MAX_WORDS
+    // 1フレームはイーサネットの1フレーム（MTU 1500）に収める。
+    // 装置側（FreeRTOS+TCP）は IP フラグメントを再構成しないため、
+    // 上限を超えたフレームは丸ごと届かない（2026-12-08 実機で確認:
+    // 33件以上のシーケンスが無言でタイムアウトした）。
+    // DATA: フレーム全長 = 14 + 48*N <= 1472 → N <= 30。
+    // RDATA: フレーム全長 = 16 + 2*N <= 1472 → N <= 728（余裕を見て 725）。
+    // 件数そのものの上限は装置側の表容量（6400件）であり、本分割は
+    // それとは独立に、任意の件数を複数フレームで送るためのもの。
+    public const int DataMaxRecs = 30;
+    public const int RDataMaxWords = 725;
 
     public static List<byte[]> BuildTransfer(ProjectFile p,
         out uint tableCrc, out uint dataCrc)

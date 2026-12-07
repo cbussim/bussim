@@ -101,6 +101,17 @@ uint32_t app_emit_execlog2(ra8d_sim_app_t * app, engine_t * eng,
                            app_emit_t emit, void * ctx, int terminate,
                            uint32_t time_div);
 
+/* repeat_first 版：送出がすべて成功したとき、先頭フレーム
+ * （開始位置 0）を終端フレームの後にもう一度送る。バーストの
+ * 先頭データグラムは、相手アドレスの解決などスタック側の事情
+ * で失われることがある（実機で観測）。受信側は記録を開始位置
+ * のインデックスで保持するため、重複は無害であり、先頭の喪失
+ * だけが全体を不完全にする。app_emit_execlog2 は
+ * repeat_first = 0 の同等呼び出し */
+uint32_t app_emit_execlog3(ra8d_sim_app_t * app, engine_t * eng,
+                           app_emit_t emit, void * ctx, int terminate,
+                           uint32_t time_div, int repeat_first);
+
 /* 集計送出：EXECLOG の後に集計フレーム（SEQ_TYPE_LOGSUM）を
  * 1フレーム送る。詳細に残らなかった分を含む全件集計を PC 側の
  * 判定に使うためのもの。時刻・遅延は execlog と同じく

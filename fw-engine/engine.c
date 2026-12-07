@@ -18,6 +18,7 @@ typedef struct
     uint32_t pc;
     int      state;
     uint64_t avail;         /* 現イベントの予定（論理時刻） */
+    uint64_t anchor;        /* Abs 時刻の原点（このシーケンスの開始時刻） */
     uint64_t wake;          /* WAIT_TIME の起床時刻 */
     uint64_t served_target; /* WAIT_SERVED の目標（累積） */
     int      barrier_idx;   /* WAIT_SYNC 先 */
@@ -236,7 +237,7 @@ static void compute_avail(seq_rt_t *s, uint64_t from)
 {
     const ev_t *ev = cur_ev(s);
     if (ev == NULL) return;
-    if (ev->time_kind == TK_ABS)       s->avail = ev->time;
+    if (ev->time_kind == TK_ABS)       s->avail = s->anchor + ev->time;
     else if (ev->time_kind == TK_REL)  s->avail = from + ev->time;
     else                               s->avail = from;
 }
@@ -366,6 +367,17 @@ static void do_present(engine_t *e, int sidx, const ev_t *ev, uint64_t now, bool
     int ridx = find_region(e, ev->region);
     region_rt_t *r = &e->regions[ridx];
     e->backend.present(e->backend.ctx, ev->region, ev->offset, ev->length);
+    /* 実行記録の executed は、信号が実際に始まった時刻とする。
+     * タイマ自律開始の提示では、本 step の now は確定処理の時刻
+     * でしかなく、信号はそれより前に予定どおり始まっている。
+     * バックエンドが実開始時刻を持つ場合はそちらを採る（開始が
+     * 遅延している場合は 0 が返り、now にフォールバックする） */
+    uint64_t executed = now;
+    if (e->backend.present_started_at != NULL)
+    {
+        uint64_t started = e->backend.present_started_at(e->backend.ctx);
+        if (started != 0) executed = started;
+    }
     e->present.active = true;
     e->present.from_resp = false;
     e->present.seq_idx = sidx;
@@ -386,8 +398,8 @@ static void do_present(engine_t *e, int sidx, const ev_t *ev, uint64_t now, bool
     r->locked = true;
     r->lock_off = ev->offset;
     r->lock_len = ev->length;
-    log_rec(e, s, ev, contended ? RES_CONTENTION : ok_or_late(e, s, now),
-            s->avail, now);
+    log_rec(e, s, ev, contended ? RES_CONTENTION : ok_or_late(e, s, executed),
+            s->avail, executed);
     if (budget_account(e, sidx, false, now)) advance(e, sidx, now);
 }
 
@@ -741,6 +753,7 @@ void engine_start(engine_t *e, uint64_t start_time)
             else if (r == -1) s->state = SEQ_WAIT_DATA;
             else if (r == -2) s->state = SEQ_FAULT;
         }
+        s->anchor = start_time;
         compute_avail(s, start_time);
     }
     e->prev_served = e->backend.served_total(e->backend.ctx);

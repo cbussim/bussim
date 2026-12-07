@@ -34,6 +34,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "FreeRTOS_IP.h"
+#include "FreeRTOS_ARP.h"
 #include "FreeRTOS_Sockets.h"
 
 #include "../seqwire.h"
@@ -103,6 +104,16 @@ int glue_udp_send(const uint8_t * frame, uint32_t len)
     int32_t n = FreeRTOS_sendto(s_sock, frame, len, 0, &s_dest,
                                 sizeof(s_dest));
     return (n == (int32_t) len) ? 0 : -1;
+}
+
+/* セッション相手のアドレス解決を先行させる。未解決の相手への
+ * 初回送信は、スタックが ARP 要求の生成にそのパケット自体を
+ * 消費するため（送信側には成功と見える）、実行開始の時点で
+ * 解決を済ませ、実行後の戻りバースト先頭を失わないようにする */
+void glue_prime_peer(void)
+{
+    if (!s_dest_valid) return;
+    FreeRTOS_OutputARPRequest(s_dest.sin_address.ulIP_IPv4);
 }
 
 static void shim_rx_task(void * pv)

@@ -28,6 +28,7 @@ typedef struct
     uint32_t present_done;
     uint64_t served;
     uint64_t present_base;  /* 現在の提示が始まった時点の served */
+    uint64_t started_at;    /* 現在の提示が始まった論理時刻 */
     int      irq[16];
     /* 出力信号の遷移記録（テスト用）：線・値・論理時刻 */
     struct { int line, value; uint64_t at; } irq_log[HOST_MAX_IRQ_LOG];

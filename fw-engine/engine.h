@@ -177,6 +177,15 @@ typedef struct
      * で打ち切られて語が失われる（2026-12-02 特定の欠陥）。
      * NULL のバックエンドでは従来の基準にフォールバックする */
     uint64_t (*present_base)(void *ctx);
+    /* 現在の提示が実際に始まった論理時刻（先頭語を出した時刻）。
+     * タイマ自律開始の提示では、エンジンの確定処理（step）が予定
+     * より遅れても信号自体は予定どおり始まっている。実行記録の
+     * executed は信号の開始時刻でなければならないため、バック
+     * エンドが実開始時刻を持つ場合はそちらを採る。0 = まだ始まっ
+     * ていない（使用権競合で遅延した開始など。その場合は確定側
+     * の時刻を使う）。NULL のバックエンドでは従来どおり step の
+     * 時刻を使う（2026-12-08 追加） */
+    uint64_t (*present_started_at)(void *ctx);
     void (*irq_set)(void *ctx, int line, int value);
     void *ctx;
 } backend_t;
@@ -249,8 +258,11 @@ size_t engine_storage_size(void);
  * 従来値 329,944 に同じ +512 を加えたもの。e² studio の実ビルドで
  * _Static_assert が最終確認する。
  * 同日：3 段階記録の集計（engine_log_summary_t＋設定 8 B）で
- * +160 B（ホスト実測 330,480 → 330,640）。同じ差分を加算。 */
-#define ENGINE_STORAGE_SIZE  330616U
+ * +160 B（ホスト実測 330,480 → 330,640）。同じ差分を加算。
+ * 2026-12-08：backend_t に present_started_at（関数ポインタ
+ * 1 本）を追加し +8 B（ホスト実測 330,712 → 330,720）。
+ * 同じ差分を加算。 */
+#define ENGINE_STORAGE_SIZE  330688U
 
 engine_t *engine_create_static(void *storage, size_t storage_size,
                                const backend_t *backend,

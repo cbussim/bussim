@@ -118,6 +118,13 @@ uint32_t app_emit_execlog2(ra8d_sim_app_t * app, engine_t * eng,
                            app_emit_t emit, void * ctx, int terminate,
                            uint32_t time_div)
 {
+    return app_emit_execlog3(app, eng, emit, ctx, terminate, time_div, 0);
+}
+
+uint32_t app_emit_execlog3(ra8d_sim_app_t * app, engine_t * eng,
+                           app_emit_t emit, void * ctx, int terminate,
+                           uint32_t time_div, int repeat_first)
+{
     (void)app;
     if (time_div == 0) time_div = 1;
     /* EXECLOG フレーム組立バッファ。CPU が組み立て、送信 API が
@@ -125,8 +132,11 @@ uint32_t app_emit_execlog2(ra8d_sim_app_t * app, engine_t * eng,
      * （.dtcm_bss、BSP 起動時にゼロ初期化）に置く（r10） */
     static uint8_t fbuf[SEQ_MAX_PAYLOAD + SEQ_FRAME_OVERHEAD]
         __attribute__((section(".dtcm_bss")));
+    static uint8_t fbuf_first[SEQ_MAX_PAYLOAD + SEQ_FRAME_OVERHEAD]
+        __attribute__((section(".dtcm_bss")));
     static uint8_t payload[SEQ_MAX_PAYLOAD];
     uint32_t idx = 0, total = engine_log_count(eng);
+    uint32_t first_len = 0;
     while (idx < total) {
         uint32_t cnt = total - idx;
         if (cnt > SEQ_LOG_MAX_RECS) cnt = SEQ_LOG_MAX_RECS;
@@ -147,6 +157,10 @@ uint32_t app_emit_execlog2(ra8d_sim_app_t * app, engine_t * eng,
         uint32_t fl = seq_frame_build(fbuf, sizeof(fbuf), SEQ_TYPE_EXECLOG,
                                       payload, 6u + cnt * SEQ_LOGREC_SIZE);
         if (fl == 0 || emit(ctx, fbuf, fl) != 0) break;
+        if (repeat_first && idx == 0) {
+            memcpy(fbuf_first, fbuf, fl);
+            first_len = fl;
+        }
         idx += cnt;
     }
     if (terminate) {
@@ -155,6 +169,11 @@ uint32_t app_emit_execlog2(ra8d_sim_app_t * app, engine_t * eng,
         uint32_t fl = seq_frame_build(fbuf, sizeof(fbuf), SEQ_TYPE_EXECLOG,
                                       payload, 6u);
         if (fl != 0) (void)emit(ctx, fbuf, fl);
+    }
+    /* 先頭フレームの再送（宣言はヘッダ側）。全チャンクの送出が
+     * 成功した場合に限る。失敗時は従来どおり打ち切る */
+    if (repeat_first && idx >= total && first_len != 0) {
+        (void)emit(ctx, fbuf_first, first_len);
     }
     return total;
 }

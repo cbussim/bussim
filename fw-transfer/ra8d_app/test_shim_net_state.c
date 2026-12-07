@@ -166,6 +166,13 @@ int32_t FreeRTOS_sendto(Socket_t sock, const void * buf, size_t len,
     if (dest != NULL) s_sendto_dest = *dest;
     return (int32_t) len;
 }
+
+static volatile int s_arp_request_calls;
+void FreeRTOS_OutputARPRequest(uint32_t ulIPAddress)
+{
+    (void) ulIPAddress;
+    s_arp_request_calls++;
+}
 int32_t FreeRTOS_recvfrom(ConstSocket_t sock, void * buf, size_t len,
                           BaseType_t flags, struct freertos_sockaddr * from,
                           socklen_t * from_len)

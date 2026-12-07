@@ -114,9 +114,10 @@ static int create_engine(void)
     if (engine_validate(s_engine) != 0) return -2;
     if (s_log_tier3_cap != SIM_APP_LOG_TIER3_OFF)
         engine_set_log_tier3(s_engine, s_log_tier3_cap);
-    /* 時刻設定：期限超過は遅延があれば記録、アーミング先行 2 ms
+    /* 時刻設定：期限超過の許容は 200 µs（エンジン時計で 24,000 カウント。
+     * ホスト側ハーネスの 200 µs と同値）、アーミング先行 2 ms
      * （GPT 120 MHz 前提のカウント換算はプロジェクト側で調整） */
-    engine_set_timing(s_engine, 0, 240000);
+    engine_set_timing(s_engine, 24000, 240000);
     s_record_cursor = 0;
     return 0;
 }
@@ -382,10 +383,22 @@ int sim_app_start(uint64_t start_time)
         uint64_t now = s_be.now64(s_be.ctx);
         s_start_delay = (int64_t)(now - s_accepted_at);
     }
-    engine_start(s_engine, start_time);
+    /* engine_start の start_time はエンジンの時計（backend の now64）と
+     * 同じドメインの値で渡す。引数 start_time はグルー側時計の値で、
+     * ドメインの一致は保証されない（グルー試験の 2^32 境界ケースでは
+     * 両時計が食い違う）。Abs 時刻のアンカーはエンジン時計で取る。 */
+    uint64_t engine_now = (s_be.now64 != NULL) ? s_be.now64(s_be.ctx)
+                                               : start_time;
+    engine_start(s_engine, engine_now);
     s_running = true;
     if (s_engine_lock != NULL)
         (void) xSemaphoreGive(s_engine_lock);
+    /* 初回 step をエンジンタスクの 1 ティック待ちに委ねると、開始から
+     * 初回イベント実行までに最大 1 ティックの起動遅延が入り、そのまま
+     * 初回イベントの遅延として記録される。開始直後に通知して即時に
+     * step させる。 */
+    if (s_engine_task != NULL)
+        xTaskNotifyGive(s_engine_task);
     return 0;
 }
 

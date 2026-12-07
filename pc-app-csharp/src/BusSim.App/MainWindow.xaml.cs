@@ -460,6 +460,16 @@ public partial class MainWindow : Window
                 TimeSpan.FromSeconds(dlg.TimeoutSec));
             var (records, completed, summary) =
                 await client.ReceiveExecLogWithSummaryAsync(cts.Token);
+            // 異常のあったイベント行を表で黄色にする（evid で紐付け）
+            if (_currentSequence is { } cur)
+            {
+                var bad = new HashSet<uint>(
+                    records.Where(r => r.SeqId == cur.SeqId && r.Result != 0)
+                           .Select(r => r.EvId));
+                foreach (var ev in cur.Events)
+                    ev.Abnormal = bad.Contains(ev.EvId);
+                EventGrid.Items.Refresh();
+            }
             var sb = new StringBuilder();
             sb.AppendLine(
                 $"EXECLOG {records.Count} 件 / " +

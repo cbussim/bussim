@@ -23,6 +23,7 @@ uint32_t ulTaskNotifyTake(BaseType_t clear, TickType_t ticks)
 {
     (void) clear; usleep((useconds_t) ticks * 100u); return 0;
 }
+void xTaskNotifyGive(TaskHandle_t task) { (void) task; }
 void vTaskDelay(TickType_t ticks) { usleep((useconds_t) ticks * 100u); }
 void vTaskDelete(TaskHandle_t h) { (void) h; pthread_exit(NULL); }
 

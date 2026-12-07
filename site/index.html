@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BusSim — BusSim</title>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body id="top">
   <div class="page">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-scrim"></label>
+    <div class="mobile-bar"><label for="nav-toggle" class="nav-button">☰ Menu</label><span class="mobile-bar-title">BusSim</span></div>
     <div class="layout">
         <aside class="sidebar">
           <a class="side-logo" href="index.html" aria-label="BusSim main page">
@@ -15,6 +18,7 @@
           </a>
           <p class="side-lang"><span>English</span> · <a href="ja/index.html">日本語</a></p>
           <nav aria-label="Site menu">
+            <label for="nav-toggle" class="nav-close" aria-label="Close menu">✕</label>
           <h3 class="side-group">Navigation</h3>
           <ul class="side-nav">
             <li><a href="index.html" aria-current="page">Home</a></li>
@@ -60,11 +64,11 @@
               <figure class="wave" aria-label="Timing diagram of the bus signals">
                 <svg viewBox="0 0 720 168" role="img" aria-labelledby="wave-title wave-desc">
                   <title id="wave-title">Signal timing of the 16-bit bus</title>
-                  <desc id="wave-desc">A timing diagram showing the sector notification, the flag and RD changing in order, and words being presented on the data lines.</desc>
+                  <desc id="wave-desc">A timing diagram showing the periodic notification, the flag and RD changing in order, and words being presented on the data lines.</desc>
                   <g font-family="IBM Plex Mono, monospace" font-size="11">
                     <!-- labels -->
                     <g fill="var(--ink-2)">
-                      <text x="0" y="26">SECTOR</text>
+                      <text x="0" y="26">PERIODIC</text>
                       <text x="0" y="66">FLAG</text>
                       <text x="0" y="106">RD</text>
                       <text x="0" y="146">DATA[15:0]</text>
@@ -76,8 +80,8 @@
                       <line x1="424" y1="8" x2="424" y2="158" stroke-dasharray="3 4" />
                       <line x1="584" y1="8" x2="584" y2="158" stroke-dasharray="3 4" />
                     </g>
-                    <!-- SECTOR -->
-                    <polyline points="104,30 184,30 184,14 216,14 216,30 344,30 344,14 376,14 376,30 504,30 504,14 536,14 536,30 712,30"
+                    <!-- PERIODIC -->
+                    <polyline points="104,30 264,30 264,14 296,14 296,30 712,30"
                       fill="none" stroke="var(--ink-3)" stroke-width="1.6" />
                     <!-- FLAG -->
                     <polyline points="104,70 264,70 264,54 584,54 584,70 712,70"
@@ -174,6 +178,17 @@
                   </p>
                 </li>
               </ol>
+              <h3>Usage examples</h3>
+              <ul>
+                <li>Inject large amounts of corrupted or unexpected data and check that the receiving side keeps working (robustness testing).</li>
+                <li>Concentrate messages into one interval in stages and find, as a number, the point where the other side stops keeping up.</li>
+                <li>Combine the CLI's unattended runs with a build, run regression tests on real hardware overnight, and collect the results in the morning.</li>
+                <li>Connect BusSim in place of a legacy peripheral that is no longer available, and run old equipment together with a PC.</li>
+              </ul>
+              <figure class="unit-fig" style="max-width:100%">
+                <a href="assets/bussim-usecases-en-full.webp" target="_blank" rel="noopener"><img src="assets/bussim-usecases-en.webp" alt="BusSim use cases: robustness testing, quantifying limits, unattended regression testing, legacy replacement" width="1280" height="698"></a>
+                <figcaption>Four typical uses of BusSim (click the image to open a larger version)</figcaption>
+              </figure>
 
               <h2 id="architecture"><span class="no">3</span>Overall architecture</h2>
               <p>The PC application assembles a sequence and sends it to the simulator, which presents the signals on the 16-bit bus. The other side reads from the bus, and the results return to the PC as an execution log. Re-injection of captures, decoding checks and waveform recording are all handled by tools placed around the bus and the LAN.</p>
@@ -352,9 +367,9 @@
                 </span>
                 Download and documentation
               </h3>
-              <p><strong>BusSim is currently under development, and its release is planned separately as a curated snapshot.</strong> For that reason, nothing can be downloaded from this page yet.</p>
+              <p><strong>BusSim is currently under development.</strong> The full source is published as a curated snapshot in a Git repository: <a href="https://github.com/cbussim/bussim">github.com/cbussim/bussim</a></p>
               <ul>
-                <li>At release, the full source, the design documents and the test assets will be provided together</li>
+                <li>The full source is published in a Git repository (the design documents will be added once their English versions are ready)</li>
                 <li>The documentation covers the design, the bus interface specification, and procedures (including the conditions for re-execution)</li>
               </ul>
             </section>
@@ -386,6 +401,15 @@
                 <li><strong>Release</strong> — planned separately as a curated snapshot</li>
                 <li><strong>License</strong> — Apache License 2.0 (the LICENSE file will be placed in the public repository)</li>
               </ul>
+              <figure class="run-fig">
+                <a href="assets/bussim-pc-app-run-head-full.webp" target="_blank" rel="noopener"><img src="assets/bussim-pc-app-run-head.webp" alt="BusSim PC app after running a 100-event pulse-train sequence on the real board (first events, EXECLOG 101 records, completed, zero abnormal)" width="1280" height="672"></a>
+                <a href="assets/bussim-pc-app-run-tail-full.webp" target="_blank" rel="noopener"><img src="assets/bussim-pc-app-run-tail.webp" alt="Tail of the same run, through the End event" width="1280" height="672"></a>
+                <figcaption>A 100-event pulse-train sequence executed on the real board from the PC app (top: first events; bottom: tail). All 101 execution-log (EXECLOG) records were received, the run completed, and there were zero abnormal results. Per-event delays are a few microseconds (2026-12-08).</figcaption>
+              </figure>
+              <figure class="run-fig">
+                <a href="assets/bussim-pc-app-standard900-full.webp" target="_blank" rel="noopener"><img src="assets/bussim-pc-app-standard900.webp" alt="The standard 900-target scenario loaded in the BusSim PC app (SEQ 1 holds 12,151 events; the chart shows the large-sector blocks and the gaps between them)" width="1280" height="672"></a>
+                <figcaption>The standard 900-target scenario (an evaluation scenario built from public specifications) loaded in the PC app. SEQ 1 holds 12,151 events, and the chart shows the four large-sector blocks with the empty ranges between them — half of the 4-second scan is empty (2026-12-08).</figcaption>
+              </figure>
               <p>The descriptions on this page do not promise the content at the time of release.</p>
             </section>
           </div>

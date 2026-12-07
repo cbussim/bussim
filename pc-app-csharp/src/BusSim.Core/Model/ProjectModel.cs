@@ -31,6 +31,11 @@ public sealed class Binding
 public sealed class EventModel
 {
     public uint EvId { get; set; }
+
+    /// <summary>直近の実機実行で異常（result != 0）だった行の
+    /// 表示用フラグ。プロジェクトには保存しない。</summary>
+    [JsonIgnore]
+    public bool Abnormal { get; set; }
     public TimeKind TimeKind { get; set; } = TimeKind.Abs;
     public EvAction Action { get; set; } = EvAction.Present;
     public EvCond Cond { get; set; } = EvCond.Always;
