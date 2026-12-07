@@ -19,12 +19,12 @@ This document consists strictly of the generic OSS scope suitable for public rel
 
 | Boundary category | Scope / components | Technologies & concrete instances | Boundary interface & responsibilities |
 |---|---|---|---|
-| In-house (PC side) | BusSim.App / Cli / Core | C# / .NET 8 (WPF) | Sequence editing, template expansion, UDP transfer, EXECLOG aggregation, and mechanical pass/fail judgment. |
-| In-house (MCU side) | engine / backend_ra8d / table_builder / ra8d_udp_shim & glue | C language | Handles sequence execution (engine), 16-bit bus presentation & RD IRQ (backend_ra8d), table construction (table_builder), and UDP RX, session management, & EXECLOG generation/TX (ra8d_udp_shim & glue). |
-| External platform (MCU) | Renesas FSP drivers / FreeRTOS | g_ext_irq_rd, g_ext_irq_notify, etc. / FreeRTOS API | Avoids custom abstract HAL wrappers; directly interfaces with concrete Renesas FSP driver instances (external IRQs, GPIO, timers) and FreeRTOS APIs as external boundaries. |
+| PC side | BusSim.App / Cli / Core | C# / .NET 8 (WPF) | Sequence editing, template expansion, UDP transfer, EXECLOG aggregation, and mechanical pass/fail judgment. |
+| MPU side | engine / backend_ra8d / table_builder / ra8d_udp_shim & glue | C language | Handles sequence execution (engine), 16-bit bus presentation & RD IRQ (backend_ra8d), table construction (table_builder), and UDP RX, session management, & EXECLOG generation/TX (ra8d_udp_shim & glue). |
+| External platform (MPU) | Renesas FSP drivers / FreeRTOS | g_ext_irq_rd, g_ext_irq_notify, etc. / FreeRTOS API | Avoids custom abstract HAL wrappers; directly interfaces with concrete Renesas FSP driver instances (external IRQs, GPIO, timers) and FreeRTOS APIs as external boundaries. |
 | External OSS (tooling) | Data preparation, packet & waveform analysis | Scapy / tcpreplay / pyModeS / Wireshark / sigrok | Offloads pcap extraction/replay, Mode S decoding checks, LAN packet inspection (Lua dissector), and physical waveform recording. |
-| Boundary 1 (PC ↔ MCU) | Network interface boundary | LAN / UDP (port 5000) | Logical boundary exchanging proprietary transfer frames and execution logs (EXECLOG). |
-| Boundary 2 (MCU ↔ DUT) | Hardware bus boundary | 16-bit parallel bus | Electrical and logical handshake boundary (DATA[15:0], FLAG, RD, WR, IRQ). |
+| Boundary 1 (PC ↔ MPU) | Network interface boundary | LAN / UDP (port 5000) | Logical boundary exchanging proprietary transfer frames and execution logs (EXECLOG). |
+| Boundary 2 (MPU ↔ DUT) | Hardware bus boundary | 16-bit parallel bus | Electrical and logical handshake boundary (DATA[15:0], FLAG, RD, WR, IRQ). |
 
 ## 3. Basic Design UML Diagrams
 
@@ -56,7 +56,7 @@ This document consists strictly of the generic OSS scope suitable for public rel
 
 ![Timing chart](figures/bussim-timing-chart-en.png)
 
-- Signal polarity (current implementation): Both SECTOR and FLAG are driven active-LOW.
+- Signal polarity (current implementation): FLAG is driven active-LOW, and SECTOR is driven active-HIGH.
 - Handshake operation: When FLAG is asserted LOW (presentation start), the first data word W0 is output immediately. Thereafter, each RD de-assertion edge (rising edge) from the counterpart receiver advances the bus sequentially through W1 → W2 → … → W6.
 - Completion & consecutive burst: Upon completion of the 7th word (W6) RD read cycle, FLAG returns HIGH. Subsequent messages assert FLAG LOW consecutively within the same active SECTOR window to reproduce high-density burst concentration.
 - EXECLOG latency measurement interval: Elapsed time from FLAG assertion (falling edge) to completion of the 7th word (W6) RD cycle (design target: e.g. ≤ 50 µs).

@@ -24,7 +24,7 @@
       <path d="M 1453.2 56.45 Q 1453.2 50.45, 1459.2 50.45 L 2135.78 50.45 Q 2141.78 50.45, 2141.78 56.45 L 2141.78 78.45 L 1453.2 78.45 Z" class="m-header"/>
       <line x1="1453.2" y1="78.45" x2="2141.78" y2="78.45" class="flowchart-divider"/>
       <rect x="1453.2" y="50.45" width="688.58" height="997.45" rx="6" ry="6" class="m-frame"/>
-      <text x="1465.2" y="64.45" class="m-label flowchart-subgraph-title t-group" text-anchor="start">[System Boundary] BusSim Core System (In-House Development)</text>
+      <text x="1465.2" y="64.45" class="m-label flowchart-subgraph-title t-group" text-anchor="start">[System Boundary] BusSim Core System</text>
       <g class="m-node m-group" id="ma93c05__group__PC_5fSub" data-role="container">
         <rect x="1521.2" y="106.45" width="426.42" height="324.05" rx="6" ry="6" class="m-shape"/>
         <path d="M 1521.2 112.45 Q 1521.2 106.45, 1527.2 106.45 L 1941.62 106.45 Q 1947.62 106.45, 1947.62 112.45 L 1947.62 134.45 L 1521.2 134.45 Z" class="m-header"/>
@@ -45,7 +45,7 @@
       <path d="M 2253.78 104 Q 2253.78 98, 2259.78 98 L 2704.82 98 Q 2710.82 98, 2710.82 104 L 2710.82 126 L 2253.78 126 Z" class="m-header"/>
       <line x1="2253.78" y1="126" x2="2710.82" y2="126" class="flowchart-divider"/>
       <rect x="2253.78" y="98" width="457.04" height="121.8" rx="6" ry="6" class="m-frame"/>
-      <text x="2265.78" y="112" class="m-label flowchart-subgraph-title t-group" text-anchor="start">MCU Platform (External Boundary)</text>
+      <text x="2265.78" y="112" class="m-label flowchart-subgraph-title t-group" text-anchor="start">MPU Platform (External Boundary)</text>
     </g>
     <g class="m-node m-group" id="ma93c05__group__DUT_5fSide" data-role="container">
       <rect x="70" y="1167.9" width="339.06" height="121.8" rx="6" ry="6" class="m-shape"/>
