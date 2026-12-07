@@ -57,7 +57,7 @@ This document consists strictly of the generic OSS scope suitable for public rel
 ![Timing chart](figures/bussim-timing-chart-en.png)
 
 - Signal polarity (current implementation): FLAG is driven active-LOW, and SECTOR is driven active-HIGH.
-- Handshake operation: When FLAG is asserted LOW (presentation start), the first data word W0 is output immediately. Thereafter, each RD de-assertion edge (rising edge) from the counterpart receiver advances the bus sequentially through W1 → W2 → … → W6.
+- Handshake operation: When FLAG is asserted LOW (presentation start), the first data word W0 is output immediately. Thereafter, each RD de-assertion edge (falling edge) from the counterpart receiver advances the bus sequentially through W1 → W2 → … → W6.
 - Completion & consecutive burst: Upon completion of the 7th word (W6) RD read cycle, FLAG returns HIGH. Subsequent messages assert FLAG LOW consecutively within the same active SECTOR window to reproduce high-density burst concentration.
 - EXECLOG latency measurement interval: Elapsed time from FLAG assertion (falling edge) to completion of the 7th word (W6) RD cycle (design target: e.g. ≤ 50 µs).
 
@@ -93,7 +93,7 @@ BusSim.Cli device <host> <project.json> [port] [timeout] [verify-stage6min]
 
 ## 6. Design Review Checklist
 
-- Pin assignment & signal polarity: Verify electrical (3.3V CMOS) and logical alignment for DATA[15:0], FLAG (active-LOW), RD, and SECTOR (active-LOW).
+- Pin assignment & signal polarity: Verify electrical (3.3V CMOS) and logical alignment for DATA[15:0], FLAG (active-LOW), RD, and SECTOR (active-HIGH).
 - Judgment criteria: Confirm allowable latency per 7-word transaction (e.g. 50 µs) and intra-sector burst capacity limits.
 - Test bench topology: Confirm physical wiring between the self-hosted runner PC, the Renesas RA8D evaluation board, and the logic analyzer (sigrok), along with network isolation for UDP:5000.
 - Repository snapshot pinning: Since BusSim is currently under active development, pin the exact commit/snapshot used for regression verification baselines.

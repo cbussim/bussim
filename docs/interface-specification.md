@@ -360,8 +360,7 @@ the signals of the sector line.
 ### 4.4.1 Reading (Slave Supply to a Presentation)
 
 The wiring (on the simulator side, fw-ra8d-backend) is: A0 = P112,
-A1–A13 = bit0–12 of PORT3, RD = PA01 (input, negative logic is a
-provisional placement), and the backend places the words on D0–D15 (it
+A1–A13 = bit0–12 of PORT3, RD = PA01 (input, positive logic), and the backend places the words on D0–D15 (it
 drives D0–D15).
 
 The procedure is as follows.
