@@ -57,7 +57,7 @@ This document consists strictly of the generic OSS scope suitable for public rel
 ![Timing chart](figures/bussim-timing-chart-en.png)
 
 - Signal polarity (current implementation): FLAG is driven active-LOW, and SECTOR is driven active-HIGH.
-- Handshake operation: When FLAG is asserted LOW (presentation start), the first data word W0 is output immediately. Thereafter, each RD de-assertion edge (falling edge) from the counterpart receiver advances the bus sequentially through W1 → W2 → … → W6.
+- Handshake operation: When FLAG is asserted LOW (presentation start), the first data word W0 is output immediately. Thereafter, each RD de-assertion edge (rising edge) from the counterpart receiver advances the bus sequentially through W1 → W2 → … → W6.
 - Completion & consecutive burst: Upon completion of the 7th word (W6) RD read cycle, FLAG returns HIGH. Subsequent messages assert FLAG LOW consecutively within the same active SECTOR window to reproduce high-density burst concentration.
 - EXECLOG latency measurement interval: Elapsed time from FLAG assertion (falling edge) to completion of the 7th word (W6) RD cycle (design target: e.g. ≤ 50 µs).
 
