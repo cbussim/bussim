@@ -38,7 +38,7 @@ The evaluation takes 250 items as the baseline, and raises the load in steps to 
 
 The bench configuration fixes the orientation as "FPGA simulation (RA8D) — 16-bit bus — MPU under test — LAN secondary side — PC", and is not connected in the reverse orientation.
 
-![Figure: item placement against azimuth (EMS §6 placement)](figures/fig-azimuth.svg)
+![Figure: placement diagram of the 900-item data (Standard 900)](figures/fig-ppi900.svg)
 
 The figure is the geometry of the item placement that is the object of the evaluation. The nesting of quadrants, sectors and peak windows determines the shape of the concentration of the load.
 
